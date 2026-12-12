@@ -10,3 +10,5 @@ keystore.properties
 *.mobileprovision
 play-listing-tools/node_modules/
 .DS_Store
+appstore-listing/screenshots-raw/
+*.bak-*
