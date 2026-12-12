@@ -5,13 +5,13 @@ const A = p => path.join(__dirname, 'assets', p);
 const DARK = '#1b1b1b', GREEN = '#38be70', BLUE = '#0099e6';
 
 async function logoDisc(size) {
-  // Green disc with the black MB logo multiplied on top (as in the app header).
-  const logo = await sharp(A('mb-logo-240.png')).resize(Math.round(size * 0.94), Math.round(size * 0.94), { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }, kernel: 'lanczos3' })
-    .flatten({ background: '#ffffff' }).toBuffer();
-  const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${size/2}" fill="#fff"/></svg>`);
-  const off = Math.round((size - size * 0.94) / 2);
-  return sharp({ create: { width: size, height: size, channels: 4, background: GREEN } })
-    .composite([{ input: logo, left: off, top: off, blend: 'multiply' }, { input: disc, blend: 'dest-in' }]).png().toBuffer();
+  // Green disc with the black MB logo on top (as in the app header).
+  // Line art from assets/mb-logo-ink-2048.png, made from Adam's 7009px logo-highres.png (12 Dec 2026),
+  // replacing the 240px mb-logo-240.png that looked soft on splash screens.
+  const inner = Math.round(size * 0.94), off = Math.round((size - inner) / 2);
+  const ink = await sharp(A('mb-logo-ink-2048.png')).resize(inner, inner, { kernel: 'lanczos3' }).png().toBuffer();
+  const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${size/2}" fill="${GREEN}"/></svg>`);
+  return sharp(disc).composite([{ input: ink, left: off, top: off }]).png().toBuffer();
 }
 
 async function splash(file) {

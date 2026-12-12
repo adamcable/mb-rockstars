@@ -12,3 +12,5 @@ play-listing-tools/node_modules/
 .DS_Store
 appstore-listing/screenshots-raw/
 *.bak-*
+*.bak-*
+assets/mb-logo-highres.png
