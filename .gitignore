@@ -1,0 +1,12 @@
+node_modules/
+*.apk
+*.aab
+*.zip
+*.jks
+*.keystore
+keystore.properties
+*.p8
+*.p12
+*.mobileprovision
+play-listing-tools/node_modules/
+.DS_Store

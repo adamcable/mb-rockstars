@@ -1,0 +1,103 @@
+# Builds the MB Rockstars iPhone app on GitHub's macOS machines (no Mac needed).
+# Made by Claude, 12 Dec 2026.
+#
+# - Every push: compiles the app for the iPhone simulator (no Apple account needed).
+#   This proves the iOS project builds.
+# - "Run workflow" (Actions tab) with "upload" ticked: builds a signed release and
+#   uploads it to App Store Connect / TestFlight. Needs these repository secrets:
+#     APPLE_TEAM_ID          10-character Team ID (developer.apple.com > Membership)
+#     ASC_KEY_ID             App Store Connect API key ID
+#     ASC_ISSUER_ID          App Store Connect API issuer ID
+#     ASC_KEY_P8_BASE64      the downloaded AuthKey_XXXX.p8 file, base64-encoded
+#   Signing is automatic: Xcode creates and manages the certificate and profile
+#   through the API key, so no .p12 or provisioning profile is stored here.
+#   The build number is the workflow run number, so every upload is unique.
+name: iOS build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Build a signed release and upload it to TestFlight
+        type: boolean
+        default: true
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Use the newest Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install and sync Capacitor
+        run: |
+          npm ci
+          npx cap sync ios
+
+      - name: Simulator build (no signing)
+        if: ${{ !inputs.upload }}
+        working-directory: ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 40
+
+      - name: Install App Store Connect API key
+        if: ${{ inputs.upload }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/asc"
+          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8"
+
+      - name: Archive (signed release)
+        if: ${{ inputs.upload }}
+        working-directory: ios/App
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/MBRockstars.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" \
+            archive | tail -n 60
+
+      - name: Export and upload to App Store Connect
+        if: ${{ inputs.upload }}
+        working-directory: ios/App
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          sed "s/TEAM_ID_HERE/$APPLE_TEAM_ID/" ../ci/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/MBRockstars.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/asc/AuthKey_${ASC_KEY_ID}.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -n 60
+
+      - name: Remove API key
+        if: ${{ always() && inputs.upload }}
+        run: rm -rf "$RUNNER_TEMP/asc"

@@ -1,0 +1,18 @@
+{
+  "appId": "uk.co.adsar.mbrockstars",
+  "appName": "MB Rockstars",
+  "webDir": "www",
+  "backgroundColor": "#1b1b1b",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1800,
+      "launchAutoHide": true,
+      "launchFadeOutDuration": 400,
+      "backgroundColor": "#1b1b1b",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  }
+}

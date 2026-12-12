@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1b1b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MB Rockstars</title>
+<meta name="claude:search" content="MB Rockstars: a fast arcade-style music theory game for Martlesham Brass learners. Eight games: name a note on the treble or bass clef, find a named note on the stave, press the right valve fingering (3 or 4 valves) or pick the trombone slide position (treble clef B-flat or bass trombone in C), find the note length, key signatures, time signatures, rests and rhythm by ear. Four levels each, 60-second gig mode or untimed practice, and an end-of-game summary of what to work on.">
+<style>
+:root{
+  --bg:#eef1ef; --dark:#1b1b1b; --card:#fff; --ink:#1b1b1b; --dim:#6a706c;
+  --green:#38be70; --green2:#2a9a59; --greensh:#1e7a45; --blue:#0099e6; --blue2:#0077b3; --bluesh:#005580;
+  --red:#e0453a; --amber:#f2a516;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font-family:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background:var(--bg);overflow-x:hidden;user-select:none;-webkit-user-select:none;
+}
+#app{max-width:520px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 20px)}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.brand{display:flex;align-items:center;gap:12px;background:var(--dark);color:#fff;border-radius:20px;padding:12px 14px;margin-bottom:14px;box-shadow:0 6px 0 #0003}
+.mb{width:66px;height:66px;border-radius:50%;background:var(--green);overflow:hidden;flex:none;box-shadow:0 0 0 3px #ffffff22}
+.mb img{width:100%;height:100%;display:block;mix-blend-mode:multiply}
+.brand .logo{text-align:left;margin:0;color:#fff;font-size:30px;transform:none}
+.brand .tag{text-align:left;margin:2px 0 0;color:#b8c2bc}
+.brand .iconbtn{margin-left:auto;background:#ffffff1a;color:#fff}
+.logo{font-weight:900;font-size:40px;letter-spacing:.5px;line-height:1;text-align:center;margin:6px 0 2px;color:var(--ink)}
+.logo span{color:var(--green)}
+.tag{text-align:center;color:var(--dim);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 #0000001a,0 1px 3px #0000001a;margin-bottom:14px}
+.player{display:flex;align-items:center;gap:12px}
+.avatar{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:32px;
+  background:linear-gradient(135deg,var(--green),var(--blue));box-shadow:0 4px 0 #0002}
+.pname{font-weight:800;font-size:19px}
+.rank{color:var(--green2);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.xpbar{height:8px;border-radius:8px;background:#e1e6e3;margin-top:6px;overflow:hidden}
+.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
+.coins{margin-left:auto;text-align:right;font-weight:800;color:var(--green2);font-size:18px}
+.coins small{display:block;color:var(--dim);font-weight:600;font-size:11px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.game{border-radius:20px;padding:14px 12px;text-align:left;color:#fff;box-shadow:0 6px 0 #0003;position:relative;overflow:hidden;min-height:132px;transition:transform .08s}
+.game:active{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.game h3{margin:0 0 8px;font-size:18px;font-weight:900;line-height:1.15;position:relative}
+.game p{margin:0;font-size:13px;line-height:1.4;opacity:.95;position:relative;padding-right:8px}
+.game .ico{position:absolute;right:-4px;bottom:-12px;font-size:54px;opacity:.22;transform:rotate(-12deg)}
+.game.sel{outline:4px solid var(--dark);outline-offset:-4px}
+.g1{background:linear-gradient(140deg,var(--green),var(--green2))}
+.g2{background:linear-gradient(140deg,var(--blue),var(--blue2))}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700;margin:2px 0 8px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{background:#f1f4f2;border-radius:14px;padding:9px 4px;text-align:center;font-size:12px;line-height:1.2;box-shadow:inset 0 0 0 2px #00000012}
+.chip b{display:block;font-size:18px}
+.chip.on{background:var(--green);color:#fff;box-shadow:0 4px 0 var(--greensh)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mode{background:#f1f4f2;border-radius:14px;padding:10px;font-weight:800;box-shadow:inset 0 0 0 2px #00000012}
+.mode small{display:block;font-weight:500;color:var(--dim);font-size:11.5px}
+.mode.on{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--bluesh)}
+.mode.on small{color:#e3f4ff}
+.go{display:block;width:100%;padding:18px;border-radius:20px;font-size:24px;font-weight:900;letter-spacing:1px;
+  background:linear-gradient(180deg,#4fd384,var(--green));color:#fff;box-shadow:0 7px 0 var(--greensh);margin:4px 0 16px;transition:transform .08s}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--greensh)}
+.bests{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
+.bests div{background:#f1f4f2;border-radius:12px;padding:8px 10px}
+.bests b{color:var(--green2)}
+.small{font-size:12px;color:var(--dim)}
+/* play screen */
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.quit{background:var(--dark);color:#fff;border-radius:12px;width:40px;height:40px;font-size:20px}
+.hudbox{background:#fff;border-radius:12px;padding:5px 10px;text-align:center;min-width:64px;box-shadow:0 2px 0 #0000001a}
+.hudbox small{display:block;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px}
+.hudbox b{font-size:20px}
+.combo{margin-left:auto;font-weight:900;font-size:22px;color:var(--green2);min-width:60px;text-align:right}
+.timer{height:12px;border-radius:12px;background:#dde3df;overflow:hidden;margin-bottom:12px}
+.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));background-size:300% 100%}
+.stage{position:relative;background:#fff;border-radius:22px;padding:8px 6px;box-shadow:0 6px 0 #0000001f,0 1px 3px #0000001a;margin-bottom:14px;transition:background .15s}
+.stage.good{background:#d9f5e4}.stage.bad{background:#fde0dd;animation:shake .35s}
+.qrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;min-height:24px;padding:4px 10px 4px}
+.stage .keyname{font-size:14px;color:#4d5651;font-weight:700;line-height:1.3}
+.staff{width:100%;height:auto;display:block}
+.staff .sl{stroke:#1b1b1b;stroke-width:1.6}
+.staff .ll{stroke:#1b1b1b;stroke-width:1.8}
+.staff .clefp path{fill:none;stroke:#1b1b1b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.staff .clefp circle{fill:#1b1b1b}
+.staff .accp path{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
+.staff .accp .thick{stroke-width:3.6}
+.staff .nh{fill:#1b1b1b}
+.staff .stem{stroke:#1b1b1b;stroke-width:2.2}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{padding:22px 6px;border-radius:20px;font-size:34px;font-weight:900;color:#fff;box-shadow:0 7px 0 #0000003a;transition:transform .07s,filter .15s}
+.opt:active{transform:translateY(5px);box-shadow:0 2px 0 #0000003a}
+.o0{background:linear-gradient(180deg,#4fd384,var(--green))}
+.o1{background:linear-gradient(180deg,#2bb0f2,var(--blue2))}
+.o2{background:linear-gradient(180deg,#3a3a3a,#1b1b1b)}
+.o3{background:linear-gradient(180deg,#2fa862,var(--greensh))}
+.opt.right{outline:5px solid var(--dark);outline-offset:2px;filter:brightness(1.1)}
+.opt.wrong{filter:grayscale(1) brightness(.75)}
+.valves{display:flex;justify-content:center;gap:18px;margin:4px 0 16px}
+.valve{width:84px;height:150px;border-radius:42px 42px 20px 20px;position:relative;
+  background:linear-gradient(90deg,#b8860b,#ffe17a 40%,#c99a1c);box-shadow:0 8px 0 #6b4a00,inset 0 -6px 0 #0002;transition:transform .08s,box-shadow .08s}
+.valve span{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#f2f4f3 40%,#c9d1cc);display:grid;place-items:center;font-size:28px;font-weight:900;color:#1b1b1b;box-shadow:0 4px 0 #0004}
+.valve.down{transform:translateY(26px);box-shadow:0 0 0 #6b4a00,inset 0 -6px 0 #0002}
+.valve.down span{background:radial-gradient(circle at 35% 30%,#fff,#5fd892 50%,var(--green2));color:#fff}
+.valve.hint span{background:radial-gradient(circle at 35% 30%,#fff,#57c2ff 50%,var(--blue2));color:#fff}
+.blow{display:block;width:100%;padding:18px;border-radius:20px;font-size:24px;font-weight:900;color:#fff;
+  background:linear-gradient(180deg,#2bb0f2,var(--blue2));box-shadow:0 7px 0 var(--bluesh);transition:transform .07s}
+.blow:active{transform:translateY(5px);box-shadow:0 2px 0 var(--bluesh)}
+.hintline{text-align:center;color:var(--dim);font-size:13.5px;line-height:1.45;margin-top:16px;padding:0 6px;min-height:18px}
+.hintline.alt{color:var(--green2);font-weight:700}
+.pop{position:absolute;right:16px;top:10px;font-weight:900;font-size:28px;color:var(--green2);animation:pop .7s forwards;pointer-events:none}
+.pop.neg{color:var(--red)}
+.answer{margin-left:auto;font-weight:900;font-size:18px;line-height:1.3;color:#c4261b;text-align:right}
+@keyframes pop{from{opacity:1;transform:translateY(0) scale(1.2)}to{opacity:0;transform:translateY(-40px) scale(1)}}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+/* results */
+.big{font-size:64px;font-weight:900;text-align:center;line-height:1;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:#f1f4f2;border-radius:14px;padding:10px 4px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.newbest{text-align:center;font-weight:900;color:var(--green2);font-size:20px;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.trouble{display:flex;flex-wrap:wrap;gap:6px}
+.trouble span{background:#e0453a1a;border:1px solid #e0453a88;border-radius:10px;padding:4px 8px;font-weight:700;font-size:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn2{padding:15px;border-radius:16px;font-weight:900;font-size:17px;background:var(--dark);color:#fff;box-shadow:0 5px 0 #0004}
+.btn2+.btn2{background:var(--green);box-shadow:0 5px 0 var(--greensh)}
+.countdown{position:fixed;inset:0;display:grid;place-items:center;background:#1b1b1bee;z-index:9;font-size:140px;font-weight:900;color:var(--green)}
+.countdown i{font-style:normal;animation:pop2 .9s}
+@keyframes pop2{from{transform:scale(2.2);opacity:0}30%{opacity:1}to{transform:scale(1)}}
+.iconbtn{background:#0000000f;border-radius:12px;padding:6px 10px;font-size:18px}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:8;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* theory games (added 12 Dec 2026) */
+.games .game{min-height:112px}
+.g3{background:linear-gradient(140deg,#3a3a3a,#1b1b1b)}
+.g4{background:linear-gradient(140deg,#2fa862,var(--greensh))}
+.g5{background:linear-gradient(140deg,var(--blue2),var(--bluesh))}
+.g6{background:linear-gradient(140deg,var(--green2),var(--blue2))}
+.staff .nho{fill:none;stroke:#1b1b1b;stroke-width:2.6}
+.staff .beam,.staff .rst,.staff .fl{fill:#1b1b1b}
+.staff .rsl{fill:none;stroke:#1b1b1b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.staff .rsl.thin{stroke-width:2.4}
+.staff .tsd{font-family:"Times New Roman","Noto Serif","Droid Serif","DejaVu Serif",serif;font-weight:bold;text-anchor:middle;fill:#1b1b1b}
+.staff .tsq{font:bold 44px "Times New Roman","Noto Serif","Droid Serif",serif;text-anchor:middle;dominant-baseline:central;fill:var(--blue2)}
+.staff .gapbox{fill:#38be7022;stroke:var(--green2);stroke-width:2;stroke-dasharray:5 4}
+.staff .gapq{font:900 30px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;fill:var(--green2)}
+.opts.txt .opt{font-size:21px;padding:20px 6px;line-height:1.15}
+.opts.pic .opt{padding:8px}
+.opts.wide{grid-template-columns:1fr;gap:9px}
+.opts.wide .opt{box-shadow:0 5px 0 #0000003a}
+.opt .pic{display:block;background:#fff;border-radius:12px;padding:2px 4px}
+.opt .pic svg{display:block;width:100%;height:auto}
+.tsig{display:inline-flex;flex-direction:column;align-items:center;font-family:"Times New Roman","Noto Serif","Droid Serif",serif;font-size:34px;line-height:.9;font-variant-numeric:lining-nums}
+.tsig b{display:block}
+.listen{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 30px}
+.listen .ear{font-size:14px;color:var(--dim);font-weight:700;text-align:center}
+.playbtn{background:linear-gradient(180deg,#2bb0f2,var(--blue2));color:#fff;border-radius:16px;padding:13px 24px;font-weight:900;font-size:19px;box-shadow:0 5px 0 var(--bluesh)}
+.playbtn:disabled{filter:grayscale(.5);opacity:.8}
+/* game -> level -> play screens (12 Dec 2026) */
+.step{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin:20px 2px 10px}
+.stepn{width:30px;height:30px;border-radius:50%;background:var(--dark);color:#fff;display:grid;place-items:center;font-size:15px;flex:none}
+.foot{text-align:center;margin-top:6px;line-height:1.5}
+.lvhead{display:flex;align-items:center;gap:14px;color:#fff;border-radius:20px;padding:14px;box-shadow:0 6px 0 #0003;position:relative;overflow:hidden}
+.lvhead h2{margin:0 0 4px;font-size:24px;font-weight:900;line-height:1.1}
+.lvhead p{margin:0;font-size:13.5px;line-height:1.4;opacity:.95}
+.lvhead>div{position:relative;flex:1;min-width:0}
+.lvhead .ico{position:absolute;right:-2px;bottom:-14px;font-size:70px;opacity:.22;transform:rotate(-12deg)}
+.back{position:relative;flex:none;width:44px;height:44px;border-radius:14px;background:#0000002e;color:#fff;font-size:22px;font-weight:900}
+/* back/quit icons as SVG so they sit dead centre on every phone font (12 Dec 2026) */
+.back,.quit{display:grid;place-items:center;padding:0;line-height:0}
+.back svg,.quit svg{display:block;width:22px;height:22px}
+.quit svg{width:18px;height:18px}
+.lvls{display:grid;gap:10px;margin-bottom:16px}
+.lvl{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 #0000001a,0 1px 3px #0000001a,inset 0 0 0 2px transparent;transition:transform .08s}
+.lvl:active{transform:translateY(3px)}
+.lvn{width:42px;height:42px;border-radius:12px;background:#f1f4f2;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.lvt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lvt b{font-size:17px;line-height:1.2}
+.lvt small{color:var(--dim);font-size:13px;line-height:1.35}
+.lvb{text-align:right;font-weight:900;font-size:17px;color:var(--green2);flex:none;min-width:44px}
+.lvb small{display:block;color:var(--dim);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px}
+.lvl.on{background:#e6f7ed;box-shadow:0 4px 0 var(--greensh),inset 0 0 0 3px var(--green)}
+.lvl.on .lvn{background:var(--green);color:#fff}
+.modes .mode small{margin-top:3px;line-height:1.35}
+.go:disabled{background:#cfd6d2;color:#6a706c;box-shadow:0 7px 0 #b3bbb6;font-size:19px;letter-spacing:.3px;cursor:default}
+/* v1.3 (12 Dec 2026): slide positions, 4 valves, bass clef, Find The Note, Note Lengths, end-of-game summary */
+.g7{background:linear-gradient(140deg,var(--blue),var(--greensh))}
+.g8{background:linear-gradient(140deg,#3a3a3a,var(--blue2))}
+.valves.four{gap:10px}
+.valves.four .valve{width:68px;height:140px;border-radius:34px 34px 18px 18px}
+.valves.four .valve span{width:52px;height:52px;font-size:24px}
+.slide{margin:6px 0 10px}
+.slbar{position:relative;height:20px;border-radius:10px;background:#dde3df;margin:0 4px 16px;box-shadow:inset 0 2px 0 #0000001a}
+.slbar i{position:absolute;left:0;top:0;bottom:0;width:12%;border-radius:10px;background:linear-gradient(180deg,#ffe17a,#c99a1c);box-shadow:0 3px 0 #6b4a00;transition:width .25s}
+.pos{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pbtn{height:70px;border-radius:16px;font-size:26px;font-weight:900;color:#1b1b1b;background:linear-gradient(180deg,#ffe9a0,#e0b43a);box-shadow:0 6px 0 #8a6300;transition:transform .07s}
+.pbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6300}
+.pbtn.right{background:linear-gradient(180deg,#5fd892,var(--green2));color:#fff;box-shadow:0 6px 0 var(--greensh)}
+.pbtn.wrong{filter:grayscale(1) brightness(.75)}
+.pbtn.hint{background:linear-gradient(180deg,#57c2ff,var(--blue2));color:#fff;box-shadow:0 6px 0 var(--bluesh)}
+.ask{text-align:center;padding:24px 10px 14px}
+.ask small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700}
+.ask b{display:block;font-size:40px;font-weight:900;line-height:1.15;margin-top:6px}
+.ask span{display:block;margin-top:6px;font-weight:700;color:var(--blue2);font-size:16px}
+.sum .topic{display:flex;align-items:center;gap:12px;padding:8px 0}
+.sum .topic+.topic{border-top:1px solid #0000000f}
+.sum .topic>div:first-child{flex:1;min-width:0}
+.sum .topic b{display:block;font-size:15px;line-height:1.25}
+.sum .topic small{color:var(--dim);font-size:12.5px}
+.tbar{width:86px;height:10px;border-radius:10px;background:#e0453a33;overflow:hidden;flex:none}
+.tbar i{display:block;height:100%;background:var(--green)}
+.tipbox{background:#e6f4fc;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45;margin:10px 0 4px;color:#1b3a4f}
+.sub{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700;margin:14px 0 8px}
+.trouble span small{font-weight:500;color:var(--dim)}
+.trouble.slow span{background:#f2a5161f;border-color:#f2a51699}
+.strong{margin-top:12px;color:var(--green2);font-weight:600;line-height:1.4}
+.clean{font-weight:900;font-size:18px;color:var(--green2);margin-bottom:4px}
+/* v1.3.2 (12 Dec 2026): every button and tappable thing reacts when pressed */
+button,#pn{transition:transform .08s,filter .12s,box-shadow .08s}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#pn{cursor:pointer;border-radius:8px}
+button.press{transform:scale(.95);filter:brightness(.92)}
+#pn.press{transform:scale(.96);filter:brightness(.8)}
+.game.press{transform:translateY(4px);box-shadow:0 2px 0 #0003}
+.go.press{transform:translateY(5px);box-shadow:0 2px 0 var(--greensh)}
+.opt.press{transform:translateY(5px);box-shadow:0 2px 0 #0000003a}
+.blow.press,.playbtn.press{transform:translateY(5px);box-shadow:0 2px 0 var(--bluesh)}
+.pbtn.press{transform:translateY(4px);box-shadow:0 2px 0 #8a6300}
+.btn2.press{transform:translateY(4px);box-shadow:0 1px 0 #0004}
+.btn2+.btn2.press{box-shadow:0 1px 0 var(--greensh)}
+.lvl.press{transform:translateY(3px);filter:brightness(.96)}
+.mode.press,.chip.press{transform:translateY(2px) scale(.97);filter:brightness(.94)}
+.valve.press{transform:translateY(10px);box-shadow:0 2px 0 #6b4a00,inset 0 -6px 0 #0002;filter:none}
+.valve.down.press{transform:translateY(22px);box-shadow:0 0 0 #6b4a00,inset 0 -6px 0 #0002}
+.avatar.press{transform:scale(.9) rotate(-6deg)}
+.go:disabled.press,.playbtn:disabled.press{transform:none;filter:none}
+@media (hover:hover){
+  button:not(:disabled):hover{filter:brightness(1.07)}
+  button.lvl:hover,button.mode:not(.on):hover,#pn:hover{filter:brightness(.97)}
+}
+.tapfx{position:fixed;overflow:hidden;pointer-events:none;z-index:7}
+.tapfx i{position:absolute;border-radius:50%;background:#ffffff66;transform:scale(0);animation:tapfx .45s ease-out forwards}
+.tapfx.dk i{background:#0077b333}
+@keyframes tapfx{to{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tapfx i{animation-duration:.25s}button.press,.press{transform:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===================== MB Rockstars (Martlesham Brass) — mock-up =====================
+   Note reading + Bb valve-fingering trainer. All notes are WRITTEN pitch for a
+   Bb treble-clef brass instrument; sounds play at concert pitch (a tone lower). */
+
+// ---------- music data ----------
+const LET = 'CDEFGAB';
+const SEMI = {C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+const LO = 54, HI = 84;                  // written F#3 .. C6
+// Standard Bb fingering by written MIDI number
+const FING = {54:'123',55:'13',56:'23',57:'12',58:'1',59:'2',60:'',61:'123',62:'13',63:'23',64:'12',65:'1',66:'2',67:'',
+  68:'23',69:'12',70:'1',71:'2',72:'',73:'12',74:'1',75:'2',76:'',77:'1',78:'2',79:'',80:'23',81:'12',82:'1',83:'2',84:''};
+// Accepted alternative fingerings (written MIDI): 3 for 1+2 everywhere, plus common upper-register alternatives
+const ALT = {57:['3'],64:['3'],69:['3'],73:['3'],74:['13'],75:['23'],76:['12','3'],78:['123'],79:['13'],81:['3']};
+// 4-valve (compensating) fingerings below written G3, for euphonium and basses (12 Dec 2026)
+const FING4 = {50:'134',51:'234',52:'124',53:'14'};
+const VSEMI = {'1':2,'2':1,'3':3,'4':5};
+// Trombone slide position = 1 + semitones the valve combination lowers (open = 1st, 2 = 2nd, 1 = 3rd, 1+2 or 3 = 4th ... 1+2+3 = 7th)
+const posOf = f => 1 + f.split('').reduce((a,v)=>a+VSEMI[v],0);
+function fingSet(w, inst){
+  let std = FING[w]!==undefined ? FING[w] : FING4[w], ok=[std,...(ALT[w]||[])];
+  if(inst==='v4'){   // the 4th valve replaces 1+3: 4 for 1+3, 2+4 for 1+2+3 (normal in the low register, accepted higher up)
+    const to4 = f => !f.includes('4') && f.includes('1') && f.includes('3') ? (f.replace('1','').replace('3','')+'4').split('').sort().join('') : null;
+    if(w<=62 && to4(std)) std=to4(std);
+    ok=[std,...ok,...ok.map(to4).filter(Boolean)];
+  }
+  return {std, ok:[...new Set(ok)]};
+}
+const KEYS = [
+  {name:'C major',acc:0},{name:'G major',acc:1},{name:'D major',acc:2},{name:'A major',acc:3},
+  {name:'F major',acc:-1},{name:'B♭ major',acc:-2},{name:'E♭ major',acc:-3}];
+const SH_ORDER='FCGDAEB', FL_ORDER='BEADGCF';
+const SH_STEPS=[10,7,11,8,5,9,6], FL_STEPS=[6,9,5,8,4,7,3];   // staff steps (C4=0) for key-signature symbols
+const LEVELS = [
+  {n:1,name:'Warm-up',  desc:'On the stave'},
+  {n:2,name:'Full range',desc:'Low F♯ to top C'},
+  {n:3,name:'♯ & ♭',     desc:'Accidentals'},
+  {n:4,name:'Key sigs', desc:'Up to 3♯/3♭'}];
+const RANKS = [[0,'Busker'],[150,'Practice-Room Hero'],[500,'Bandroom Regular'],[1200,'Section Star'],
+  [2500,'Principal Player'],[5000,'Solo Legend'],[10000,'Brass Immortal']];
+
+const midiOf = n => 12*(n.oct+1) + SEMI[n.l] + n.acc;
+const stepOf = n => (n.oct-4)*7 + LET.indexOf(n.l);
+const accSym = a => a>0?'♯':a<0?'♭':'';
+const nameOf = n => n.l + accSym(n.acc);
+const fromStep = s => ({l:LET[((s%7)+7)%7], oct:4+Math.floor(s/7)});
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = a => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a; };
+const keyAcc = (key,l) => key.acc>0 ? (SH_ORDER.slice(0,key.acc).includes(l)?1:0)
+                        : key.acc<0 ? (FL_ORDER.slice(0,-key.acc).includes(l)?-1:0) : 0;
+const odd = n => (n.l==='E'&&n.acc===1)||(n.l==='B'&&n.acc===1)||(n.l==='F'&&n.acc===-1)||(n.l==='C'&&n.acc===-1);
+const valveText = f => f==='' ? 'Open' : f.split('').join('+');
+
+// Note range and stave position for each clef / instrument (12 Dec 2026). Steps count letter names from middle C = 0.
+// Bass clef is for bass trombone, which reads in C (concert pitch): its notes sit 12 steps lower on the stave.
+function rangeOf(v){ v=v||{};
+  if(v.clef==='bass') return {clef:'bass',off:12,lo:40,hi:70,steps:{1:[-11,-1],2:[-12,4],3:[-12,4],4:[-12,4]}};
+  const four=v.inst==='v4';
+  return {clef:'treble',off:0,lo:four?50:LO,hi:HI,steps:{1:[1,11],2:[four?-6:-3,14],3:[four?-6:-4,14],4:[four?-6:-3,14]}};
+}
+function noteTopic(q){ const ds=q.ds;
+  if(q.key && q.acc) return 'Notes the key signature changes';
+  if(q.showAcc) return 'Sharps and flats';
+  if(ds<1) return 'Ledger lines below the stave';
+  if(ds>11) return 'Ledger lines above the stave';
+  return ds%2===0 ? 'Notes on lines' : 'Notes in spaces'; }
+function finishNote(q,v){ const R=rangeOf(v);
+  q.clef=R.clef; q.step=stepOf(q); q.ds=q.step+R.off; q.midi=midiOf(q); q.name=nameOf(q);
+  q.w   = R.clef==='bass' ? q.midi+14 : q.midi;   // the B♭ treble-clef note with the same fingering / slide position
+  q.snd = R.clef==='bass' ? q.midi+2  : q.midi;   // tone() sounds a tone below what it is given
+  q.topic=noteTopic(q); return q; }
+function makeQuestion(level, prev, v, fixedKey){
+  const R=rangeOf(v), [a,b]=R.steps[level];
+  for(let tries=0; tries<300; tries++){
+    const base=fromStep(rnd(a,b)); let q;
+    if(level<=2) q={...base,acc:0,showAcc:false};
+    else if(level===3){ const acc=Math.random()<.7?pick([-1,1]):0; q={...base,acc,showAcc:acc!==0}; }
+    else { const key=fixedKey||pick(KEYS.slice(1)); q={...base,acc:keyAcc(key,base.l),showAcc:false,key}; }
+    q.midi=midiOf(q);
+    if(q.midi<R.lo||q.midi>R.hi||odd(q)) continue;
+    if(prev && prev.midi===q.midi && prev.l===q.l) continue;
+    finishNote(q,v);
+    const fs=fingSet(q.w, v&&v.inst); q.fing=fs.std; q.fings=fs.ok;
+    q.pos=[...new Set(fs.ok.map(posOf))].sort((x,y)=>x-y); q.stdPos=posOf(fs.std);
+    return q;
+  }
+}
+function noteOptions(q, level){
+  const pc = q.midi%12;
+  let pool = [];
+  if(level<=2) pool = LET.split('').filter(l=>l!==q.l);
+  else {
+    for(const l of LET) for(const a of [-1,0,1]){ const n={l,acc:a,oct:4}; if(odd(n)) continue;
+      if(((SEMI[l]+a)%12+12)%12===pc) continue; pool.push(nameOf(n)); }
+    // make it tricky: prefer same-letter variants & neighbours
+    const near = shuffle(pool.filter(x=>x[0]===q.l)).slice(0,1);
+    pool = near.concat(shuffle(pool.filter(x=>!near.includes(x))));
+    return shuffle([q.name, ...pool.slice(0,3)]);
+  }
+  return shuffle([q.name, ...shuffle(pool).slice(0,3)]);
+}
+
+// ---------- staff drawing (SVG) ----------
+// Drawn as paths (not font glyphs) so it looks the same on every phone. Staff space = 16 units, G line at y=124.
+const CLEF = `<g class="clefp"><path d="M44 128 C34 132 30 120 38 114 C50 106 62 122 53 137 C44 150 20 146 20 126 C20 104 50 94 54 70 C57 52 50 42 45 45 C37 50 34 66 40 92 L48 168 C50 182 38 186 33 178"/><circle cx="35" cy="176" r="4.5"/></g>`;
+function accPath(a, x, y){
+  if(a>0) return `<g class="accp"><path d="M${x-3} ${y-12}V${y+14}M${x+3} ${y-14}V${y+12}"/><path class="thick" d="M${x-7} ${y-3}L${x+7} ${y-7}M${x-7} ${y+7}L${x+7} ${y+3}"/></g>`;
+  if(a<0) return `<g class="accp"><path d="M${x-4} ${y-22}V${y+6}"/><path class="thick" d="M${x-4} ${y+6}C${x+9} ${y-1} ${x+8} ${y-10} ${x-4} ${y-3}"/></g>`;
+  return `<g class="accp"><path d="M${x-4} ${y-16}V${y+6}M${x+4} ${y-6}V${y+16}"/><path class="thick" d="M${x-4} ${y+1}L${x+4} ${y-3}M${x-4} ${y+9}L${x+4} ${y+5}"/></g>`;
+}
+// Bass (F) clef: the big dot sits on the F line (4th line up), with two dots either side of that line (12 Dec 2026)
+const BASS_CLEF = `<g class="clefp"><path d="M23 91C21 77 33 70 43 71C56 72 61 84 58 98C55 114 41 129 20 140"/><circle cx="27" cy="92" r="6"/><circle cx="67" cy="84" r="3.2"/><circle cx="67" cy="100" r="3.2"/></g>`;
+function staffSVG(q,o){ o=o||{};
+  const W=o.W||340,H=210, y=s=>140-(s-2)*8, x=o.x||225, bass=q.clef==='bass';
+  let g=`<svg class="staff" viewBox="${o.vb||`0 0 ${W} ${H}`}" aria-label="note on ${bass?'bass':'treble'} clef">`;
+  for(let s=2;s<=10;s+=2) g+=`<line class="sl" x1="6" x2="${W-6}" y1="${y(s)}" y2="${y(s)}"/>`;
+  g+= bass ? BASS_CLEF : CLEF;
+  if(q.key && q.key.acc){   // bass clef key signatures sit one third (2 steps) lower than treble
+    const n=Math.abs(q.key.acc), st=q.key.acc>0?SH_STEPS:FL_STEPS;
+    for(let i=0;i<n;i++) g+=accPath(q.key.acc, (bass?84:78)+i*15, y(st[i]-(bass?2:0)));
+  }
+  if(q.ts){ const [a,b]=q.ts.split('/'); g+=tsText(a,b,q.key&&q.key.acc?96+Math.abs(q.key.acc)*15:104); }
+  if(q.step===undefined) return g+'</svg>';
+  const s=q.ds!==undefined?q.ds:q.step, ny=y(s);
+  if(s<2) for(let t=0;t>=s;t-=2) g+=`<line class="ll" x1="${x-15}" x2="${x+15}" y1="${y(t)}" y2="${y(t)}"/>`;
+  if(s>10) for(let t=12;t<=s;t+=2) g+=`<line class="ll" x1="${x-15}" x2="${x+15}" y1="${y(t)}" y2="${y(t)}"/>`;
+  if(q.showAcc) g+=accPath(q.acc, x-27, ny);
+  g+= s>=6 ? `<line class="stem" x1="${x-8.4}" x2="${x-8.4}" y1="${ny+2}" y2="${ny+52}"/>`
+           : `<line class="stem" x1="${x+8.4}" x2="${x+8.4}" y1="${ny-2}" y2="${ny-52}"/>`;
+  g+=`<ellipse class="nh" cx="${x}" cy="${ny}" rx="9.2" ry="6.4" transform="rotate(-22 ${x} ${ny})"/>`;
+  return g+'</svg>';
+}
+
+// ---------- sound (concert pitch = written - 2 semitones) ----------
+let AC=null;
+function tone(midi, good=true){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime, f=440*Math.pow(2,(midi-2-69)/12);
+    const o=AC.createOscillator(), o2=AC.createOscillator(), lp=AC.createBiquadFilter(), g=AC.createGain();
+    const vib=AC.createOscillator(), vg=AC.createGain();
+    o.type='sawtooth'; o2.type='square'; o.frequency.value=f; o2.frequency.value=f*1.003;
+    vib.frequency.value=5.5; vg.gain.value=f*0.006; vib.connect(vg); vg.connect(o.frequency);
+    lp.type='lowpass'; lp.Q.value=4; lp.frequency.setValueAtTime(400,t); lp.frequency.linearRampToValueAtTime(f*6,t+0.08);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(good?0.22:0.12,t+0.04); g.gain.setTargetAtTime(0,t+0.45,0.12);
+    o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(AC.destination);
+    [o,o2,vib].forEach(x=>{x.start(t);x.stop(t+1)});
+  }catch(e){}
+}
+// Silent audio unlock: phones only allow sound after a tap, so start the audio engine on the Go tap without playing a note
+function unlockAudio(force){
+  if(!S.sound && !force) return;
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended') AC.resume();
+    const b=AC.createBuffer(1,1,22050), src=AC.createBufferSource(); src.buffer=b; src.connect(AC.destination); src.start(0);
+  }catch(e){}
+}
+function buzz(){
+  if(!S.sound) return;
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain(); o.type='square'; o.frequency.value=110;
+    g.gain.setValueAtTime(.08,t); g.gain.linearRampToValueAtTime(0,t+.25); o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+.3);}catch(e){}
+}
+
+/* ===================== theory games (added 12 Dec 2026) =====================
+   Key Signatures, Time Signatures, Rests and Rhythm Ears. Each question is an object with
+   stage (SVG/HTML), opts (4 button labels), ans (index of the right one), label, answerText, trouble. */
+
+// ---- sound helpers ----
+function ac(force){ if(!S.sound && !force) return null;
+  try{ AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); return AC; }catch(e){ return null; } }
+function blip(a,dest,midi,t,dur,vol){ const f=440*Math.pow(2,(midi-2-69)/12);
+  const o=a.createOscillator(), o2=a.createOscillator(), lp=a.createBiquadFilter(), g=a.createGain();
+  o.type='sawtooth'; o2.type='square'; o.frequency.value=f; o2.frequency.value=f*1.003;
+  lp.type='lowpass'; lp.Q.value=3; lp.frequency.setValueAtTime(400,t); lp.frequency.linearRampToValueAtTime(f*5,t+0.05);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+0.02); g.gain.setValueAtTime(vol,t+Math.max(0.03,dur-0.05)); g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(dest); [o,o2].forEach(x=>{x.start(t);x.stop(t+dur+0.05)}); }
+function click(a,dest,t,accent,vol){ const o=a.createOscillator(), g=a.createGain(); o.type='sine'; o.frequency.value=accent?1900:1400;
+  g.gain.setValueAtTime(vol*(accent?1.3:1),t); g.gain.exponentialRampToValueAtTime(0.001,t+0.05); o.connect(g); g.connect(dest); o.start(t); o.stop(t+0.06); }
+function arpeggio(midis){ const a=ac(); if(!a) return; try{ const t=a.currentTime+0.02;
+  midis.forEach((m,i)=>blip(a,a.destination,m,t+i*0.11,i===midis.length-1?0.45:0.14,0.17)); }catch(e){} }
+const chime = () => arpeggio([72,79]);
+
+// ---- rhythm building blocks (durations in semiquavers: 4 = crotchet) ----
+const PAT={ // m: s = simple time (crotchet beat), c = compound time (dotted-crotchet beat); b = beats; grp = shows the beat grouping clearly
+  Q:{m:'s',b:1,ev:[4]}, E2:{m:'s',b:1,ev:[2,2],beam:1,grp:1}, S4:{m:'s',b:1,ev:[1,1,1,1],beam:1,grp:1},
+  DS:{m:'s',b:1,ev:[3,1],beam:1,grp:1}, ESS:{m:'s',b:1,ev:[2,1,1],beam:1,grp:1}, SSE:{m:'s',b:1,ev:[1,1,2],beam:1,grp:1},
+  H:{m:'s',b:2,ev:[8]}, DH:{m:'s',b:3,ev:[12]}, W:{m:'s',b:4,ev:[16]}, DQE:{m:'s',b:2,ev:[6,2]}, SYN:{m:'s',b:2,ev:[2,4,2]},
+  DQ:{m:'c',b:1,ev:[6],grp:1}, E3:{m:'c',b:1,ev:[2,2,2],beam:1,grp:1}, QE:{m:'c',b:1,ev:[4,2]}, EQ:{m:'c',b:1,ev:[2,4]}, DH6:{m:'c',b:2,ev:[12]}};
+const TS={
+  '2/4':{m:'s',beats:2,len:8, mean:'2 crotchet beats'}, '3/4':{m:'s',beats:3,len:12,mean:'3 crotchet beats'},
+  '4/4':{m:'s',beats:4,len:16,mean:'4 crotchet beats'}, '5/4':{m:'s',beats:5,len:20,mean:'5 crotchet beats'},
+  '2/2':{m:'s',beats:4,len:16,mean:'2 minim beats'},   '3/8':{m:'c',beats:1,len:6, mean:'3 quaver beats'},
+  '6/8':{m:'c',beats:2,len:12,mean:'2 dotted crotchet beats'}, '9/8':{m:'c',beats:3,len:18,mean:'3 dotted crotchet beats'},
+  '12/8':{m:'c',beats:4,len:24,mean:'4 dotted crotchet beats'}};
+function patOK(k,start,total){ const p=PAT[k];
+  if(p.m!=='s') return true;
+  if(k==='W') return total===4 && start===0;
+  if(k==='DH') return start===0 || (total===4 && start===1);
+  if(p.b===2) return total===3 || start%2===0;      // minims etc. start on beat 1 or 3 (any beat in 3/4)
+  return true; }
+function wpick(keys,w){ let t=0; keys.forEach(k=>t+=w[k]); let r=Math.random()*t; for(const k of keys){ r-=w[k]; if(r<=0) return k; } return keys[keys.length-1]; }
+function fillSpan(m,start,n,total,w){ const out=[]; let b=start;
+  while(b<start+n){ let c=Object.keys(w).filter(k=>PAT[k].m===m && w[k]>0 && b+PAT[k].b<=start+n && patOK(k,b,total));
+    if(!c.length) c=[m==='s'?'Q':'DQ']; const k=wpick(c,w); out.push({k,start:b}); b+=PAT[k].b; }
+  return out; }
+function mkBar(ts,segs){ const ev=[]; segs.forEach((s,i)=>PAT[s.k].ev.forEach(d=>ev.push({d,g:PAT[s.k].beam?i:null})));
+  return {ts,segs,ev,sig:ts+':'+ev.map(e=>e.d).join('.')}; }
+function genBar(ts,w,needGrp){ const T=TS[ts];
+  for(let i=0;i<80;i++){ const segs=fillSpan(T.m,0,T.beats,T.beats,w); if(needGrp && !segs.some(s=>PAT[s.k].grp)) continue; return mkBar(ts,segs); }
+  return mkBar(ts,fillSpan(T.m,0,T.beats,T.beats,{[T.m==='s'?'E2':'E3']:1})); }
+function mutate(bar,w){ const T=TS[bar.ts], i=rnd(0,bar.segs.length-1), s=bar.segs[i]; let n=PAT[s.k].b, cut=1;
+  if(Math.random()<.4 && i+1<bar.segs.length){ n+=PAT[bar.segs[i+1].k].b; cut=2; }
+  return mkBar(bar.ts, bar.segs.slice(0,i).concat(fillSpan(T.m,s.start,n,T.beats,w), bar.segs.slice(i+cut))); }
+
+// ---- rhythm notation (SVG, 5-line stave, middle line y=108) ----
+const WT={1:1,2:1.3,3:1.5,4:1.7,6:2,8:2.4,12:2.9,16:3.4};
+const BASE={16:16,12:8,8:8,6:4,4:4,3:2,2:2,1:1};
+// Time-signature numbers: each one is sized and placed from its measured ink so it fills exactly two
+// spaces (top number: lines 1-3, bottom number: lines 3-5), whatever serif font the phone has. (12 Dec 2026)
+const TS_FONT='"Times New Roman","Noto Serif","Droid Serif","DejaVu Serif",serif', TS_INK=30, tsCache={};
+function tsFit(t){ if(tsCache[t]) return tsCache[t]; let a=0.66, d=0;
+  try{ const c=document.createElement('canvas').getContext('2d'); c.font='bold 100px '+TS_FONT; const m=c.measureText(t);
+    if(m.actualBoundingBoxAscent>0){ a=m.actualBoundingBoxAscent/100; d=m.actualBoundingBoxDescent/100; } }catch(e){}
+  const size=TS_INK/(a+d); return tsCache[t]={size, down:TS_INK/2-d*size}; }
+const tsNum=(t,x,mid)=>{ const f=tsFit(t); return `<text class="tsd" x="${x}" y="${(mid+f.down).toFixed(2)}" font-size="${f.size.toFixed(2)}">${t}</text>`; };
+const tsText=(a,b,x)=>tsNum(a,x,92)+tsNum(b,x,124);
+const tsHTML=ts=>{ const [a,b]=ts.split('/'); return `<span class="tsig"><b>${a}</b><b>${b}</b></span>`; };
+function flag(sx,top){ return `<path class="fl" d="M${sx} ${top}C${sx+1} ${top+10} ${sx+14} ${top+13} ${sx+11} ${top+30}C${sx+10} ${top+20} ${sx+5} ${top+17} ${sx} ${top+14}Z"/>`; }
+function noteGlyph(d,x,beamed){ const y=108, b=BASE[d]; let s='';
+  if(b===16) s+=`<ellipse class="nho" cx="${x}" cy="${y}" rx="9" ry="6"/>`;
+  else s+=`<ellipse class="${b===8?'nho':'nh'}" cx="${x}" cy="${y}" rx="${b===8?8.2:8.8}" ry="${b===8?5.6:6.1}" transform="rotate(-22 ${x} ${y})"/>`;
+  if(b<16) s+=`<line class="stem" x1="${x+7.8}" x2="${x+7.8}" y1="${y-2}" y2="60"/>`;
+  if(!beamed && b<=2){ s+=flag(x+7.8,60); if(b===1) s+=flag(x+7.8,70); }
+  if(d!==b) s+=`<circle class="nh" cx="${x+(b===16?18:17)}" cy="100" r="2.8"/>`;
+  return s; }
+function restGlyph(d,x){ const b=BASE[d]; let s='';
+  if(b===16) s=`<rect class="rst" x="${x-9}" y="92" width="18" height="8"/>`;
+  else if(b===8) s=`<rect class="rst" x="${x-9}" y="100" width="18" height="8"/>`;
+  else if(b===4) s=`<path class="rsl" d="M${x-4} 84L${x+5} 95L${x-3} 105L${x+5} 116C${x-5} 110 ${x-8} 121 ${x+1} 130"/>`;
+  else if(b===2) s=`<circle class="rst" cx="${x-4}" cy="100" r="3.8"/><path class="rsl thin" d="M${x-5} 101C${x-1} 105 ${x+4} 103 ${x+6} 97L${x-1} 124"/>`;
+  else s=`<circle class="rst" cx="${x-1}" cy="100" r="3.6"/><circle class="rst" cx="${x-6}" cy="114" r="3.6"/>`+
+         `<path class="rsl thin" d="M${x-2} 101C${x+2} 105 ${x+7} 103 ${x+9} 97L${x-2} 132M${x-7} 115C${x-3} 119 ${x+2} 117 ${x+5} 111"/>`;
+  if(d!==b) s+=`<circle class="rst" cx="${x+(b>=8?16:14)}" cy="100" r="2.8"/>`;
+  return s; }
+const STAVE=(x1,x2)=>[76,92,108,124,140].map(y=>`<line class="sl" x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/>`).join('');
+function barSVG(ev,o){ const W=o.W||440; let s=STAVE(6,W-8)+`<line class="sl" x1="6" x2="6" y1="76" y2="140"/>`, x0=18;
+  if(o.ts==='?'){ s+=`<text class="tsq" x="34" y="108">?</text>`; x0=62; }
+  else if(o.ts){ const [a,b]=o.ts.split('/'); s+=tsText(a,b,32); x0=62; }
+  const items=ev.map(e=>({...e})); if(o.gap) items.push({d:o.gap,gap:1});
+  const tot=items.reduce((a,e)=>a+WT[e.d],0), u=(W-30-x0)/tot; let cx=x0;
+  items.forEach(e=>{ e.x=cx+12; e.w=WT[e.d]*u; cx+=e.w; });
+  s+=`<line class="sl" x1="${W-15}" x2="${W-15}" y1="76" y2="140"/><rect class="rst" x="${W-11}" y="76" width="5" height="64"/>`;
+  const groups={};
+  items.forEach(e=>{
+    if(e.gap){ const w=Math.max(34,e.w-6); s+=`<rect class="gapbox" x="${e.x-12}" y="80" width="${w}" height="56" rx="8"/><text class="gapq" x="${e.x-12+w/2}" y="108">?</text>`; return; }
+    if(e.rest){ s+=restGlyph(e.d,e.x+4); return; }
+    s+=noteGlyph(e.d,e.x,e.g!=null); if(e.g!=null)(groups[e.g]=groups[e.g]||[]).push(e); });
+  const sx=e=>e.x+7.8, beam=(x1,x2,y)=>`<polygon class="beam" points="${x1},${y} ${x2},${y} ${x2},${y+6.5} ${x1},${y+6.5}"/>`;
+  for(const k in groups){ const gs=groups[k]; if(gs.length<2) continue;
+    s+=beam(sx(gs[0]),sx(gs[gs.length-1]),60);
+    gs.forEach((e,i)=>{ if(BASE[e.d]!==1) return; const nx=gs[i+1], pv=gs[i-1];
+      if(nx && BASE[nx.d]===1) s+=beam(sx(e),sx(nx),70);
+      else if(!(pv && BASE[pv.d]===1)) s+= pv ? beam(sx(e)-11,sx(e),70) : beam(sx(e),sx(e)+11,70); }); }
+  const vb = o.crop==='opt' ? `0 52 ${W} 90` : `0 40 ${W} 130`;
+  return `<svg class="staff" viewBox="${vb}" aria-label="one bar of rhythm">${s}</svg>`; }
+function restStage(d){ return `<svg class="staff" viewBox="0 34 300 158" aria-label="a rest on the stave">${STAVE(6,294)}${CLEF}${restGlyph(d,175)}</svg>`; }
+function restPic(d){ return `<svg class="staff" viewBox="0 68 110 80" aria-label="rest">${STAVE(4,106)}${restGlyph(d,52)}</svg>`; }
+
+// ---- Key Signatures ----
+const KSIG=[{acc:0,maj:'C',min:'A'},{acc:1,maj:'G',min:'E'},{acc:2,maj:'D',min:'B'},{acc:3,maj:'A',min:'F♯'},{acc:4,maj:'E',min:'C♯'},
+  {acc:5,maj:'B',min:'G♯'},{acc:6,maj:'F♯',min:'D♯'},{acc:7,maj:'C♯',min:'A♯'},{acc:-1,maj:'F',min:'D'},{acc:-2,maj:'B♭',min:'G'},
+  {acc:-3,maj:'E♭',min:'C'},{acc:-4,maj:'A♭',min:'F'},{acc:-5,maj:'D♭',min:'B♭'},{acc:-6,maj:'G♭',min:'E♭'},{acc:-7,maj:'C♭',min:'A♭'}];
+const KEY_LV={1:{r:2},2:{r:4},3:{r:7},4:{r:5,minor:true}};
+const tonic = nm => { const pc=SEMI[nm[0]]+(nm.includes('♯')?1:nm.includes('♭')?-1:0); return 60+((pc%12)+12)%12; };
+const sigText = a => a===0?'No ♯/♭':Math.abs(a)+(a>0?'♯':'♭');
+function keyQ(level,prev){ const cfg=KEY_LV[level], pool=KSIG.filter(k=>Math.abs(k.acc)<=cfg.r);
+  let k; do{ k=pick(pool) }while(prev && prev.k===k);
+  const minor = !!cfg.minor && Math.random()<.5, nm = x => minor ? x.min+' minor' : x.maj+' major';
+  const others=pool.filter(x=>x!==k);
+  const trap=others.filter(x=> minor ? x.min===k.maj : (cfg.minor && x.maj===k.min));        // e.g. 1♯ minor → "G minor" trap
+  const near=shuffle(others.filter(x=>!trap.includes(x) && (Math.abs(x.acc-k.acc)===1 || (x.acc===-k.acc && x.acc!==0))));
+  const ds=[...new Set([...trap,...near.slice(0,2),...shuffle(others.slice())])].slice(0,3);
+  const os=shuffle([k,...ds]), t=tonic(minor?k.min:k.maj);
+  return {kind:'key', k, stage:staffSVG({key:{acc:k.acc}}), opts:os.map(nm), optNames:os.map(nm), ans:os.indexOf(k), optCls:'txt',
+    topic: minor?'Minor keys':k.acc>0?'Sharp keys':k.acc<0?'Flat keys':'No sharps or flats', short:`${sigText(k.acc)} = ${nm(k)}`,
+    label: cfg.minor ? (minor?'Which MINOR key?':'Which MAJOR key?') : 'Which major key?', answerText:nm(k), trouble:`${sigText(k.acc)} = ${nm(k)}`,
+    good:()=>arpeggio(minor?[t,t+3,t+7,t+12]:[t,t+4,t+7,t+12])}; }
+
+// ---- Time Signatures ----
+const TM_LV={
+  1:{ans:['2/4','3/4','4/4'], pool:['2/4','3/4','4/4','5/4'], w:{Q:3,E2:3,H:1.5,DH:.8,W:.4}},
+  2:{ans:['3/8','6/8','9/8','12/8'], pool:['2/4','3/4','4/4','3/8','6/8','9/8','12/8'], w:{DQ:2,E3:3,QE:2,DH6:.4}},
+  3:{ans:['2/4','3/4','4/4','3/8','6/8','9/8','12/8'], pool:['2/4','3/4','4/4','5/4','3/8','6/8','9/8','12/8'],
+     w:{Q:2.5,E2:3,S4:1,H:1.2,DH:.6,DQE:.8,DQ:2,E3:3,QE:2,EQ:1,DH6:.4}},
+  4:{mean:true, ans:['2/4','3/4','4/4','2/2','3/8','6/8','9/8','12/8']}};
+function timeQ(level,prev){ const cfg=TM_LV[level]; let ts; do{ ts=pick(cfg.ans) }while(prev && prev.ts===ts);
+  const T=TS[ts];
+  if(cfg.mean){ const os=shuffle([ts,...shuffle(cfg.ans.filter(x=>x!==ts)).slice(0,3)]);
+    return {kind:'time', ts, stage:staffSVG({ts}), opts:os.map(x=>TS[x].mean), optNames:os.map(x=>TS[x].mean), ans:os.indexOf(ts), optCls:'txt',
+      topic:'What the numbers mean', short:ts,
+      label:'What does it mean?', answerText:T.mean, trouble:`${ts} = ${T.mean}`, good:chime}; }
+  const bar=genBar(ts,cfg.w,true);
+  const cand=cfg.pool.filter(x=>x!==ts && !(TS[x].len===T.len && TS[x].m===T.m));
+  const twin=cand.filter(x=>TS[x].len===T.len);                       // 3/4 vs 6/8: same length, different beat
+  const ds=[...new Set([...twin,...shuffle(cand.slice())])].slice(0,3), os=shuffle([ts,...ds]);
+  return {kind:'time', ts, stage:barSVG(bar.ev,{ts:'?',crop:'stage'}), opts:os.map(tsHTML), optNames:os, ans:os.indexOf(ts),
+    topic: T.m==='c'?'Compound time (beats in 3s)':'Simple time (beats in 2s)', short:`Bar in ${ts}`,
+    label:'Which time signature?', answerText:ts, trouble:`Bar in ${ts}`, good:chime}; }
+
+// ---- Rests ----
+const RESTS=[{d:16,n:'Semibreve',b:'4'},{d:8,n:'Minim',b:'2'},{d:4,n:'Crotchet',b:'1'},{d:2,n:'Quaver',b:'½'},{d:1,n:'Semiquaver',b:'¼'},
+  {d:12,n:'Dotted minim',b:'3'},{d:6,n:'Dotted crotchet',b:'1½'},{d:3,n:'Dotted quaver',b:'¾'}];
+const RS_LV={1:{pool:[16,8,4,2],ask:'name'},2:{pool:[16,8,4,2,1],ask:'beats'},3:{pool:[16,8,4,2,1,12,6,3],ask:'name'},4:{bar:true}};
+const beatsTxt = b => b+(['1','½','¼','¾'].includes(b)?' beat':' beats');
+function restQ(level,prev){ const cfg=RS_LV[level];
+  if(cfg.bar){ let gap,bar;
+    do{ gap=pick([1,2,4,4,8,8]); bar=mkBar('4/4',fillSpan('s',0,gap===8?2:3,4,{Q:3,E2:3,H:1.5,DQE:.6}));
+        if(gap<=2) bar.ev.push({d:gap===2?2:3,g:null}); bar.sig+='+'+gap; }while(prev && prev.sig===bar.sig);
+    const R=RESTS.find(r=>r.d===gap), os=shuffle([gap,...shuffle([16,8,4,2,1].filter(d=>d!==gap)).slice(0,3)]);
+    return {kind:'rest', sig:bar.sig, stage:barSVG(bar.ev,{ts:'4/4',gap,crop:'stage'}), opts:os.map(d=>`<span class="pic">${restPic(d)}</span>`),
+      ans:os.indexOf(gap), optCls:'pic', optNames:os.map(d=>RESTS.find(r=>r.d===d).n.toLowerCase()+' rest'), topic:'Finishing a bar with a rest', short:`Finish the bar: ${R.n.toLowerCase()} rest`,
+      label:'Which rest finishes the bar?', answerText:R.n+' rest', trouble:`Finish the bar: ${R.n.toLowerCase()} rest`, good:chime}; }
+  let d; do{ d=pick(cfg.pool) }while(prev && prev.d===d);
+  const R=RESTS.find(r=>r.d===d), cand=RESTS.filter(r=>cfg.pool.includes(r.d) && r!==R);
+  const base=x=>x.n.replace('Dotted ','').toLowerCase(), twin=cand.filter(r=>base(r)===base(R));
+  const os=shuffle([R,...[...new Set([...twin,...shuffle(cand.slice())])].slice(0,3)]);
+  return {kind:'rest', d, stage:restStage(d), opts:os.map(x=>cfg.ask==='beats'?x.b:x.n), ans:os.indexOf(R), optCls:cfg.ask==='beats'?'':'txt',
+    optNames:os.map(x=>cfg.ask==='beats'?beatsTxt(x.b):x.n.toLowerCase()+' rest'), short: cfg.ask==='beats'?`${R.n} rest = ${beatsTxt(R.b)}`:`${R.n} rest`,
+    topic: [12,6,3].includes(d)?'Dotted rests':d>=8?'Semibreve and minim rests':'Crotchet, quaver and semiquaver rests',
+    label: cfg.ask==='beats'?'How many crotchet beats? (in 4/4)':'Name this rest', answerText: cfg.ask==='beats'?beatsTxt(R.b):R.n+' rest',
+    trouble:`${R.n} rest = ${beatsTxt(R.b)}`, good:chime}; }
+
+// ---- Rhythm Ears: hear a bar, pick it from 4 ----
+const RH_LV={
+  1:{ts:['4/4'], w:{Q:3,E2:3,H:2,W:.4}},
+  2:{ts:['4/4','4/4','3/4'], w:{Q:3,E2:3,H:2,DH:1,DQE:1.5}},
+  3:{ts:['4/4'], w:{Q:2,E2:2,H:1,DQE:1,S4:1.5,ESS:1.2,SSE:1.2}},
+  4:{ts:['4/4','6/8'], w:{Q:1.5,E2:1.5,H:.7,DQE:1,S4:1,ESS:1,SSE:1,DS:1.5,SYN:1.5,DQ:2,E3:2,QE:2,EQ:1.5,DH6:.6}}};
+function rhythmQ(level,prev){ const cfg=RH_LV[level]; let ts,bar;
+  do{ ts=pick(cfg.ts); bar=genBar(ts,cfg.w,false); }while(prev && prev.sig===bar.sig);
+  const bars=[bar], seen=new Set([bar.sig]);
+  for(let t=0; bars.length<4 && t<400; t++){ const m = t<250 ? mutate(bar,cfg.w) : genBar(ts,cfg.w,false); if(!seen.has(m.sig)){ seen.add(m.sig); bars.push(m); } }
+  const os=shuffle(bars.slice());
+  return {kind:'rhythm', ts, sig:bar.sig, events:bar.ev, topic:rhythmTopic(ts,bar.segs),
+    stage:`<div class="listen"><div class="ear">🎧 One bar of clicks to count you in, then the rhythm</div><button class="playbtn" id="replay">▶ Play it again</button></div>`,
+    opts:os.map(b=>`<span class="pic">${barSVG(b.ev,{ts,crop:'opt'})}</span>`), ans:os.indexOf(bar), optCls:'pic wide',
+    label:`${ts} · listen, then pick`, answerText:'', trouble:null, good:chime}; }
+function schedRhythm(q,a,bus){ const T=TS[q.ts], beatLen=T.len/T.beats, sx = T.m==='c' ? 60/66/6 : 60/92/4, bs=beatLen*sx;
+  const t=a.currentTime+0.12, t1=t+T.beats*bs; let pos=0;
+  for(let b=0;b<T.beats;b++){ click(a,bus,t+b*bs,b===0,0.14); click(a,bus,t1+b*bs,b===0,0.045); }
+  q.events.forEach(e=>{ blip(a,bus,67,t1+pos*sx,Math.max(0.07,Math.min(0.9,e.d*sx*0.8)),0.2); pos+=e.d; });
+  return (t1-a.currentTime)+T.len*sx+0.15; }
+function stopBus(q){ if(q && q.bus){ try{ q.bus.disconnect() }catch(e){} q.bus=null; } if(q) q.busy=false; }
+function playQ(first){ const q=G&&G.q; if(!q || q.kind!=='rhythm' || q.busy) return;
+  const a=ac(true);   // the rhythm game plays even when the sound button is off: it is a listening game
+  if(!a){ const e=app.querySelector('.ear'); if(e) e.textContent='Sound isn\'t available on this device'; return; }
+  try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination); const dur=schedRhythm(q,a,q.bus); q.busy=true;
+    const btn=$('#replay'); if(btn){ btn.textContent='🔊 Listening…'; btn.disabled=true; }
+    if(first) G.qStart=performance.now()+dur*1000;
+    setTimeout(()=>{ q.busy=false; if(G && G.q===q){ const b=$('#replay'); if(b){ b.textContent='▶ Play it again'; b.disabled=false; } } }, dur*1000);
+  }catch(e){} }
+
+function rhythmTopic(ts,segs){ const ks=segs.map(s=>s.k);
+  if(ts==='6/8') return '6/8 rhythms';
+  if(ks.includes('SYN')) return 'Syncopation';
+  if(ks.some(k=>['DS','ESS','SSE','S4'].includes(k))) return 'Semiquavers';
+  if(ks.some(k=>['DQE','DH'].includes(k))) return 'Dotted rhythms';
+  return 'Crotchets, quavers and minims'; }
+
+// ---- Find The Note: see the name, pick the stave that shows it (12 Dec 2026) ----
+function findQ(level,prev,v){ const R=rangeOf(v); let q;
+  do{ q=makeQuestion(level,null,v) }while(prev && prev.ansName===q.name);
+  const pc=n=>((n.midi%12)+12)%12, picks=[q];
+  if(level===3) for(const a of shuffle([-1,0,1])){ if(a===q.acc) continue;      // same letter, different sign: the tricky one
+    const d=finishNote({l:q.l,oct:q.oct,acc:a,showAcc:a!==0},v); if(odd(d)||d.midi<R.lo||d.midi>R.hi) continue; picks.push(d); break; }
+  for(let t=0; picks.length<4 && t<400; t++){ const d=makeQuestion(level,null,v,q.key);
+    if(d && !picks.some(p=>p.name===d.name || pc(p)===pc(d))) picks.push(d); }
+  const os=shuffle(picks.slice()), pic=d=>`<span class="pic">${staffSVG(d,{W:220,x:160,vb:'0 16 220 186'})}</span>`;
+  return {kind:'find', ansName:q.name, topic:q.topic, short:q.name,
+    stage:`<div class="ask"><small>Find this note</small><b>${q.name}</b>${q.key?`<span>in ${q.key.name}</span>`:''}</div>`,
+    opts:os.map(pic), optNames:os.map(d=>d.name), ans:os.indexOf(q), optCls:'pic', label:'',
+    answerText:'', trouble:`Find ${q.name}${R.clef==='bass'?' (bass clef)':''}`, good:()=>tone(q.snd,true)}; }
+
+// ---- Note Lengths: see the name, pick the note (or rest) (12 Dec 2026) ----
+const LENS=[{d:16,n:'Semibreve',b:'4'},{d:8,n:'Minim',b:'2'},{d:4,n:'Crotchet',b:'1'},{d:2,n:'Quaver',b:'½'},{d:1,n:'Semiquaver',b:'¼'},
+  {d:12,n:'Dotted minim',b:'3'},{d:6,n:'Dotted crotchet',b:'1½'},{d:3,n:'Dotted quaver',b:'¾'}];
+const LN_LV={1:{pool:[16,8,4,2]},2:{pool:[16,8,4,2,1,12]},3:{pool:[16,8,4,2,1,12,6,3]},4:{pool:[16,8,4,2,1,12,6,3],rests:true}};
+function lenPic(it){ return `<svg class="staff" viewBox="0 50 110 96" aria-label="${it.rest?'rest':'note'}">${STAVE(4,106)}${it.rest?restGlyph(it.d,52):noteGlyph(it.d,46,false)}</svg>`; }
+function lengthQ(level,prev){ const cfg=LN_LV[level], items=[];
+  cfg.pool.forEach(d=>{ items.push({d,rest:false}); if(cfg.rests) items.push({d,rest:true}); });
+  const L=it=>LENS.find(x=>x.d===it.d), nm=it=>it.rest?L(it).n+' rest':L(it).n+(cfg.rests?' note':'');
+  let A; do{ A=pick(items) }while(prev && prev.sig===nm(A));
+  const others=items.filter(x=>x!==A), base=x=>L(x).n.replace('Dotted ','').toLowerCase();
+  const twin=others.filter(x=>(cfg.rests && x.d===A.d) || base(x)===base(A));   // the same length as a rest, or dotted/plain pairs
+  const ds=[...new Set([...shuffle(twin).slice(0,2),...shuffle(others.slice())])].slice(0,3), os=shuffle([A,...ds]);
+  const dotted=[12,6,3].includes(A.d), beats=beatsTxt(L(A).b);
+  return {kind:'length', sig:nm(A), stage:`<div class="ask"><small>Find the</small><b>${nm(A)}</b></div>`,
+    opts:os.map(it=>`<span class="pic">${lenPic(it)}</span>`), optNames:os.map(it=>nm(it).toLowerCase()), ans:os.indexOf(A), optCls:'pic',
+    label:'', answerText:`${nm(A)} = ${beats}`, trouble:`${nm(A)} = ${beats}`, short:nm(A),
+    topic: A.rest?'Notes or rests':dotted?'Dotted notes':A.d<=2?'Quavers and semiquavers':'Semibreves, minims and crotchets', good:chime}; }
+
+// ---- end-of-game tips for each topic (12 Dec 2026) ----
+function topicTip(t,v){ const bass=v&&v.clef==='bass';
+  const T={
+    'Notes on lines': bass?'Bass clef lines, bottom to top: G B D F A (Good Boys Deserve Football Always).':'Treble clef lines, bottom to top: E G B D F (Every Good Boy Deserves Football).',
+    'Notes in spaces': bass?'Bass clef spaces, bottom to top: A C E G (All Cows Eat Grass).':'Treble clef spaces spell F A C E from the bottom. D hangs just under the stave, G sits just above it.',
+    'Ledger lines below the stave': bass?'Count down from the bottom line, G: F hangs just below it and E sits on the first ledger line.':'Middle C sits on the first ledger line below. Count down from there: B just under it, A on the second ledger line, G under that.',
+    'Ledger lines above the stave': bass?'Count up from the top line, A: B sits on top and middle C is on the first ledger line above.':'Count up from the top line, F: G sits on top, A is on the first ledger line, C on the second.',
+    'Sharps and flats':'A sharp raises a note by a semitone and a flat lowers it. The sign sits just before the note, on the same line or space.',
+    'Notes the key signature changes':'Read the key signature first: every note on a line or space with a sharp or flat at the start is played sharp or flat all the way through.',
+    'Sharp keys':'Sharp keys: the key is a semitone above the last sharp (last sharp F♯ = G major).',
+    'Flat keys':'Flat keys: the second-to-last flat names the key (B♭ E♭ = B♭ major). One flat is F major.',
+    'Minor keys':'A minor key shares its key signature with the major key a minor third above: 1♯ is G major or E minor.',
+    'No sharps or flats':'No sharps or flats: C major, or its relative minor, A minor.',
+    'Simple time (beats in 2s)':'Simple time: each beat splits into 2. Count the crotchet beats in the bar: that is the top number, over 4.',
+    'Compound time (beats in 3s)':'Compound time: quavers come in groups of 3. Count the groups and times by 3, over 8: 2 groups = 6/8.',
+    'What the numbers mean':'Top number: how many beats. Bottom: what kind (2 = minim, 4 = crotchet, 8 = quaver).',
+    'Semibreve and minim rests':'The semibreve rest hangs below the 4th line; the minim rest sits on top of the middle line.',
+    'Crotchet, quaver and semiquaver rests':'Crotchet rest: the zig-zag. Quaver rest: one flag. Semiquaver rest: two flags.',
+    'Dotted rests':'A dot adds half the length again: a dotted crotchet rest lasts 1½ beats.',
+    'Finishing a bar with a rest':'Add up the beats already in the bar and take them away from 4: that is the rest you need.',
+    'Crotchets, quavers and minims':'Count "1 & 2 & 3 & 4 &" with the clicks: quavers land on the numbers and the "&"s.',
+    'Dotted rhythms':'A dotted crotchet lasts 1½ beats, so the quaver after it lands on the "&".',
+    'Semiquavers':'Four semiquavers fit in one beat: count "1 e & a".',
+    'Syncopation':'In syncopation the long note starts off the beat: tap the beat and clap on the "&".',
+    '6/8 rhythms':'In 6/8 count 2 big beats, each split into 3: "1 & a 2 & a".',
+    'Semibreves, minims and crotchets':'Semibreve: hollow, no stem (4 beats). Minim: hollow with a stem (2). Crotchet: filled in, with a stem (1).',
+    'Quavers and semiquavers':'A quaver has one flag (½ beat), a semiquaver has two (¼ beat).',
+    'Dotted notes':'A dot adds half the length again: dotted minim = 3 beats, dotted crotchet = 1½, dotted quaver = ¾.',
+    'Notes or rests':'Notes have a head and a stem; rests sit in the stave with no head. Match the length first, then check note or rest.'};
+  return T[t]||''; }
+const INST_TIP={v3:'Valve 2 lowers a note by a semitone, valve 1 by a tone, 1+2 (or 3) by three semitones.',
+  v4:'On 4 valves the 4th valve replaces 1+3: low G and D are 4, low F♯ and C♯ are 2+4.',
+  slide:'Each position out lowers the note a semitone: 1st (closed) to 7th (all the way out). 2nd = valve 2, 3rd = valve 1, 4th = valves 1+2.',
+  bass:'Each position out lowers the note a semitone: 1st (closed) to 7th (all the way out). Low E is 7th, F 6th, G 4th, B♭ 1st.'};
+
+// ---- the games ----
+const NOTE_TIP=v=>v&&v.clef==='bass'?'Tip: Good Boys Deserve Football Always (lines) · All Cows Eat Grass (spaces)':'Tip: Every Good Boy Deserves Football (lines) · F A C E (spaces)';
+const GAMES={
+  note:{title:'Name That Note',desc:'See the note, pick its name from 4.',ico:'🎼',cls:'g1',levels:LEVELS,tip:NOTE_TIP},
+  find:{title:'Find The Note',desc:'See the note name, find it on the stave.',ico:'🔎',cls:'g7',make:findQ,levels:LEVELS,tip:NOTE_TIP},
+  valve:{title:'Valve Rush',desc:'Press the valves, or pick the slide position.',ico:'🎺',cls:'g2',levels:LEVELS},
+  length:{title:'Note Lengths',desc:'See the name, pick the right note.',ico:'♩',cls:'g8',make:lengthQ,
+    levels:[{n:1,name:'Basics',desc:'Semibreve, minim, crotchet, quaver'},{n:2,name:'Short & long',desc:'Adds semiquaver and dotted minim'},{n:3,name:'Dotted',desc:'All the dotted notes'},{n:4,name:'Notes & rests',desc:'Is it the note or the rest?'}],
+    tip:'Hollow heads last longest: semibreve 4 beats, minim 2. Filled in: crotchet 1, quaver ½ (one flag), semiquaver ¼ (two flags). A dot adds half again.'},
+  key:{title:'Key Signatures',desc:'Name the key from its sharps or flats.',ico:'♯',cls:'g3',make:keyQ,
+    levels:[{n:1,name:'Starter',desc:'Up to 2 sharps or flats'},{n:2,name:'Up to 4♯/♭',desc:'Up to 4 sharps or flats'},{n:3,name:'All keys',desc:'All 15 major keys'},{n:4,name:'Minor too',desc:'Major or minor, up to 5♯/♭'}],
+    tip:'Sharps go F C G D A E B, flats B E A D G C F. Sharp keys: a semitone above the last sharp. Flat keys: the second-to-last flat.'},
+  time:{title:'Time Signatures',desc:'Count the bar, pick its time signature.',ico:'⏱️',cls:'g5',make:timeQ,
+    levels:[{n:1,name:'Simple',desc:'2/4, 3/4 and 4/4'},{n:2,name:'Compound',desc:'3/8, 6/8, 9/8 and 12/8'},{n:3,name:'Mixed',desc:'Simple and compound together'},{n:4,name:'Meaning',desc:'What the two numbers mean'}],
+    tip:'Top number: how many beats. Bottom: what kind (2 = minim, 4 = crotchet, 8 = quaver). Quavers grouped in 3s = compound time.'},
+  rest:{title:'Rests',desc:'Name the rest, count it, finish the bar.',ico:'🤫',cls:'g4',make:restQ,
+    levels:[{n:1,name:'Name it',desc:'Semibreve to quaver rests'},{n:2,name:'Beats',desc:'How many beats each rest lasts'},{n:3,name:'Dotted',desc:'Dotted rests too'},{n:4,name:'Fill the bar',desc:'Pick the rest that completes the bar'}],
+    tip:'The semibreve rest hangs below a line; the minim rest sits on top of one. A dot adds half again.'},
+  rhythm:{title:'Rhythm Ears',desc:'Listen, then pick the rhythm you heard.',ico:'👂',cls:'g6',make:rhythmQ,
+    levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers, minims'},{n:2,name:'Dotted',desc:'Dotted notes, and 3/4'},{n:3,name:'Semiquavers',desc:'Adds semiquavers'},{n:4,name:'Tricky + 6/8',desc:'Syncopation and 6/8'}],
+    tip:'Count "1 & 2 & 3 & 4 &" along with the clicks. Tap ▶ to hear it again.'}};
+
+// ---------- saved progress ----------
+const SAVE_KEY='brassblitz.v1';   // kept from the first mock-up so saved progress still loads
+let S = Object.assign({name:'Rockstar',avatar:'🎺',coins:0,xp:0,best:{},sound:true,game:'note',level:1,mode:'gig',played:0,trouble:{},clef:'treble',inst:'v3'},
+  (()=>{ try{ return JSON.parse(localStorage.getItem(SAVE_KEY)||'{}') }catch(e){ return {} } })());
+if(!S.mb){ if(/ Kid$/.test(S.name)) S.name='Rockstar'; S.mb=1; }
+if(!GAMES[S.game]) S.game='note';
+if(!['treble','bass'].includes(S.clef)) S.clef='treble';
+if(!['v3','v4','slide','bass'].includes(S.inst)) S.inst='v3';
+// Clef / instrument choices (12 Dec 2026). Best scores for the first choice keep their old keys.
+const VARS={
+  note:{lbl:'Which clef?',key:'clef',opts:[['treble','Treble clef','B♭ brass band parts'],['bass','Bass clef','Bass trombone, in C']]},
+  valve:{lbl:'Which instrument?',key:'inst',opts:[['v3','3 valves','Cornet, flugel, horn, baritone'],['v4','4 valves','Euphonium and basses'],['slide','Trombone','Slide positions, treble clef B♭'],['bass','Bass trombone','Slide positions, bass clef in C']]}};
+VARS.find=VARS.note;
+function vOf(game){ if(game==='valve') return {inst:S.inst, clef:S.inst==='bass'?'bass':'treble'};
+  if(game==='note'||game==='find') return {clef:S.clef, inst:'v3'}; return {}; }
+function vKey(game){ const VC=VARS[game]; if(!VC) return ''; const k=S[VC.key]; return k===VC.opts[0][0]?'':k; }
+function vName(game){ const VC=VARS[game]; if(!VC) return ''; const o=VC.opts.find(x=>x[0]===S[VC.key]); return o?o[1]:''; }
+const bestKey=(game,n)=>game+'-'+n+(vKey(game)?'-'+vKey(game):'');
+const slideInst=v=>v&&(v.inst==='slide'||v.inst==='bass');
+function lvDesc(game,l){ if(!VARS[game] || l.n!==2) return l.desc||'';
+  const v=vOf(game); return v.clef==='bass'?'Low E to the G above middle C':v.inst==='v4'?'Low D to top C':'Low G to top C'; }
+const tipOf=(game,v)=>{ const t=GAMES[game].tip; return typeof t==='function'?t(v):(t||''); };
+const save = () => { try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)) }catch(e){} };
+function rankOf(xp){ let i=0; while(i+1<RANKS.length && xp>=RANKS[i+1][0]) i++;
+  const lo=RANKS[i][0], hi=RANKS[i+1]?RANKS[i+1][0]:lo; return {name:RANKS[i][1], pct: hi>lo?Math.round((xp-lo)/(hi-lo)*100):100, next:RANKS[i+1]}; }
+
+const app = document.getElementById('app');
+const LOGO='data:image/png;base64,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qLtynsMOO8x+7AXthkIOOeSQcLuwyy67hP9+7LHH7CGpYJI688wzY115c845Z6iu9yf0GwK/+OKLYcSUfegi+Dmvvvpqe5gTY8eOjRxvBYMLMdFZoN1VefbaOlHipptush97Y9lll22dB9U+D7QVG/eaxs0331woYINj8UfHbX1IyiCgpT+gzxMYtQr1CpeMfdAIszZhjVmyZjinjv+F/Kia1rK81lpr2UMTscMOO7SORY3NCnKI5fi8KxHbC/3b8hrDKDYg5yAIphN46623wiIHLhcXgi87qybUa+jTBOYlhqD2wSIYUgiqR3XNA/bQcq4VV1yx9XcbAOFjrBGMHj26dRwZPFlBQIgcz/49DzAI6etnUkClJiySyLL33nvPKxxUawNEbeUB37f44osHl156aaKfne0MIZv6ukXInkLtzmpT6BX0SQI/99xzoRplHybC/hIXRFFfIjM7VlA573333Rf+nZVcr4S8/L7gHHIcRrSsYMWX48kJzgPivO0900LSBga3JGAjGDBgQOsYos7ygIlRzoG3IA2s9HoS00IJIiaEvoY+R2DU4bh0PgxUuCbKgjb2aHVZxyXzQvmCgnOi6hPl9fHHH9shiSBWWb6XpP08OOGEE1rnwEpPjS17H9Ms80BvJ8jYygpCUuV4AlTSJg0NtAXun71uBGt2X0KfITCqMCVq7AND2CMdffTRpatRGMb0Syb7RYIqZBIhG4nIJh8QdUWROTkndbKygOoccuywYcPsx17Q9xCVnkmFonoQmwliq622soc4wYop58niMgI8J72HxnJtgaaTFG1GNpXWSLSsvfba4VagL6BPEJjUtbhSNYTm8bkLWQxXcVhttdVa30WIoUBcOqjyqJS+oOqknO+8886zHydijz32aB2LiysPtPpfROUkUUPOwz3KAlZsORaV3RWyin2DyDN+JxNpHAh5dVmrSaS488477fCeQ88TmACKOAszPsw4gwurG1FGWVcHC14C+T7UNsiK4YoXj1WZqKYsoK6VnA+DWBboY1lJs0L7ormnWHnzgklTrgVfOXnUPiD1UAds8Jss0Gj0HhtLdBIIudxggw3a3g2RQw89NNHnX3f0LIFx5ZDFYh8IQhoaiehxYI+kXQ/E6OYF6t6CCy7YOhcvisQkE7NLOGEW4IuWcy2//PL240Qce+yxrWMJJskKvSWARHGTnw/Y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5ZRT7LDS0RUCg4MOOijyA4kHHTdunB3aoEFP4YQTToi821nbseZF1wgMXN3UydCgrWKDBr0IV2VJ6nW52td0Al0lMHWSrHMboTrfm2++aYc3aFBrSPtVLVQ8ff755+3QjqGrBAbjx4+P5EUi8803X1jsqy/iq6++sn/q16h7twQfUAfdNr5Hbr31Vju0o+g6gQH73qmmmiry46kt3S3Vo5s49thjQ18gFRU76VKoM2iURreE5ZdfPgwppLOlT6vTOgLLsqvR32WXXWaHdhyVEBjQkc01g5GS2MslQy2oG0ZDMfl9FD6ge0B/Su5gUnbFA3R7tSoDFI+fccYZI7/ltNNOs0O7gsoIDK655prIjUA22mgjO7Rn8dxzz0V+HzLNNNOEBpD+gEGDBrX9djoGLrroomGqXS+BLo8uG06VlWcqJTA455xzIjcE2WqrrfpE9pKOi2UltrW0r7/+entILcGzoEE2Pn265/mWDqYDhmhaU045ZVslCupE9Yp9gCireeaZJ/Ke0jS9SlROYODyoyFrrbVWoSbTVQP1eaGFFmr9Hl58XgQqMsjfWInLTjErG0wy+poR/Po+OOuss1rHQIBeBIZXOh7a95PgjapRCwIDV6AHQvNjcit7EVp9xlX2xRdfhH//7LPP2gjBViIJO+64Y7D11luH+6wnn3wy16rFSnjvvfeGkqXkLy1N7DNB8On74OKLL24dU4c2tFmBwcq156X1Sx1QGwID+gbZG4UsvPDCPWn0GT58eOs3QEIN+sDKZ7TaiAMaiA2QZ/945pln2qGJ2H777VvHkxHmo9l88MEHodorx80888zBkUceGcqWW27ptcWh+bscz/YBtblXMHbs2FBD0vceWW211cJGdXVArQgMXDWEELI6UGV6BajP888/f+v6b7/99rbP11hjjdZnuJniQJSavRciWXJMqYiij/XpxaNzummZ8+6777Y+QwugWVsa8CgwAct5hgwZYofUEjfddJOzKMW6667rvf/vBmpHYIChw944BFXmkUcescNrCaqSyHXPNNNMbcEL+D91O9QkFfrKK69sjVt88cUjfZDvv/9+e0gEqOxcgz7Op7DC8ccf3xq/zTbb2I+9QdJK1u+uEvZ6RehhlGf70knUksDgkksuidxAhASIW265xQ6vHQ4++ODWNdvUyW233bb1GXvjpFanWDllLGozqq9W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';
+const AVATARS=['🎺','🎸','🦄','🐯','🤖','👽','🐸','🦊','🐧','🔥'];
+
+// ---------- screens: 1 pick a game -> 2 pick a level -> 3 play (12 Dec 2026) ----------
+let pickedLevel=null, histPushed=false;
+function stepHead(n,text){ return `<div class="step"><span class="stepn">${n}</span>${text}</div>`; }
+function home(){
+  if(histPushed){ histPushed=false; try{ history.back(); return; }catch(e){} }
+  showHome();
+}
+function showHome(){
+  const r=rankOf(S.xp);
+  app.innerHTML = `
+  <div class="brand"><div class="mb"><img src="${LOGO}" alt="Martlesham Brass logo"></div>
+    <div><div class="logo">MB <span>Rockstars</span></div></div>
+    <button class="iconbtn" id="snd">${S.sound?'🔊':'🔇'}</button></div>
+  <div class="card player">
+    <button class="avatar" id="av">${S.avatar}</button>
+    <div style="flex:1;min-width:0">
+      <div class="pname" id="pn">${esc(S.name)} ✏️</div>
+      <div class="rank">${r.name}</div>
+      <div class="xpbar"><i style="width:${r.pct}%"></i></div>
+      <div class="small">${r.next?`${r.next[0]-S.xp} XP to ${r.next[1]}`:'Top rank!'}</div>
+    </div>
+    <div class="coins">🪙 ${S.coins}<small>coins</small></div>
+  </div>
+  ${stepHead(1,'Pick a game')}
+  <div class="games">
+    ${Object.keys(GAMES).map(k=>{ const g=GAMES[k]; return `<button class="game ${g.cls}" data-g="${k}"><h3>${g.title}</h3><p>${g.desc}</p><span class="ico">${g.ico}</span></button>`; }).join('')}
+  </div>
+  <div class="small foot">Treble and bass clef · valves and slide · ${S.played} games played</div>`;
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ S.game=b.dataset.g; save(); pickedLevel=null;
+    try{ history.pushState({mbr:'levels'},''); histPushed=true; }catch(e){ histPushed=false; }
+    levels(); });
+  $('#snd').onclick=()=>{S.sound=!S.sound;save();showHome()};
+  $('#av').onclick=()=>{S.avatar=AVATARS[(AVATARS.indexOf(S.avatar)+1)%AVATARS.length];save();showHome()};
+  $('#pn').onclick=()=>{ const pn=$('#pn');
+    pn.innerHTML=`<input id="ni" maxlength="20" value="${esc(S.name)}" style="font:inherit;font-size:16px;width:100%;border-radius:10px;border:0;padding:6px 8px">`;
+    const i=$('#ni'); i.focus(); i.select(); pn.onclick=null;
+    const done=()=>{ const n=i.value.trim(); if(n){S.name=n.slice(0,20);save()} showHome(); };
+    i.onblur=done; i.onkeydown=e=>{ if(e.key==='Enter') i.blur(); }; };
+  window.scrollTo(0,0);
+}
+function levels(){
+  const GM=GAMES[S.game];
+  const lvCards = GM.levels.map(l=>{ const b=S.best[bestKey(S.game,l.n)];
+    return `<button class="lvl ${pickedLevel===l.n?'on':''}" data-l="${l.n}"><span class="lvn">${l.n}</span>
+      <span class="lvt"><b>${l.name}</b><small>${lvDesc(S.game,l)}</small></span>
+      <span class="lvb"><small>Best</small>${b?b.score:'–'}</span></button>`; }).join('');
+  const notes = !!VARS[S.game], VC=VARS[S.game];
+  const varCard = VC ? `<div class="card"><div class="lbl">${VC.lbl}</div><div class="modes" style="margin-top:0">${VC.opts.map(([k,t,d])=>
+    `<button class="mode ${S[VC.key]===k?'on':''}" data-vk="${k}">${t}<small>${d}</small></button>`).join('')}</div></div>` : '';
+  app.innerHTML = `
+  <div class="lvhead ${GM.cls}"><button class="back" id="back" aria-label="Back to games"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button>
+    <div><h2>${GM.title}</h2><p>${GM.desc}</p></div><span class="ico">${GM.ico}</span></div>
+  ${varCard?'<div style="height:14px"></div>'+varCard:''}
+  ${stepHead(2,'Pick a level')}
+  <div class="lvls">${lvCards}</div>
+  <div class="card">
+    <div class="lbl">How do you want to play?</div>
+    <div class="modes">
+      <button class="mode ${S.mode==='gig'?'on':''}" data-m="gig">⚡ Gig<small>${S.game==='rhythm'?90:60} seconds, beat your best</small></button>
+      <button class="mode ${S.mode==='practice'?'on':''}" data-m="practice">🎯 Practice<small>20 ${notes?'notes':'questions'}, no clock, tips</small></button>
+    </div>
+  </div>
+  ${stepHead(3,'Press play')}
+  <button class="go" id="go" ${pickedLevel?'':'disabled'}>${pickedLevel?`PLAY LEVEL ${pickedLevel} ▶`:'Pick a level first'}</button>
+  ${S.game==='rhythm'?'<div class="small foot">Rhythm Ears plays sound even when the app is muted.</div>':''}`;
+  app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ pickedLevel=+b.dataset.l; S.level=pickedLevel; save(); levels(); });
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; save(); levels(); });
+  app.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{ S[VC.key]=b.dataset.vk; save(); levels(); });
+  $('#back').onclick=home;
+  $('#go').onclick=()=>{ if(!pickedLevel) return; S.level=pickedLevel; unlockAudio(S.game==='rhythm'); countdown(start); };
+}
+// phone back button / browser back: game -> levels, levels -> games
+window.addEventListener('popstate',()=>{
+  if(document.querySelector('.countdown')) document.querySelectorAll('.countdown').forEach(d=>d.remove());
+  if(G){ stopBus(G.q); G=null; try{ history.pushState({mbr:'levels'},''); histPushed=true; }catch(e){} levels(); return; }
+  histPushed=false; showHome();
+});
+const $ = s => app.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function countdown(done){
+  const d=document.createElement('div'); d.className='countdown'; document.body.appendChild(d);
+  let n=3; const step=()=>{ if(!d.isConnected) return; if(n===0){d.remove();done();return} d.innerHTML=`<i>${n}</i>`; n--; setTimeout(step,650); }; step();
+}
+
+// ---------- game ----------
+let G=null;
+function start(){
+  G={game:S.game,level:S.level,mode:S.mode,score:0,streak:0,bestStreak:0,correct:0,total:0,
+     t0:performance.now(),dur:S.game==='rhythm'?90000:60000,lock:false,q:null,wrong:{},valves:new Set(),times:[],
+     v:vOf(S.game),vk:vKey(S.game),vn:vName(S.game),topics:{},mix:{},slow:{}};
+  next(); if(G.mode==='gig') tick();
+}
+function tick(){
+  if(!G) return;
+  const left=Math.max(0,G.dur-(performance.now()-G.t0));
+  const bar=$('.timer>i'); if(bar){ bar.style.width=(left/G.dur*100)+'%'; bar.style.backgroundPosition=(100-left/G.dur*100)+'% 0'; }
+  const tl=$('#tl'); if(tl) tl.textContent=Math.ceil(left/1000);
+  if(left<=0) return finish();
+  requestAnimationFrame(tick);
+}
+function next(){
+  stopBus(G.q);
+  G.q = GAMES[G.game].make ? GAMES[G.game].make(G.level,G.q,G.v) : makeQuestion(G.level,G.q,G.v); G.qStart=performance.now(); G.lock=false; G.valves=new Set();
+  draw();
+}
+function draw(){
+  const q=G.q, mult=1+Math.min(4,Math.floor(G.streak/5));
+  const hud = `<div class="hud"><button class="quit" id="quit" aria-label="Quit game"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="hudbox"><small>Score</small><b id="sc">${G.score}</b></div>
+    ${G.mode==='gig'?`<div class="hudbox"><small>Time</small><b id="tl">${Math.max(0,Math.ceil((G.dur-(performance.now()-G.t0))/1000))}</b></div>`:`<div class="hudbox"><small>${q.kind?'Question':'Note'}</small><b>${G.total+1}/20</b></div>`}
+    <div class="combo">${G.streak>=5?`🔥x${mult}`:G.streak?`${G.streak}✓`:''}</div></div>
+    ${G.mode==='gig'?'<div class="timer"><i></i></div>':''}
+    <div class="stage" id="stage">${q.kind?q.stage:staffSVG(q)}<div class="qrow" id="qrow"><span class="keyname">${q.kind?(q.label||''):q.key?q.key.name:''}</span></div></div>`;
+  if(q.kind){
+    app.innerHTML = hud + `<div class="opts ${q.optCls||''}">${q.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${o}</button>`).join('')}</div>
+      <div class="hintline">${G.mode==='practice'?tipOf(G.game,G.v):''}</div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerChoice(+b.dataset.i));
+    if(q.kind==='rhythm'){ $('#replay').onclick=()=>playQ(false); playQ(true); }
+  } else if(G.game==='note'){
+    G.opts=noteOptions(q,G.level);
+    app.innerHTML = hud + `<div class="opts">${G.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${o}</button>`).join('')}</div>
+      <div class="hintline">${G.mode==='practice'?tipOf('note',G.v):''}</div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerNote(+b.dataset.i));
+  } else if(slideInst(G.v)){
+    app.innerHTML = hud + `<div class="slide"><div class="slbar"><i id="slx"></i></div>
+      <div class="pos">${[1,2,3,4,5,6,7].map(p=>`<button class="pbtn" data-p="${p}">${p}</button>`).join('')}</div></div>
+      <div class="hintline" id="vh">Tap the slide position: 1 = closed, 7 = all the way out. Alternative positions count too.</div>`;
+    app.querySelectorAll('.pbtn').forEach(b=>b.onclick=()=>answerSlide(+b.dataset.p));
+  } else {
+    const vs=G.v.inst==='v4'?[1,2,3,4]:[1,2,3];
+    app.innerHTML = hud + `<div class="valves ${vs.length===4?'four':''}">${vs.map(v=>`<button class="valve" data-v="${v}"><span>${v}</span></button>`).join('')}</div>
+      <button class="blow" id="blow">BLOW! 🎺</button>
+      <div class="hintline" id="vh">Press the valves you need (none = open), then Blow. Alternative fingerings count too.</div>`;
+    app.querySelectorAll('.valve').forEach(b=>b.onclick=()=>toggleValve(b.dataset.v));
+    $('#blow').onclick=answerValve;
+  }
+  $('#quit').onclick=()=>{ stopBus(G&&G.q); G=null; levels(); };
+}
+function toggleValve(v){
+  if(G.lock) return;
+  G.valves.has(v)?G.valves.delete(v):G.valves.add(v);
+  app.querySelector(`[data-v="${v}"]`).classList.toggle('down',G.valves.has(v));
+}
+function answerNote(i){
+  if(G.lock) return;
+  const ok = G.opts[i]===G.q.name;
+  const btns=app.querySelectorAll('.opt');
+  if(!ok){ btns[i].classList.add('wrong'); btns[G.opts.indexOf(G.q.name)].classList.add('right'); }
+  else btns[i].classList.add('right');
+  resolve(ok, G.q.name, G.opts[i], G.q.name);
+}
+function answerChoice(i){
+  if(G.lock) return;
+  const q=G.q, ok=i===q.ans, btns=app.querySelectorAll('.opt');
+  stopBus(q);
+  btns[q.ans].classList.add('right'); if(!ok) btns[i].classList.add('wrong');
+  resolve(ok, q.trouble, q.optNames?q.optNames[i]:null, q.answerText);
+}
+function answerValve(){
+  if(G.lock) return;
+  const q=G.q, got=[...G.valves].sort().join(''), std = got===q.fing, ok = q.fings.includes(got);
+  if(ok && !std){ const h=$('#vh'); if(h){ h.textContent=`✓ Alternative fingering. Standard is ${valveText(q.fing)}`; h.classList.add('alt'); } }
+  if(!ok) app.querySelectorAll('.valve').forEach(b=>{ const v=b.dataset.v; b.classList.toggle('down',q.fing.includes(v)); b.classList.toggle('hint',q.fing.includes(v)); });
+  q.short=`${q.name} = ${valveText(q.fing)}`;
+  resolve(ok, `${q.name} = ${q.fings.map(valveText).join(' or ')}`, valveText(got), q.fings.map(valveText).join(' / '));
+}
+function answerSlide(p){
+  if(G.lock) return;
+  const q=G.q, ok=q.pos.includes(p), btns=app.querySelectorAll('.pbtn'), slx=$('#slx');
+  if(slx) slx.style.width=(12+(p-1)*88/6)+'%';
+  btns[p-1].classList.add(ok?'right':'wrong');
+  if(!ok) q.pos.forEach(x=>btns[x-1].classList.add('hint'));
+  if(ok && p!==q.stdPos){ const h=$('#vh'); if(h){ h.textContent=`✓ Alternative position. The usual one is ${q.stdPos}`; h.classList.add('alt'); } }
+  q.short=`${q.name} = position ${q.stdPos}`;
+  resolve(ok, `${q.name} = position ${q.pos.join(' or ')}`, 'position '+p, 'Position '+q.pos.join(' / '));
+}
+function resolve(ok, label, picked, shown){
+  G.lock=true; G.total++;
+  const q=G.q, ms=Math.max(0,performance.now()-G.qStart), stage=$('#stage'), short=q.short||label;
+  if(q.topic){ const t=G.topics[q.topic]=G.topics[q.topic]||{n:0,ok:0}; t.n++; if(ok) t.ok++; }
+  if(ok){
+    G.correct++; G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); G.times.push(ms);
+    if(ms>4000 && q.kind!=='rhythm' && short) G.slow[short]=Math.max(G.slow[short]||0,ms);
+    const mult=1+Math.min(4,Math.floor((G.streak-1)/5)), speed=ms<1500?5:ms<3000?2:0, pts=(10+speed)*mult;
+    G.score+=pts; stage.classList.add('good'); stage.insertAdjacentHTML('beforeend',`<div class="pop">+${pts}</div>`);
+    if(q.kind) q.good&&q.good(); else tone(q.snd,true);
+  } else {
+    G.streak=0; if(label) G.wrong[label]=(G.wrong[label]||0)+1; stage.classList.add('bad'); buzz();
+    if(picked && short){ const k=short+'\u0001'+picked; G.mix[k]=(G.mix[k]||0)+1; }
+    if(shown) ($('#qrow')||stage).insertAdjacentHTML('beforeend',`<span class="answer">${shown}</span>`);
+    if(!q.kind) setTimeout(()=>G&&tone(G.q.snd,false),250);
+  }
+  const sc=$('#sc'); if(sc) sc.textContent=G.score;
+  const wait = ok ? 380 : (G.mode==='gig'?(G.q.kind==='rhythm'?1400:900):(G.q.kind?2000:1600));
+  setTimeout(()=>{ if(!G) return;
+    if(G.mode==='practice' && G.total>=20) return finish();
+    if(G.mode==='gig' && performance.now()-G.t0>=G.dur) return;   // tick() will finish
+    next(); }, wait);
+}
+function finish(){
+  const g=G; G=null; if(!g) return; stopBus(g.q);
+  const mins = g.mode==='gig' ? g.dur/60000 : Math.max(0.25,(performance.now()-g.t0)/60000);
+  const bpm = Math.round(g.correct/mins);
+  const acc = g.total?Math.round(g.correct/g.total*100):0;
+  const coins = Math.round(g.score/10), xp = g.score;
+  S.coins+=coins; S.xp+=xp; S.played++;
+  for(const k in g.wrong) S.trouble[g.game+':'+k]=(S.trouble[g.game+':'+k]||0)+g.wrong[k];
+  const key=g.game+'-'+g.level+(g.vk?'-'+g.vk:''); let isBest=false;
+  if(g.mode==='gig' && (!S.best[key] || g.score>S.best[key].score)){ S.best[key]={score:g.score,bpm}; isBest=g.score>0; }
+  save();
+  const troubles=Object.keys(g.wrong);
+  app.innerHTML=`
+    <div class="logo" style="font-size:30px">${g.mode==='gig'?'GIG OVER!':'PRACTICE DONE!'}</div>
+    <div class="tag">${GAMES[g.game].title}${g.vn?' · '+g.vn:''} · Level ${g.level} ${GAMES[g.game].levels[g.level-1].name}</div>
+    <div class="card">
+      <div class="big">${g.score}</div>
+      ${isBest?'<div class="newbest">★ NEW PERSONAL BEST ★</div>':''}
+      <div class="stats">
+        <div class="stat"><b>${g.correct}/${g.total}</b><small>Correct</small></div>
+        <div class="stat"><b>${acc}%</b><small>Accuracy</small></div>
+        <div class="stat"><b>${bpm}</b><small>BPM speed</small></div>
+        <div class="stat"><b>${g.bestStreak}</b><small>Best streak</small></div>
+        <div class="stat"><b>+${coins}</b><small>Coins</small></div>
+        <div class="stat"><b>+${xp}</b><small>XP</small></div>
+      </div>
+      <div class="small" style="text-align:center">BPM = correct answers per minute. Aim to beat your best!</div>
+    </div>
+    ${summaryCard(g)}
+    <div class="row2"><button class="btn2" id="again">↻ Again</button><button class="btn2" id="hm">☰ Levels</button></div>`;
+  $('#again').onclick=()=>countdown(start); $('#hm').onclick=()=>{ pickedLevel=g.level; levels(); };
+  if(isBest||acc===100&&g.total>=10) confetti();
+}
+// End-of-game summary: weakest topics first, a tip, the mix-ups and the slow answers (12 Dec 2026)
+function summaryCard(g){
+  if(!g.total) return '';
+  const tops=Object.entries(g.topics).map(([t,x])=>({t,n:x.n,ok:x.ok,p:x.ok/x.n}));
+  const weak=tops.filter(x=>x.ok<x.n).sort((a,b)=>a.p-b.p||b.n-a.n);
+  const strong=tops.filter(x=>x.ok===x.n).sort((a,b)=>b.n-a.n).map(x=>x.t);
+  const mix=Object.entries(g.mix).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const slow=Object.entries(g.slow).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+  const lv=GAMES[g.game].levels.length;
+  if(!weak.length && !slow.length && !mix.length)
+    return `<div class="card sum"><div class="lbl">What to work on</div><div class="clean">🌟 Nothing to fix this time!</div>
+      <div class="small">${g.level<lv?`Ready for Level ${g.level+1}?`:g.mode==='practice'?'Try a Gig round against the clock.':'Go again and beat your best score.'}</div></div>`;
+  let h=`<div class="card sum"><div class="lbl">What to work on</div>`;
+  weak.forEach(x=>{ h+=`<div class="topic"><div><b>${x.t}</b><small>${x.ok} of ${x.n} right</small></div><div class="tbar"><i style="width:${Math.round(x.p*100)}%"></i></div></div>`; });
+  const tips=[]; if(weak.length){ const t=topicTip(weak[0].t,g.v); if(t) tips.push(t); }
+  if(g.game==='valve' && (mix.length||weak.length) && INST_TIP[g.v.inst]) tips.push(INST_TIP[g.v.inst]);
+  tips.forEach(t=>{ h+=`<div class="tipbox">💡 ${t}</div>`; });
+  if(mix.length) h+=`<div class="sub">Mix-ups</div><div class="trouble">${mix.map(([k,n])=>{ const [a,p]=k.split('\u0001');
+    return `<span>${a}<small> · you picked ${p}</small>${n>1?' ×'+n:''}</span>`; }).join('')}</div>`;
+  if(slow.length) h+=`<div class="sub">Right, but slow (over 4 seconds)</div><div class="trouble slow">${slow.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  if(strong.length) h+=`<div class="small strong">✓ Solid: ${strong.join(', ')}</div>`;
+  return h+'</div>';
+}
+function confetti(){
+  const cols=['#38be70','#0099e6','#1b1b1b','#2a9a59','#7fd6a4'];
+  for(let i=0;i<70;i++){ const c=document.createElement('i'); c.className='confetti';
+    c.style.left=Math.random()*100+'vw'; c.style.background=pick(cols); c.style.animationDuration=(1.8+Math.random()*1.8)+'s';
+    c.style.animationDelay=Math.random()*.5+'s'; document.body.appendChild(c); setTimeout(()=>c.remove(),4500); }
+}
+document.addEventListener('keydown',e=>{
+  if(!G||G.lock) return;
+  if(G.game==='valve'){
+    if(slideInst(G.v)){ if(e.key.length===1 && '1234567'.includes(e.key)) answerSlide(+e.key); }
+    else { if(e.key.length===1 && (G.v.inst==='v4'?'1234':'123').includes(e.key)) toggleValve(e.key); if(e.key===' '||e.key==='Enter'){e.preventDefault();answerValve();} } }
+  else if('1234'.includes(e.key)) (G.q.kind?answerChoice:answerNote)(+e.key-1);
+});
+// v1.3.2 (12 Dec 2026): press effect + ripple on every button, also for keyboard shortcuts
+(function(){
+  const SEL='button,#pn';
+  const LIGHT=/\b(lvl|mode|chip|pbtn|valve|iconbtn|pname)\b/;
+  function ripple(el,x,y){
+    const r=el.getBoundingClientRect(); if(!r.width) return;
+    const box=document.createElement('div'); box.className='tapfx'+(LIGHT.test(el.className)&&!/\bon\b/.test(el.className)?' dk':'');
+    box.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(el).borderRadius}`;
+    if(x==null){ x=r.left+r.width/2; y=r.top+r.height/2; }
+    const d=2*Math.hypot(Math.max(x-r.left,r.right-x),Math.max(y-r.top,r.bottom-y));
+    const c=document.createElement('i'); c.style.cssText=`width:${d}px;height:${d}px;left:${x-r.left-d/2}px;top:${y-r.top-d/2}px`;
+    box.appendChild(c); document.body.appendChild(box);
+    c.addEventListener('animationend',()=>box.remove()); setTimeout(()=>box.remove(),800);
+  }
+  let held=null, t0=0;
+  function release(){ const el=held; if(!el) return; held=null;
+    setTimeout(()=>el.classList.remove('press'),Math.max(0,130-(Date.now()-t0))); }
+  document.addEventListener('pointerdown',e=>{
+    if(e.button>0 || (e.target.closest&&e.target.closest('input'))) return;
+    const el=e.target.closest&&e.target.closest(SEL); if(!el||el.disabled) return;
+    release(); held=el; t0=Date.now(); el.classList.add('press'); ripple(el,e.clientX,e.clientY);
+  },true);
+  ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,release,true));
+  window.flashBtn=el=>{ if(!el||el.disabled) return; el.classList.add('press'); ripple(el); setTimeout(()=>el.classList.remove('press'),130); };
+  document.addEventListener('keydown',e=>{
+    if(!G||!/^[1-7]$/.test(e.key)&&e.key!==' '&&e.key!=='Enter') return;
+    if(e.target.closest&&e.target.closest('input')) return;
+    const k=e.key, q=s=>app.querySelector(s);
+    const el=(k===' '||k==='Enter')?q('#blow'):(q(`.valve[data-v="${k}"]`)||q(`.pbtn[data-p="${k}"]`)||q(`.opt[data-i="${+k-1}"]`));
+    if(el) flashBtn(el);
+  },true);
+})();
+home();
+</script>
+</body>
+</html>
