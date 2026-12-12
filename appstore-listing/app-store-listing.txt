@@ -82,6 +82,7 @@ COPYRIGHT: 2026 Martlesham Brass
 
 SCREENSHOTS (iPhone; 1 to 10 allowed; PNG, no transparency)
 Pick the folder that matches the size box you are uploading into (each box only accepts its own pixel sizes):
+  "iPhone with Dynamic Island (medium display)" box (6.1/6.3-inch): screenshots/iphone-6.3-captioned/ (1206 x 2622), or iphone-6.1-captioned/ (1179 x 2556).
   "iPhone 6.9-inch Display" box: screenshots/iphone-6.9-captioned/ (1320 x 2868). If refused, use iphone-6.7-captioned/ (1290 x 2796).
   "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
   Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.

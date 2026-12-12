@@ -11,6 +11,8 @@ const SIZES = {
   'iphone-6.5': { width: 428, height: 926, dpr: 3 },  // 1284 x 2778
   'iphone-6.7': { width: 430, height: 932, dpr: 3 },  // 1290 x 2796
   'iphone-6.5-old': { width: 414, height: 896, dpr: 3 },  // 1242 x 2688
+  'iphone-6.3': { width: 402, height: 874, dpr: 3 },  // 1206 x 2622 (Dynamic Island, medium)
+  'iphone-6.1': { width: 393, height: 852, dpr: 3 },  // 1179 x 2556 (Dynamic Island, medium)
 };
 const SEED = {
   name: 'Rockstar', avatar: '🎺', coins: 214, xp: 1730, sound: true, game: 'note', level: 1, mode: 'gig', played: 23,
