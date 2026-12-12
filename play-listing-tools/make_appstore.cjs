@@ -10,7 +10,7 @@ const ASSETS = 'C:/Users/Adam/Documents/mb-rockstars-app/assets';
 const DARK = '#1b1b1b', GREEN = '#38be70', BLUE = '#0099e6';
 const FONT = "Segoe UI, Arial, sans-serif";
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const SIZES = { 'iphone-6.9': [1320, 2868], 'iphone-6.5': [1284, 2778] };
+const SIZES = { 'iphone-6.9': [1320, 2868], 'iphone-6.5': [1284, 2778], 'iphone-6.7': [1290, 2796], 'iphone-6.5-old': [1242, 2688] };
 
 // App Store order: strongest first (only the first 3 show in search results).
 const CAPTIONS = [

@@ -81,8 +81,10 @@ MARKETING URL (optional): https://www.martleshambrass.co.uk/
 COPYRIGHT: 2026 Martlesham Brass
 
 SCREENSHOTS (iPhone; 1 to 10 allowed; PNG, no transparency)
-Upload the 6.9-inch set: screenshots/iphone-6.9-captioned/ (1320 x 2868, recommended) or screenshots/iphone-6.9-plain/.
-App Store Connect scales these down for smaller iPhones. If it also asks for 6.5-inch, use screenshots/iphone-6.5-captioned/ (1284 x 2778).
+Pick the folder that matches the size box you are uploading into (each box only accepts its own pixel sizes):
+  "iPhone 6.9-inch Display" box: screenshots/iphone-6.9-captioned/ (1320 x 2868). If refused, use iphone-6.7-captioned/ (1290 x 2796).
+  "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
+  Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.
 The files are numbered in the suggested order (the first three show in search results):
  01 home              Eight music games for brass band players
  02 name-that-note    Name the note against the clock

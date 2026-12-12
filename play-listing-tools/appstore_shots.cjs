@@ -9,6 +9,8 @@ const OUT = process.argv[2];
 const SIZES = {
   'iphone-6.9': { width: 440, height: 956, dpr: 3 },  // 1320 x 2868
   'iphone-6.5': { width: 428, height: 926, dpr: 3 },  // 1284 x 2778
+  'iphone-6.7': { width: 430, height: 932, dpr: 3 },  // 1290 x 2796
+  'iphone-6.5-old': { width: 414, height: 896, dpr: 3 },  // 1242 x 2688
 };
 const SEED = {
   name: 'Rockstar', avatar: '🎺', coins: 214, xp: 1730, sound: true, game: 'note', level: 1, mode: 'gig', played: 23,
