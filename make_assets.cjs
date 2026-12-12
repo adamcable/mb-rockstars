@@ -39,5 +39,14 @@ async function splash(file) {
   await sharp({ create: { width: S, height: S, channels: 4, background: DARK } }).png().toFile(A('icon-background.png'));
   await splash('splash.png');
   await splash('splash-dark.png');
+  // Android 12+ launch screen ignores splash.png and shows windowSplashScreenAnimatedIcon at 288dp
+  // (1152px on xxxhdpi). ic_launcher_foreground is only 192px there, so it looked blurry; this is a
+  // full-size icon instead (12 Dec 2026). Content must sit inside the central 192dp circle (2/3 width).
+  const C = 1152, dd = 700, ring = 372;
+  const ringSvg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${C}" height="${C}"><circle cx="${C/2}" cy="${C/2}" r="${ring}" fill="none" stroke="${BLUE}" stroke-width="18"/></svg>`);
+  const nodpi = path.join(__dirname, 'android', 'app', 'src', 'main', 'res', 'drawable-nodpi');
+  require('fs').mkdirSync(nodpi, { recursive: true });
+  await sharp(ringSvg).composite([{ input: await logoDisc(dd), left: (C - dd) / 2, top: (C - dd) / 2 }])
+    .png().toFile(path.join(nodpi, 'splash_icon.png'));
   console.log('assets done');
 })().catch(e => { console.error(e); process.exit(1); });
