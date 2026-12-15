@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   simtest:
-    runs-on: macos-15-intel   # Apple-chip runners were out of capacity on 15 Dec 2026
+    runs-on: ${{ startsWith(github.ref_name, 'simtest-intel') && 'macos-15-intel' || 'macos-latest' }}   # tag simtest-intel-* if Apple-chip runners are busy
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -48,9 +48,9 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p "$RUNNER_TEMP/results"; L="$RUNNER_TEMP/results/touch-tool-install.txt"
-          { uname -m; brew tap cameroncooke/axe && brew install axe && axe --version; } >"$L" 2>&1 || {
+          { uname -m; brew tap cameroncooke/axe && { brew trust cameroncooke/axe || true; } && brew install axe && axe --version; } >"$L" 2>&1 || {
             echo "== AXe not available, trying idb" >>"$L"
-            { brew tap facebook/fb && brew install idb-companion &&
+            { brew tap facebook/fb && { brew trust facebook/fb || true; } && brew install idb-companion &&
               python3 -m venv "$RUNNER_TEMP/idb" && "$RUNNER_TEMP/idb/bin/pip" install fb-idb &&
               echo "$RUNNER_TEMP/idb/bin" >> "$GITHUB_PATH"; } >>"$L" 2>&1; }
           tail -n 30 "$L"
