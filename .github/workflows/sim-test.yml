@@ -1,0 +1,116 @@
+# Plays through MB Rockstars on an iPhone and an iPad simulator, like an App Store reviewer would.
+# Made by Claude, 15 Dec 2026, after the "2.1 App Completeness" rejection.
+#
+# Start it by pushing a tag such as simtest-1 (or "Run workflow" on the Actions tab).
+# The test build gets ios/ci/autotest.js added, which plays every game; ios/ci/simtest.sh
+# turns its requests into real screen touches and screenshots. Store builds never include it.
+# Screenshots, the app's console log and a summary are pushed to the branch sim-results-<run number>,
+# so they can be read without a GitHub login.
+name: Simulator test
+
+on:
+  push:
+    tags: ['simtest-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  simtest:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Use the newest Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install and sync Capacitor
+        run: |
+          npm ci
+          npx cap sync ios
+
+      - name: Add the test driver to this build only
+        run: |
+          cp ios/ci/autotest.js ios/App/App/public/autotest.js
+          perl -0pi -e 's#</body>#<script src="autotest.js"></script>\n</body>#' ios/App/App/public/index.html
+          grep -c 'autotest.js' ios/App/App/public/index.html
+
+      - name: Install a screen-touch tool (best effort)
+        continue-on-error: true
+        run: |
+          brew tap cameroncooke/axe >/dev/null && brew install axe >/dev/null && axe --version || {
+            echo "AXe not available, trying idb"
+            brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null &&
+            python3 -m venv "$RUNNER_TEMP/idb" && "$RUNNER_TEMP/idb/bin/pip" install -q fb-idb &&
+            echo "$RUNNER_TEMP/idb/bin" >> "$GITHUB_PATH"; }
+
+      - name: Pick simulators
+        id: sims
+        run: |
+          xcrun simctl list runtimes
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, subprocess, re
+          d = json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','-j']))['devices']
+          def ver(rt): return [int(x) for x in re.findall(r'\d+', rt.split('iOS')[-1])] if 'iOS' in rt else [-1]
+          rts = sorted([r for r in d if 'iOS' in r and d[r]], key=ver, reverse=True)
+          def pick(prefs):
+              for rt in rts:
+                  for p in prefs:
+                      for dev in d[rt]:
+                          if re.fullmatch(p, dev['name']): return dev['udid'], dev['name'], rt.split('.')[-1]
+              return '', '', ''
+          ph = pick([r'iPhone \d+ Pro', r'iPhone \d+', r'iPhone.*'])
+          pad = pick([r'iPad Air 11-inch.*', r'iPad Air.*', r'iPad \(.*', r'iPad.*'])
+          print(f"phone={ph[0]}\nphone_name={ph[1]} ({ph[2]})\npad={pad[0]}\npad_name={pad[1]} ({pad[2]})")
+          EOF
+          cat "$GITHUB_OUTPUT"
+
+      - name: Build for the simulator
+        working-directory: ios/App
+        run: |
+          set -o pipefail
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -destination "id=${{ steps.sims.outputs.phone }}" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO build | tail -n 20
+          ls "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app"
+
+      - name: Test on iPhone (real touches)
+        run: |
+          chmod +x ios/ci/simtest.sh
+          ios/ci/simtest.sh "${{ steps.sims.outputs.phone }}" "${{ steps.sims.outputs.phone_name }}" \
+            "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/results/iphone" 1
+
+      - name: Test on iPad (iPhone app in compatibility mode)
+        if: ${{ always() && steps.sims.outputs.pad != '' }}
+        run: |
+          ios/ci/simtest.sh "${{ steps.sims.outputs.pad }}" "${{ steps.sims.outputs.pad_name }}" \
+            "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/results/ipad" 0
+
+      - name: Push results to a branch
+        if: ${{ always() }}
+        run: |
+          R="$RUNNER_TEMP/results"; mkdir -p "$R"
+          {
+            echo "MB Rockstars simulator test, run ${{ github.run_number }}, commit ${GITHUB_SHA::7}"
+            echo "Xcode: $(xcodebuild -version | head -1)"
+            echo "iPhone: ${{ steps.sims.outputs.phone_name }}   iPad: ${{ steps.sims.outputs.pad_name }}"
+            for d in iphone ipad; do [ -f "$R/$d/events.txt" ] || continue
+              echo; echo "== $d =="; grep -E 'FAIL|ERROR|DONE|MODE|RESULT|resume|finished|touches via|INFO' "$R/$d/events.txt"; done
+          } > "$R/summary.txt"
+          cat "$R/summary.txt"
+          cd "$R"
+          git init -q -b "sim-results-${{ github.run_number }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Simulator test results, run ${{ github.run_number }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            "HEAD:refs/heads/sim-results-${{ github.run_number }}"
