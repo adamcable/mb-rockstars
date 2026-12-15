@@ -1,0 +1,75 @@
+21:29:58 device iPhone 17 Pro (iOS-26-2) 1AC055BD-1576-4C32-A277-B4302807F516, touches via none
+uk.co.adsar.mbrockstars: 8582
+21:36:50 app pid 8582
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3
+21:37:17 screenshot 01-launch
+INFO games on home: 8
+MODE javascript clicks (no real touch arrived)
+TYPE Reviewer
+INFO typing did not arrive, setting the name from JavaScript
+21:37:45 screenshot 02-rename
+INFO name box focused: true
+21:38:00 screenshot 03-home
+STEP note level 1 practice 
+21:38:20 screenshot note-levels
+21:38:48 screenshot note-play
+21:38:55 screenshot note-answered
+RESULT note answers 20 255
+21:38:56 screenshot note-results
+STEP find level 2 practice 
+21:38:57 screenshot find-levels
+21:38:58 screenshot find-play
+21:39:00 screenshot find-answered
+RESULT find answers 20 255
+21:40:08 screenshot find-results
+STEP valve level 1 practice v3
+21:40:21 screenshot valve-v3-levels
+21:40:22 screenshot valve-v3-play
+21:40:25 screenshot valve-v3-answered
+RESULT valve answers 20 255
+21:40:27 screenshot valve-v3-results
+STEP valve level 2 practice slide
+21:41:13 screenshot valve-slide-levels
+21:41:22 screenshot valve-slide-play
+21:41:25 screenshot valve-slide-answered
+RESULT valve answers 20 255
+21:41:27 screenshot valve-slide-results
+STEP length level 2 practice 
+21:41:29 screenshot length-levels
+21:41:30 screenshot length-play
+21:41:31 screenshot length-answered
+RESULT length answers 20 255
+21:41:33 screenshot length-results
+STEP key level 1 practice 
+21:41:34 screenshot key-levels
+21:41:35 screenshot key-play
+21:41:37 screenshot key-answered
+RESULT key answers 20 252
+21:41:38 screenshot key-results
+STEP time level 1 practice 
+21:41:41 screenshot time-levels
+FAIL timeout waiting for game to start: time
+21:42:31 screenshot time-stuck-start
+STEP rest level 1 practice 
+21:42:34 screenshot rest-levels
+21:42:36 screenshot rest-play
+21:42:37 screenshot rest-answered
+RESULT rest answers 20 255
+21:42:42 screenshot rest-results
+STEP rhythm level 1 practice 
+21:42:44 screenshot rhythm-levels
+FAIL timeout waiting for game to start: rhythm
+21:42:45 screenshot rhythm-stuck-start
+STEP note level 3 gig bass
+21:42:45 screenshot note-bass-levels
+21:42:46 screenshot note-bass-play
+21:42:46 screenshot note-bass-answered
+RESULT note answers 117 1470
+21:42:57 screenshot note-bass-results
+21:42:58 screenshot 99-home-end
+21:42:58 DONE fails 2 errors 0 realTaps 0 jsTaps 347 saved 749b
+21:43:43 screenshot zz-settings-in-front
+21:43:54 screenshot zz-resumed
+21:44:10 resume OK: same app process 8582
+21:44:34 screenshot zz-cold-start-again
+21:44:51 finished: done

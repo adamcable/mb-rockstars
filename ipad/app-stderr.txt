@@ -1,0 +1,1 @@
+2026-12-15 21:52:21.247 App[24701:76249] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/9FFF7BCE-DF7E-422E-B29D-2994A5718A29/data/Containers/Data/Application/A3479C57-EBC6-4F25-BEDA-C4358DC3AEC6/Library/Cookies/uk.co.adsar.mbrockstars.binarycookies

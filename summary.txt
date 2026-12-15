@@ -1,0 +1,45 @@
+MB Rockstars simulator test, run 3, commit 52d5ab7
+Xcode: Xcode 26.3
+iPhone: iPhone 17 Pro (iOS-26-2)   iPad: iPad Air 11-inch (M3) (iOS-26-2)
+
+== iphone ==
+21:29:58 device iPhone 17 Pro (iOS-26-2) 1AC055BD-1576-4C32-A277-B4302807F516, touches via none
+INFO games on home: 8
+MODE javascript clicks (no real touch arrived)
+INFO typing did not arrive, setting the name from JavaScript
+INFO name box focused: true
+RESULT note answers 20 255
+RESULT find answers 20 255
+RESULT valve answers 20 255
+RESULT valve answers 20 255
+RESULT length answers 20 255
+RESULT key answers 20 252
+FAIL timeout waiting for game to start: time
+RESULT rest answers 20 255
+FAIL timeout waiting for game to start: rhythm
+RESULT note answers 117 1470
+21:42:58 DONE fails 2 errors 0 realTaps 0 jsTaps 347 saved 749b
+21:43:54 screenshot zz-resumed
+21:44:10 resume OK: same app process 8582
+21:44:51 finished: done
+
+== ipad ==
+21:44:52 device iPad Air 11-inch (M3) (iOS-26-2) 9FFF7BCE-DF7E-422E-B29D-2994A5718A29, touches via none
+INFO games on home: 8
+MODE javascript clicks (no real touch arrived)
+INFO typing did not arrive, setting the name from JavaScript
+INFO name box focused: true
+RESULT note answers 20 255
+RESULT find answers 20 255
+RESULT valve answers 20 255
+RESULT valve answers 20 255
+RESULT length answers 20 255
+RESULT key answers 20 255
+RESULT time answers 20 252
+RESULT rest answers 20 255
+RESULT rhythm answers 20 255
+RESULT note answers 115 1440
+22:00:50 DONE fails 0 errors 0 realTaps 0 jsTaps 391 saved 783b
+22:01:30 screenshot zz-resumed
+22:01:31 resume OK: same app process 24701
+22:02:13 finished: done

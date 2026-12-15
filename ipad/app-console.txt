@@ -1,0 +1,75 @@
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  WebView loaded
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2
+⚡️  [log] - AUTOTEST SHOT 01-launch
+⚡️  [log] - AUTOTEST INFO games on home: 8
+⚡️  [log] - AUTOTEST TAP 59 187 avatar
+⚡️  [log] - AUTOTEST MODE javascript clicks (no real touch arrived)
+⚡️  [log] - AUTOTEST TYPE Reviewer
+⚡️  [log] - AUTOTEST INFO typing did not arrive, setting the name from JavaScript
+⚡️  [log] - AUTOTEST SHOT 02-rename
+⚡️  [log] - AUTOTEST INFO name box focused: true
+⚡️  [log] - AUTOTEST SHOT 03-home
+⚡️  [log] - AUTOTEST STEP note level 1 practice 
+⚡️  [log] - AUTOTEST SHOT note-levels
+⚡️  [log] - AUTOTEST SHOT note-play
+⚡️  [log] - AUTOTEST SHOT note-answered
+⚡️  [log] - AUTOTEST RESULT note answers 20 255
+⚡️  [log] - AUTOTEST SHOT note-results
+⚡️  [log] - AUTOTEST STEP find level 2 practice 
+⚡️  [log] - AUTOTEST SHOT find-levels
+⚡️  [log] - AUTOTEST SHOT find-play
+⚡️  [log] - AUTOTEST SHOT find-answered
+⚡️  [log] - AUTOTEST RESULT find answers 20 255
+⚡️  [log] - AUTOTEST SHOT find-results
+⚡️  [log] - AUTOTEST STEP valve level 1 practice v3
+⚡️  [log] - AUTOTEST SHOT valve-v3-levels
+⚡️  [log] - AUTOTEST SHOT valve-v3-play
+⚡️  [log] - AUTOTEST SHOT valve-v3-answered
+⚡️  [log] - AUTOTEST RESULT valve answers 20 255
+⚡️  [log] - AUTOTEST SHOT valve-v3-results
+⚡️  [log] - AUTOTEST STEP valve level 2 practice slide
+⚡️  [log] - AUTOTEST SHOT valve-slide-levels
+⚡️  [log] - AUTOTEST SHOT valve-slide-play
+⚡️  [log] - AUTOTEST SHOT valve-slide-answered
+⚡️  [log] - AUTOTEST RESULT valve answers 20 255
+⚡️  [log] - AUTOTEST SHOT valve-slide-results
+⚡️  [log] - AUTOTEST STEP length level 2 practice 
+⚡️  [log] - AUTOTEST SHOT length-levels
+⚡️  [log] - AUTOTEST SHOT length-play
+⚡️  [log] - AUTOTEST SHOT length-answered
+⚡️  [log] - AUTOTEST RESULT length answers 20 255
+⚡️  [log] - AUTOTEST SHOT length-results
+⚡️  [log] - AUTOTEST STEP key level 1 practice 
+⚡️  [log] - AUTOTEST SHOT key-levels
+⚡️  [log] - AUTOTEST SHOT key-play
+⚡️  [log] - AUTOTEST SHOT key-answered
+⚡️  [log] - AUTOTEST RESULT key answers 20 255
+⚡️  [log] - AUTOTEST SHOT key-results
+⚡️  [log] - AUTOTEST STEP time level 1 practice 
+⚡️  [log] - AUTOTEST SHOT time-levels
+⚡️  [log] - AUTOTEST SHOT time-play
+⚡️  [log] - AUTOTEST SHOT time-answered
+⚡️  [log] - AUTOTEST RESULT time answers 20 252
+⚡️  [log] - AUTOTEST SHOT time-results
+⚡️  [log] - AUTOTEST STEP rest level 1 practice 
+⚡️  [log] - AUTOTEST SHOT rest-levels
+⚡️  [log] - AUTOTEST SHOT rest-play
+⚡️  [log] - AUTOTEST SHOT rest-answered
+⚡️  [log] - AUTOTEST RESULT rest answers 20 255
+⚡️  [log] - AUTOTEST SHOT rest-results
+⚡️  [log] - AUTOTEST STEP rhythm level 1 practice 
+⚡️  [log] - AUTOTEST SHOT rhythm-levels
+⚡️  [log] - AUTOTEST SHOT rhythm-play
+⚡️  [log] - AUTOTEST SHOT rhythm-answered
+⚡️  [log] - AUTOTEST RESULT rhythm answers 20 255
+⚡️  [log] - AUTOTEST SHOT rhythm-results
+⚡️  [log] - AUTOTEST STEP note level 3 gig bass
+⚡️  [log] - AUTOTEST SHOT note-bass-levels
+⚡️  [log] - AUTOTEST SHOT note-bass-play
+⚡️  [log] - AUTOTEST SHOT note-bass-answered
+⚡️  [log] - AUTOTEST RESULT note answers 115 1440
+⚡️  [log] - AUTOTEST SHOT note-bass-results
+⚡️  [log] - AUTOTEST SHOT 99-home-end
+⚡️  [log] - AUTOTEST DONE fails 0 errors 0 realTaps 0 jsTaps 391 saved 783b

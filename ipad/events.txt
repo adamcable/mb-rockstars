@@ -1,0 +1,79 @@
+21:44:52 device iPad Air 11-inch (M3) (iOS-26-2) 9FFF7BCE-DF7E-422E-B29D-2994A5718A29, touches via none
+uk.co.adsar.mbrockstars: 24701
+21:52:32 app pid 24701
+START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2
+21:52:54 screenshot 01-launch
+INFO games on home: 8
+MODE javascript clicks (no real touch arrived)
+TYPE Reviewer
+INFO typing did not arrive, setting the name from JavaScript
+21:53:13 screenshot 02-rename
+INFO name box focused: true
+21:53:30 screenshot 03-home
+STEP note level 1 practice 
+21:53:48 screenshot note-levels
+21:54:10 screenshot note-play
+21:54:13 screenshot note-answered
+RESULT note answers 20 255
+21:54:14 screenshot note-results
+STEP find level 2 practice 
+21:54:15 screenshot find-levels
+21:54:16 screenshot find-play
+21:54:17 screenshot find-answered
+RESULT find answers 20 255
+21:54:19 screenshot find-results
+STEP valve level 1 practice v3
+21:54:20 screenshot valve-v3-levels
+21:54:21 screenshot valve-v3-play
+21:54:23 screenshot valve-v3-answered
+RESULT valve answers 20 255
+21:54:27 screenshot valve-v3-results
+STEP valve level 2 practice slide
+21:55:24 screenshot valve-slide-levels
+21:55:32 screenshot valve-slide-play
+21:55:45 screenshot valve-slide-answered
+RESULT valve answers 20 255
+21:55:48 screenshot valve-slide-results
+STEP length level 2 practice 
+21:55:55 screenshot length-levels
+21:56:05 screenshot length-play
+21:56:12 screenshot length-answered
+RESULT length answers 20 255
+21:56:16 screenshot length-results
+STEP key level 1 practice 
+21:56:17 screenshot key-levels
+21:56:21 screenshot key-play
+21:56:23 screenshot key-answered
+RESULT key answers 20 255
+21:56:32 screenshot key-results
+STEP time level 1 practice 
+21:56:37 screenshot time-levels
+21:56:54 screenshot time-play
+21:57:00 screenshot time-answered
+RESULT time answers 20 252
+21:57:07 screenshot time-results
+STEP rest level 1 practice 
+21:57:09 screenshot rest-levels
+21:57:09 screenshot rest-play
+21:57:10 screenshot rest-answered
+RESULT rest answers 20 255
+21:57:18 screenshot rest-results
+STEP rhythm level 1 practice 
+21:57:21 screenshot rhythm-levels
+21:57:28 screenshot rhythm-play
+21:57:59 screenshot rhythm-answered
+RESULT rhythm answers 20 255
+21:59:31 screenshot rhythm-results
+STEP note level 3 gig bass
+21:59:35 screenshot note-bass-levels
+21:59:56 screenshot note-bass-play
+22:00:16 screenshot note-bass-answered
+RESULT note answers 115 1440
+22:00:43 screenshot note-bass-results
+22:00:50 screenshot 99-home-end
+22:00:50 DONE fails 0 errors 0 realTaps 0 jsTaps 391 saved 783b
+22:01:20 screenshot zz-settings-in-front
+22:01:30 screenshot zz-resumed
+22:01:31 resume OK: same app process 24701
+22:01:47 screenshot zz-cold-start-again
+22:02:13 finished: done
