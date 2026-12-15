@@ -1,0 +1,66 @@
+MB Rockstars simulator test, run 5, commit ba4b956
+Xcode: Xcode 26.6
+iPhone: iPhone 17 Pro (iOS-26-5)   iPad: iPad Air 11-inch (M4) (iOS-26-5)
+
+== iphone ==
+23:01:58 device iPhone 17 Pro (iOS-26-5) EDC6EEC2-B004-4673-96EA-C5EA1FF59B25, touches via axe
+INFO games on home: 8 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.6
+INFO name box focused: true @22.9
+INFO play to first question took 2672ms note @28.9
+RESULT note answers 20 255 @48.0
+INFO play to first question took 2381ms find @53.1
+RESULT find answers 20 255 @73.3
+INFO play to first question took 2015ms valve @79.1
+RESULT valve answers 20 255 @98.2
+INFO play to first question took 2019ms valve @104.0
+RESULT valve answers 20 255 @123.0
+INFO play to first question took 2036ms length @129.3
+RESULT length answers 20 255 @149.5
+INFO play to first question took 2016ms key @154.6
+RESULT key answers 20 255 @174.7
+INFO play to first question took 2045ms time @180.2
+RESULT time answers 20 255 @200.3
+INFO play to first question took 2039ms rest @205.8
+RESULT rest answers 20 255 @226.0
+INFO play to first question took 2162ms rhythm @231.4
+RESULT rhythm answers 20 255 @360.2
+INFO play to first question took 2383ms note @365.4
+RESULT note answers 116 1455 @431.3
+23:13:06 DONE fails 0 errors 0 stalls 0 realTaps 0 jsTaps 382 saved 788b @438.4
+23:13:27 screenshot zz-resumed
+23:13:28 resume OK: same app process 5084
+23:13:59 finished: done
+
+== ipad ==
+23:14:00 device iPad Air 11-inch (M4) (iOS-26-5) B83D03E8-F33D-4BDB-B527-D18A922AE4CA, touches via none
+INFO games on home: 8 @5.4
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.6
+INFO name box focused: true @22.9
+INFO play to first question took 2472ms note @29.2
+RESULT note answers 20 255 @48.3
+INFO play to first question took 2015ms find @54.1
+RESULT find answers 20 255 @74.3
+INFO play to first question took 2020ms valve @80.1
+RESULT valve answers 20 255 @99.2
+INFO play to first question took 2015ms valve @105.0
+RESULT valve answers 20 255 @124.1
+23:20:54 STALL 2050ms during length_ @128.5
+INFO play to first question took 2369ms length @132.2
+RESULT length answers 20 255 @152.3
+INFO play to first question took 2377ms key @158.9
+RESULT key answers 20 255 @179.0
+INFO play to first question took 2370ms time @185.2
+RESULT time answers 20 255 @205.4
+INFO play to first question took 2384ms rest @211.5
+RESULT rest answers 20 255 @231.7
+INFO play to first question took 2368ms rhythm @237.8
+RESULT rhythm answers 20 255 @366.6
+INFO play to first question took 2373ms note @372.5
+RESULT note answers 116 1455 @438.3
+23:26:12 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 387 saved 758b @446.4
+23:26:40 screenshot zz-resumed
+23:26:43 resume OK: same app process 23335
+23:27:16 finished: done
