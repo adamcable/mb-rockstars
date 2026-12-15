@@ -1,0 +1,85 @@
+MB Rockstars simulator test, run 4, commit bef6375
+Xcode: Xcode 26.3
+iPhone: iPhone 17 Pro (iOS-26-2)   iPad: iPad Air 11-inch (M3) (iOS-26-2)
+
+== iphone ==
+22:09:45 device iPhone 17 Pro (iOS-26-2) 1AC055BD-1576-4C32-A277-B4302807F516, touches via none
+INFO games on home: 8 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+22:18:10 STALL 36391ms during start @52.0
+INFO typing did not arrive, setting the name from JavaScript @52.0
+INFO name box focused: true @53.3
+22:18:42 STALL 15443ms during note_ @70.7
+22:18:42 STALL 1318ms during note_ @72.2
+INFO play to first question took 3012ms note @75.2
+RESULT note answers 20 255 @94.4
+INFO play to first question took 2371ms find @99.5
+RESULT find answers 20 255 @119.4
+INFO play to first question took 3326ms valve @125.9
+22:19:22 STALL 1230ms during valve_v3 @125.9
+RESULT valve answers 20 255 @151.4
+22:19:29 STALL 10289ms during valve_v3 @151.4
+INFO games on home: 8 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+22:20:55 STALL 7524ms during start @23.1
+INFO name box focused: true @23.1
+22:21:06 STALL 1373ms during note_ @28.0
+INFO play to first question took 3849ms note @30.0
+RESULT note answers 20 255 @48.7
+INFO play to first question took 2378ms find @53.8
+RESULT find answers 20 255 @73.7
+INFO play to first question took 2026ms valve @78.8
+RESULT valve answers 20 255 @97.5
+INFO play to first question took 2023ms valve @103.4
+RESULT valve answers 20 255 @122.1
+INFO play to first question took 1968ms length @127.5
+RESULT length answers 20 255 @147.6
+22:23:02 SLOWSTART play to first question took 4528ms key @155.2
+22:23:02 STALL 2344ms during key_ @155.2
+RESULT key answers 20 252 @175.3
+INFO play to first question took 2220ms time @180.6
+22:23:52 STALL 4031ms during time_ @199.2
+RESULT time answers 20 255 @200.6
+INFO play to first question took 2047ms rest @205.7
+RESULT rest answers 20 255 @225.8
+22:24:02 STALL 1443ms during rhythm_ @232.3
+INFO play to first question took 3462ms rhythm @232.3
+RESULT rhythm answers 20 255 @360.7
+INFO play to first question took 2375ms note @365.8
+RESULT note answers 117 1470 @431.6
+22:27:29 DONE fails 0 errors 0 stalls 5 realTaps 0 jsTaps 389 saved 853b @438.6
+22:28:09 screenshot zz-resumed
+22:28:12 resume OK: same app process 11292
+22:29:10 finished: done
+
+== ipad ==
+22:29:10 device iPad Air 11-inch (M3) (iOS-26-2) 9FFF7BCE-DF7E-422E-B29D-2994A5718A29, touches via none
+INFO games on home: 8 @5.4
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.5
+INFO name box focused: true @22.8
+INFO play to first question took 2365ms note @28.9
+RESULT note answers 20 255 @47.8
+INFO play to first question took 2030ms find @53.7
+RESULT find answers 20 255 @73.9
+INFO play to first question took 1957ms valve @79.7
+RESULT valve answers 20 255 @108.4
+22:42:23 STALL 13333ms during valve_v3 @108.4
+INFO play to first question took 2031ms valve @114.2
+RESULT valve answers 20 255 @133.5
+INFO play to first question took 2324ms length @139.4
+RESULT length answers 20 255 @159.7
+INFO play to first question took 2391ms key @166.7
+RESULT key answers 20 255 @187.0
+INFO play to first question took 2080ms time @193.6
+RESULT time answers 20 255 @213.9
+INFO play to first question took 2377ms rest @220.6
+RESULT rest answers 20 255 @240.7
+INFO play to first question took 3059ms rhythm @248.0
+RESULT rhythm answers 20 255 @376.7
+INFO play to first question took 2023ms note @382.2
+RESULT note answers 117 1470 @447.9
+22:45:17 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 392 saved 765b @456.0
+22:45:57 screenshot zz-resumed
+22:46:01 resume OK: same app process 40863
+22:46:41 finished: done

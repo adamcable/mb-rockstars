@@ -1,0 +1,10 @@
+x86_64
+[34m==>[0m [1mTapping cameroncooke/axe[0m
+Cloning into '/usr/local/Homebrew/Library/Taps/cameroncooke/homebrew-axe'...
+Tapped 1 formula (13 files, 29.6KB).
+::error::Refusing to load formula cameroncooke/axe/axe from untrusted tap cameroncooke/axe.%0ARun `brew trust --formula cameroncooke/axe/axe` or `brew trust cameroncooke/axe` to trust it.
+== AXe not available, trying idb
+[34m==>[0m [1mTapping facebook/fb[0m
+Cloning into '/usr/local/Homebrew/Library/Taps/facebook/homebrew-fb'...
+Tapped 7 formulae (28 files, 5.9MB).
+::error::Refusing to load formula facebook/fb/idb-companion from untrusted tap facebook/fb.%0ARun `brew trust --formula facebook/fb/idb-companion` or `brew trust facebook/fb` to trust it.

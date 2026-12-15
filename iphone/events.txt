@@ -1,0 +1,127 @@
+22:09:45 device iPhone 17 Pro (iOS-26-2) 1AC055BD-1576-4C32-A277-B4302807F516, touches via none
+22:16:39 app pid 11292
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+22:17:06 screenshot SHOT 01-launch @4.0
+INFO games on home: 8 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @15.5
+22:18:10 STALL 36391ms during start @52.0
+INFO typing did not arrive, setting the name from JavaScript @52.0
+22:18:32 screenshot SHOT 02-rename @52.0
+INFO name box focused: true @53.3
+22:18:39 screenshot SHOT 03-home @53.7
+STEP note level 1 practice  @55.0
+22:18:42 screenshot SHOT note-levels @70.7
+22:18:42 STALL 15443ms during note_ @70.7
+22:18:42 STALL 1318ms during note_ @72.2
+INFO play to first question took 3012ms note @75.2
+22:19:13 screenshot SHOT note-play @76.0
+22:19:15 screenshot SHOT note-answered @78.7
+RESULT note answers 20 255 @94.4
+22:19:17 screenshot SHOT note-results @94.4
+STEP find level 2 practice  @95.8
+22:19:19 screenshot SHOT find-levels @95.8
+INFO play to first question took 2371ms find @99.5
+22:19:20 screenshot SHOT find-play @99.9
+22:19:20 screenshot SHOT find-answered @102.6
+RESULT find answers 20 255 @119.4
+22:19:21 screenshot SHOT find-results @119.4
+STEP valve level 1 practice v3 @120.8
+22:19:22 screenshot SHOT valve-v3-levels @121.2
+INFO play to first question took 3326ms valve @125.9
+22:19:22 STALL 1230ms during valve_v3 @125.9
+22:19:23 screenshot SHOT valve-v3-play @126.3
+22:19:24 screenshot SHOT valve-v3-answered @129.0
+RESULT valve answers 20 255 @151.4
+22:19:29 screenshot SHOT valve-v3-results @151.4
+22:19:29 STALL 10289ms during valve_v3 @151.4
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+22:20:10 screenshot SHOT 01-launch @4.0
+INFO games on home: 8 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @15.4
+22:20:55 screenshot SHOT 02-rename @15.4
+22:20:55 STALL 7524ms during start @23.1
+INFO name box focused: true @23.1
+22:20:59 screenshot SHOT 03-home @23.5
+STEP note level 1 practice  @24.8
+22:21:06 screenshot SHOT note-levels @24.8
+22:21:06 STALL 1373ms during note_ @28.0
+INFO play to first question took 3849ms note @30.0
+22:21:14 screenshot SHOT note-play @30.4
+22:21:16 screenshot SHOT note-answered @33.1
+RESULT note answers 20 255 @48.7
+22:21:42 screenshot SHOT note-results @48.7
+STEP find level 2 practice  @50.1
+22:21:45 screenshot SHOT find-levels @50.1
+INFO play to first question took 2378ms find @53.8
+22:21:47 screenshot SHOT find-play @54.2
+22:21:49 screenshot SHOT find-answered @56.8
+RESULT find answers 20 255 @73.7
+22:21:52 screenshot SHOT find-results @73.7
+STEP valve level 1 practice v3 @75.1
+22:21:59 screenshot SHOT valve-v3-levels @75.5
+INFO play to first question took 2026ms valve @78.8
+22:22:02 screenshot SHOT valve-v3-play @79.2
+22:22:04 screenshot SHOT valve-v3-answered @81.9
+RESULT valve answers 20 255 @97.5
+22:22:28 screenshot SHOT valve-v3-results @97.5
+STEP valve level 2 practice slide @99.6
+22:22:31 screenshot SHOT valve-slide-levels @100.0
+INFO play to first question took 2023ms valve @103.4
+22:22:34 screenshot SHOT valve-slide-play @103.8
+22:22:37 screenshot SHOT valve-slide-answered @106.4
+RESULT valve answers 20 255 @122.1
+22:22:42 screenshot SHOT valve-slide-results @122.1
+STEP length level 2 practice  @124.2
+22:22:44 screenshot SHOT length-levels @124.3
+INFO play to first question took 1968ms length @127.5
+22:22:47 screenshot SHOT length-play @127.9
+22:22:51 screenshot SHOT length-answered @130.7
+RESULT length answers 20 255 @147.6
+22:22:59 screenshot SHOT length-results @147.6
+STEP key level 1 practice  @149.3
+22:23:01 screenshot SHOT key-levels @149.4
+22:23:02 SLOWSTART play to first question took 4528ms key @155.2
+22:23:02 STALL 2344ms during key_ @155.2
+22:23:03 screenshot SHOT key-play @155.6
+22:23:19 screenshot SHOT key-answered @158.3
+RESULT key answers 20 252 @175.3
+22:23:23 screenshot SHOT key-results @175.3
+STEP time level 1 practice  @177.0
+22:23:35 screenshot SHOT time-levels @177.1
+INFO play to first question took 2220ms time @180.6
+22:23:45 screenshot SHOT time-play @181.0
+22:23:47 screenshot SHOT time-answered @183.7
+22:23:52 STALL 4031ms during time_ @199.2
+RESULT time answers 20 255 @200.6
+22:23:53 screenshot SHOT time-results @200.6
+STEP rest level 1 practice  @202.2
+22:23:54 screenshot SHOT rest-levels @202.4
+INFO play to first question took 2047ms rest @205.7
+22:23:55 screenshot SHOT rest-play @206.2
+22:23:56 screenshot SHOT rest-answered @208.8
+RESULT rest answers 20 255 @225.8
+22:23:57 screenshot SHOT rest-results @225.8
+STEP rhythm level 1 practice  @227.5
+22:23:59 screenshot SHOT rhythm-levels @227.5
+22:24:02 STALL 1443ms during rhythm_ @232.3
+INFO play to first question took 3462ms rhythm @232.3
+22:24:18 screenshot SHOT rhythm-play @237.6
+22:24:38 screenshot SHOT rhythm-answered @261.2
+RESULT rhythm answers 20 255 @360.7
+22:26:22 screenshot SHOT rhythm-results @360.7
+STEP note level 3 gig bass @362.1
+22:26:44 screenshot SHOT note-bass-levels @362.1
+INFO play to first question took 2375ms note @365.8
+22:27:19 screenshot SHOT note-bass-play @366.2
+22:27:23 screenshot SHOT note-bass-answered @368.9
+RESULT note answers 117 1470 @431.6
+22:27:26 screenshot SHOT note-bass-results @431.6
+22:27:29 screenshot SHOT 99-home-end @437.3
+22:27:29 DONE fails 0 errors 0 stalls 5 realTaps 0 jsTaps 389 saved 853b @438.6
+22:27:45 screenshot zz-settings-in-front
+22:28:09 screenshot zz-resumed
+22:28:12 resume OK: same app process 11292
+22:28:39 screenshot zz-cold-start-again
+22:29:10 finished: done
