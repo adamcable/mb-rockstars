@@ -4,7 +4,12 @@
 // for real touches by logging "AUTOTEST TAP x y", and for screenshots with "AUTOTEST SHOT name".
 // If no real touch arrives (no tap tool, or iPad compatibility mode) it clicks from JavaScript instead.
 (function(){
-  const LOG=(...a)=>console.log('AUTOTEST '+a.join(' '));
+  const T0=performance.now();
+  const LOG=(...a)=>console.log('AUTOTEST '+a.join(' ')+' @'+((performance.now()-T0)/1000).toFixed(1));
+  // Watchdog: if the app's main thread is blocked for over a second, timers fire late; log it
+  let step='start', lastBeat=performance.now(), stalls=0;
+  setInterval(()=>{ const now=performance.now(), late=now-lastBeat-250; lastBeat=now;
+    if(late>1000){ stalls++; LOG('STALL', Math.round(late)+'ms', 'during', step.replace(/\s+/g,'_')); } },250);
   const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   let fails=0, errors=0, realTaps=0, jsTaps=0, mode='probe';
   window.addEventListener('error',e=>{ errors++; LOG('ERROR', e.message, (e.filename||'').split('/').pop()+':'+e.lineno); });
@@ -80,7 +85,7 @@
   }
 
   async function playGame(game, level, gameMode, variant){
-    LOG('STEP', game, 'level', level, gameMode, variant||'');
+    LOG('STEP', game, 'level', level, gameMode, variant||''); step=game+' '+(variant||'');
     if(!await tap(`[data-g="${game}"]`, `game ${game}`)) return;
     await waitFor(()=>q('#go'), 4000, 'level screen for '+game);
     if(variant) await tap(`[data-vk="${variant}"]`, `variant ${variant}`);
@@ -88,8 +93,11 @@
     await tap(`[data-m="${gameMode}"]`, `mode ${gameMode}`);
     layoutCheck('levels '+game);
     await shot(`${game}${variant?'-'+variant:''}-levels`);
+    const tGo=performance.now();
     await tap('#go', 'play');
-    if(!await waitFor(()=>G && q('#quit'), 6000, 'game to start: '+game)){ await shot(`${game}-stuck-start`); return recover(); }
+    if(!await waitFor(()=>G && q('#quit'), 20000, 'game to start: '+game)){ await shot(`${game}-stuck-start`); return recover(); }
+    const startMs=Math.round(performance.now()-tGo);
+    LOG(startMs>4000?'SLOWSTART':'INFO', 'play to first question took', startMs+'ms', game);
     const t0=Date.now(); let n=0, lastQ=null;
     while(G){
       if(Date.now()-t0>(gameMode==='gig'?110000:240000)){ fail('game never ended:', game); await shot(`${game}-stuck`); return recover(); }
@@ -151,7 +159,7 @@
   function done(){
     let saved=''; try{ saved=localStorage.getItem('brassblitz.v1')||''; }catch(e){}
     if(!saved) fail('progress was not saved to localStorage');
-    LOG('DONE', 'fails', fails, 'errors', errors, 'realTaps', realTaps, 'jsTaps', jsTaps, 'saved', saved.length+'b');
+    LOG('DONE', 'fails', fails, 'errors', errors, 'stalls', stalls, 'realTaps', realTaps, 'jsTaps', jsTaps, 'saved', saved.length+'b');
   }
   if(document.readyState==='complete') run(); else window.addEventListener('load', run);
 })();

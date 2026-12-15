@@ -47,11 +47,13 @@ jobs:
       - name: Install a screen-touch tool (best effort)
         continue-on-error: true
         run: |
-          brew tap cameroncooke/axe >/dev/null && brew install axe >/dev/null && axe --version || {
-            echo "AXe not available, trying idb"
-            brew tap facebook/fb >/dev/null && brew install idb-companion >/dev/null &&
-            python3 -m venv "$RUNNER_TEMP/idb" && "$RUNNER_TEMP/idb/bin/pip" install -q fb-idb &&
-            echo "$RUNNER_TEMP/idb/bin" >> "$GITHUB_PATH"; }
+          mkdir -p "$RUNNER_TEMP/results"; L="$RUNNER_TEMP/results/touch-tool-install.txt"
+          { uname -m; brew tap cameroncooke/axe && brew install axe && axe --version; } >"$L" 2>&1 || {
+            echo "== AXe not available, trying idb" >>"$L"
+            { brew tap facebook/fb && brew install idb-companion &&
+              python3 -m venv "$RUNNER_TEMP/idb" && "$RUNNER_TEMP/idb/bin/pip" install fb-idb &&
+              echo "$RUNNER_TEMP/idb/bin" >> "$GITHUB_PATH"; } >>"$L" 2>&1; }
+          tail -n 30 "$L"
 
       - name: Pick simulators
         id: sims
@@ -104,7 +106,7 @@ jobs:
             echo "Xcode: $(xcodebuild -version | head -1)"
             echo "iPhone: ${{ steps.sims.outputs.phone_name }}   iPad: ${{ steps.sims.outputs.pad_name }}"
             for d in iphone ipad; do [ -f "$R/$d/events.txt" ] || continue
-              echo; echo "== $d =="; grep -E 'FAIL|ERROR|DONE|MODE|RESULT|resume|finished|touches via|INFO' "$R/$d/events.txt"; done
+              echo; echo "== $d =="; grep -E 'FAIL|ERROR|STALL|SLOWSTART|DONE|MODE|RESULT|resume|finished|touches via|INFO' "$R/$d/events.txt"; done
           } > "$R/summary.txt"
           cat "$R/summary.txt"
           cd "$R"

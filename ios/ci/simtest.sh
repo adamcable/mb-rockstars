@@ -22,7 +22,7 @@ xcrun simctl ui "$UDID" appearance light 2>/dev/null || true
 sleep 5
 xcrun simctl install "$UDID" "$APP"
 
-shot(){ xcrun simctl io "$UDID" screenshot --type=png "$OUT/shots/$1.png" >/dev/null 2>&1 && note "screenshot $1"; }
+shot(){ xcrun simctl io "$UDID" screenshot --type=png "$OUT/shots/$1.png" >/dev/null 2>&1 && note "screenshot ${2:-$1}"; }
 tap(){ case $TAPPER in
   axe) axe tap -x "$1" -y "$2" --udid "$UDID" >/dev/null 2>>"$OUT/tap-errors.txt" ;;
   idb) idb ui tap --udid "$UDID" "$1" "$2" >/dev/null 2>>"$OUT/tap-errors.txt" ;;
@@ -33,9 +33,11 @@ typetext(){ case $TAPPER in
   esac; }
 apppid(){ xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | awk -v b="UIKitApplication:$BID" 'index($3,b)==1{print $1}' | head -1; }
 
-SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --terminate-running-process \
-  --stdout="$LOGF" --stderr="$OUT/app-stderr.txt" "$UDID" "$BID" | tee -a "$EV"
-PID1=$(apppid); note "app pid $PID1"
+# --console-pty gives the app a terminal, so its log lines arrive one at a time, not in 4 KB chunks
+SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --console-pty --terminate-running-process \
+  "$UDID" "$BID" < /dev/null > "$LOGF" 2>&1 &
+CONSOLE=$!
+sleep 3; PID1=$(apppid); note "app pid $PID1"
 
 n=0; t0=$(date +%s); RESULT=timeout
 while [ $(( $(date +%s) - t0 )) -lt 1500 ]; do
@@ -48,8 +50,9 @@ while [ $(( $(date +%s) - t0 )) -lt 1500 ]; do
       case "$1" in
         TAP)  [ "$TAPPER" != none ] && tap "$2" "$3" ;;
         TYPE) [ "$TAPPER" != none ] && typetext "$2"; echo "$cmd" >> "$EV" ;;
-        SHOT) shot "$2" ;;
+        SHOT) shot "$2" "$cmd" ;;
         DONE) note "$cmd"; RESULT=done ;;
+        STALL|SLOWSTART|FAIL|ERROR) note "$cmd" ;;
         *)    echo "$cmd" >> "$EV" ;;
       esac
     done < <(sed -n "$((n+1)),${total}p" "$LOGF")
@@ -71,7 +74,7 @@ if [ "$RESULT" = done ]; then
   if [ -n "$PID2" ] && [ "$PID2" = "$PID1" ]; then note "resume OK: same app process $PID2"
   else note "INFO after resume the app process is '$PID2' (was $PID1)"; fi
   # cold start a second time: saved progress should be there
-  xcrun simctl terminate "$UDID" "$BID" >/dev/null 2>&1; sleep 2
+  xcrun simctl terminate "$UDID" "$BID" >/dev/null 2>&1; kill $CONSOLE 2>/dev/null; sleep 2
   SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --stdout="$OUT/app-console-2.txt" "$UDID" "$BID" >/dev/null; sleep 9
   shot zz-cold-start-again
 fi
@@ -79,6 +82,7 @@ fi
 CR=$(ls ~/Library/Logs/DiagnosticReports/ 2>/dev/null | grep -i -E '^App[-_.]|MB' || true)
 if [ -n "$CR" ]; then note "FAIL crash reports: $CR"; mkdir -p "$OUT/crashes"; for f in $CR; do cp ~/Library/Logs/DiagnosticReports/"$f" "$OUT/crashes/"; done; fi
 xcrun simctl terminate "$UDID" "$BID" >/dev/null 2>&1 || true
+kill $CONSOLE 2>/dev/null || true
 xcrun simctl shutdown "$UDID" >/dev/null 2>&1 || true
 # shrink screenshots so the results branch stays small
 for f in "$OUT"/shots/*.png; do [ -f "$f" ] && sips -Z 1100 "$f" >/dev/null 2>&1; done
