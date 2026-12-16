@@ -108,7 +108,7 @@ Sign-in required: No
 Contact: your name, phone number and email (only Apple sees these)
 Notes:
 ----- copy from here -----
-MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All eight games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: enter any name, pick a game (e.g. Valve Rush), pick an instrument and level, and choose Practice (no timer) or Gig (60-second round).
+MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All eight games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears), then tap PLAY LEVEL. Results show at the end, and progress is saved on the device.
 ----- to here -----
 
 VERSION RELEASE: "Manually release this version" lets you choose the day; "Automatically release" puts it live as soon as it's approved.
