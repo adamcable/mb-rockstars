@@ -89,6 +89,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .staff .accp path{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
 .staff .accp .thick{stroke-width:3.6}
 .staff .accp rect{fill:#1b1b1b}
+.accw{white-space:nowrap}
+.acc2{display:inline-block;width:auto;fill:currentColor;overflow:visible;margin:0 .03em 0 .04em}
+.acc2.ds{height:.5em;vertical-align:.02em}
+.acc2.df,.acc2.fl{height:.9em;vertical-align:-.06em}
+.acc2.sh{height:.92em;vertical-align:-.2em}
+.acc2.na{height:1em;vertical-align:-.24em}
 .staff .nh{fill:#1b1b1b}
 .staff .stem{stroke:#1b1b1b;stroke-width:2.2}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -293,7 +299,7 @@ const LEVELS = [
   {n:2,name:'Full range',desc:'Low F♯ to top C'},
   {n:3,name:'♯ ♭ ♮',     desc:'Sharps, flats and naturals'},
   {n:4,name:'Key sigs', desc:'Up to 3♯/3♭, with naturals'},
-  {n:5,name:'Doubles',  desc:'Double sharps (x) and flats (♭♭), E♯, C♭…'}];   // v1.4 (18 Dec 2026)
+  {n:5,name:'Doubles',  desc:'Double sharps ♯♯ and flats ♭♭, E♯, C♭…'}];   // v1.4 (18 Dec 2026)
 const RANKS = [[0,'Busker'],[150,'Practice-Room Hero'],[500,'Bandroom Regular'],[1200,'Section Star'],
   [2500,'Principal Player'],[5000,'Solo Legend'],[10000,'Brass Immortal']];
 
@@ -301,6 +307,23 @@ const midiOf = n => 12*(n.oct+1) + SEMI[n.l] + n.acc;
 const stepOf = n => (n.oct-4)*7 + LET.indexOf(n.l);
 const accSym = a => a===2?'♯♯':a===-2?'♭♭':a>0?'♯':a<0?'♭':'';   // ♯♯ / ♭♭ = double sharp / double flat (v1.4)
 const nameOf = n => n.l + accSym(n.acc);
+// v1.4.1 (18 Dec 2026): proper double sharp (x) and double flat symbols, drawn as SVG because many phone fonts
+// lack the 𝄪 / 𝄫 characters. Names keep ♯♯ / ♭♭ inside; accHTML() swaps them for the symbols wherever a name is shown.
+// In levels 3-5 a plain note is named with its natural sign (F♮).
+// v1.4.1: every ♯ ♭ ♮ (single and double) in the app's text is drawn as SVG, in the same style as the stave,
+// so they match the bold lettering and look the same on every phone. The text keeps the characters (for
+// matching answers); accHTML() and the observer below swap them for the drawings when shown.
+const ACC_SVG={
+  '♯♯':['ds','0 0 12 12','<path d="M3 3L9 9M9 3L3 9" fill="none" stroke-width="1.9"/><rect x=".6" y=".6" width="3.4" height="3.4" rx=".6"/><rect x="8" y=".6" width="3.4" height="3.4" rx=".6"/><rect x=".6" y="8" width="3.4" height="3.4" rx=".6"/><rect x="8" y="8" width="3.4" height="3.4" rx=".6"/>','double sharp'],
+  '♭♭':['df','0 0 23 31','<path d="M3 1V29M12 1V29" fill="none" stroke-width="2.4"/><path d="M3 29C11 24.5 11.5 16.5 3 19.5M12 29C20 24.5 20.5 16.5 12 19.5" fill="none" stroke-width="3.6"/>','double flat'],
+  '♯':['sh','0 0 16 30','<path d="M5 3V29M11 1V27" fill="none" stroke-width="2.2"/><path d="M1.5 12L14.5 8M1.5 22L14.5 18" fill="none" stroke-width="4"/>','sharp'],
+  '♭':['fl','0 0 13 31','<path d="M3 1V29" fill="none" stroke-width="2.4"/><path d="M3 29C11 24.5 11.5 16.5 3 19.5" fill="none" stroke-width="3.6"/>','flat'],
+  '♮':['na','0 0 12 34','<path d="M2.5 1V23M9.5 11V33" fill="none" stroke-width="2.2"/><path d="M2.5 13.5L9.5 10M2.5 23.5L9.5 20" fill="none" stroke-width="4"/>','natural']};
+const accSvg = k => { const [c,vb,body,lbl]=ACC_SVG[k];
+  return `<svg class="acc2 ${c}" viewBox="${vb}" role="img" aria-label="${lbl}" stroke="currentColor" stroke-linecap="round">${body}</svg>`; };
+const ACC_RE=/♯♯|♭♭|♯|♭|♮/g;
+const accHTML = t => String(t).replace(/([A-G]?)(♯♯|♭♭|♯|♭|♮)/g,(m,l,k)=>`<span class="accw">${l}${accSvg(k)}</span>`);   // letter + sign never split across lines
+const nameLv = (n,level) => level>=3 && n.acc===0 ? n.l+'♮' : nameOf(n);
 const fromStep = s => ({l:LET[((s%7)+7)%7], oct:4+Math.floor(s/7)});
 const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = arr => arr[Math.floor(Math.random()*arr.length)];
@@ -351,7 +374,7 @@ function makeQuestion(level, prev, v, fixedKey, lockKey){
     q.midi=midiOf(q);
     if(q.midi<R.lo||q.midi>R.hi||(level<5&&odd(q))) continue;
     if(prev && prev.midi===q.midi && prev.l===q.l) continue;
-    finishNote(q,v);
+    finishNote(q,v); q.name=nameLv(q,level);
     const fs=fingSet(q.w, v&&v.inst); q.fing=fs.std; q.fings=fs.ok;
     q.pos=[...new Set(fs.ok.map(posOf))].sort((x,y)=>x-y); q.stdPos=posOf(fs.std);
     return q;
@@ -363,7 +386,7 @@ function noteOptions(q, level){
   if(level<=2) pool = LET.split('').filter(l=>l!==q.l);
   else {
     for(const l of LET) for(const a of (level===5?[-2,-1,0,1,2]:[-1,0,1])){ const n={l,acc:a,oct:4}; if(level<5&&odd(n)) continue;
-      if(((SEMI[l]+a)%12+12)%12===pc) continue; pool.push(nameOf(n)); }
+      if(((SEMI[l]+a)%12+12)%12===pc) continue; pool.push(nameLv(n,level)); }
     // make it tricky: prefer same-letter variants & neighbours
     const near = shuffle(pool.filter(x=>x[0]===q.l)).slice(0,level===5?2:1);
     pool = near.concat(shuffle(pool.filter(x=>!near.includes(x))));
@@ -653,14 +676,14 @@ function findQ(level,prev,v){ const R=rangeOf(v); let q;
   do{ q=makeQuestion(level,null,v) }while(prev && prev.ansName===q.name);
   const pc=n=>((n.midi%12)+12)%12, picks=[q];
   if(level===3||level===5) for(const a of shuffle(level===5?[-2,-1,0,1,2]:[-1,0,1])){ if(a===q.acc) continue;      // same letter, different sign: the tricky one
-    const d=finishNote({l:q.l,oct:q.oct,acc:a,showAcc:a!==0||level===5,key:q.key},v); if((level<5&&odd(d))||d.midi<R.lo||d.midi>R.hi) continue;
+    const d=finishNote({l:q.l,oct:q.oct,acc:a,showAcc:a!==0||level===5,key:q.key},v); d.name=nameLv(d,level); if((level<5&&odd(d))||d.midi<R.lo||d.midi>R.hi) continue;
     if(q.key && level===5 && a===keyAcc(q.key,q.l)) continue;   // would show a sign the key already gives
     picks.push(d); break; }
   for(let t=0; picks.length<4 && t<400; t++){ const d=makeQuestion(level,null,v,q.key,level===5);
     if(d && !picks.some(p=>p.name===d.name || pc(p)===pc(d))) picks.push(d); }
   const os=shuffle(picks.slice()), pic=d=>`<span class="pic">${staffSVG(d,{W:220,x:160,vb:'0 16 220 186'})}</span>`;
   return {kind:'find', ansName:q.name, topic:q.topic, short:q.name,
-    stage:`<div class="ask"><small>Find this note</small><b>${q.name}</b>${q.key?`<span>in ${q.key.name}</span>`:''}</div>`,
+    stage:`<div class="ask"><small>Find this note</small><b>${accHTML(q.name)}</b>${q.key?`<span>in ${q.key.name}</span>`:''}</div>`,
     opts:os.map(pic), optNames:os.map(d=>d.name), ans:os.indexOf(q), optCls:'pic', label:'',
     answerText:'', trouble:`Find ${q.name}${R.clef==='bass'?' (bass clef)':''}`, good:()=>tone(q.snd,true)}; }
 
@@ -691,7 +714,7 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Ledger lines above the stave': bass?'Count up from the top line, A: B sits on top and middle C is on the first ledger line above.':'Count up from the top line, F: G sits on top, A is on the first ledger line, C on the second.',
     'Sharps and flats':'A sharp raises a note by a semitone and a flat lowers it. The sign sits just before the note, on the same line or space.',
     'Naturals':'A natural (♮) cancels a sharp or flat, from the key signature or earlier in the bar: the note goes back to its plain letter.',
-    'Double sharps and flats':'A double sharp (x) raises a note by two semitones and a double flat (♭♭) lowers it by two: F♯♯ is played as G, B♭♭ as A.',
+    'Double sharps and flats':'A double sharp (♯♯) raises a note by two semitones and a double flat (♭♭) lowers it by two: F♯♯ is played as G, B♭♭ as A.',
     'E♯, B♯, C♭ and F♭':'There is no black note between E and F, or between B and C: E♯ is played as F, B♯ as C, C♭ as B and F♭ as E.',
     'Notes the key signature changes':'Read the key signature first: every note on a line or space with a sharp or flat at the start is played sharp or flat all the way through.',
     'Sharp keys':'Sharp keys: the key is a semitone above the last sharp (last sharp F♯ = G major).',
@@ -761,7 +784,7 @@ function vKey(game){ const VC=VARS[game]; if(!VC) return ''; const k=S[VC.key]; 
 function vName(game){ const VC=VARS[game]; if(!VC) return ''; const o=VC.opts.find(x=>x[0]===S[VC.key]); return o?o[1]:''; }
 const bestKey=(game,n)=>game+'-'+n+(vKey(game)?'-'+vKey(game):'');
 const slideInst=v=>v&&(v.inst==='slide'||v.inst==='bass');
-function lvDesc(game,l){ if(!VARS[game] || l.n!==2) return l.desc||'';
+function lvDesc(game,l){ if(!VARS[game] || l.n!==2) return accHTML(l.desc||'');
   const v=vOf(game); return v.clef==='bass'?'Low E to the G above middle C':v.inst==='v4'?'Low D to top C':'Low G to top C'; }
 const tipOf=(game,v)=>{ const t=GAMES[game].tip; return typeof t==='function'?t(v):(t||''); };
 const save = () => { try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)) }catch(e){} };
@@ -850,6 +873,17 @@ window.addEventListener('popstate',()=>{
   histPushed=false; showHome();
 });
 const $ = s => app.querySelector(s);
+// v1.4.1: swap ♯ ♭ ♮ in any text shown in the app for the drawn symbols (see ACC_SVG)
+(function(){
+  const fix=root=>{ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>
+      /[♯♭♮]/.test(n.data) && !n.parentNode.closest('svg,script,style,title') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+    const list=[]; while(w.nextNode()) list.push(w.currentNode);
+    list.forEach(n=>{ const t=document.createElement('template'); t.innerHTML=accHTML(n.data.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])));
+      n.replaceWith(t.content); }); };
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===3){ if(n.parentNode) fix(n.parentNode); } else if(n.nodeType===1) fix(n); })))
+    .observe(document.body,{childList:true,subtree:true});
+  fix(document.body);
+})();
 const esc = s => s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 function countdown(done){
@@ -893,7 +927,7 @@ function draw(){
     if(q.kind==='rhythm'){ $('#replay').onclick=()=>playQ(false); playQ(true); }
   } else if(G.game==='note'){
     G.opts=noteOptions(q,G.level);
-    app.innerHTML = hud + `<div class="opts">${G.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${o}</button>`).join('')}</div>
+    app.innerHTML = hud + `<div class="opts">${G.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${accHTML(o)}</button>`).join('')}</div>
       <div class="hintline">${G.mode==='practice'?tipOf('note',G.v):''}</div>`;
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerNote(+b.dataset.i));
   } else if(slideInst(G.v)){
@@ -962,7 +996,7 @@ function resolve(ok, label, picked, shown){
   } else {
     G.streak=0; if(label) G.wrong[label]=(G.wrong[label]||0)+1; stage.classList.add('bad'); buzz();
     if(picked && short){ const k=short+'\u0001'+picked; G.mix[k]=(G.mix[k]||0)+1; }
-    if(shown) ($('#qrow')||stage).insertAdjacentHTML('beforeend',`<span class="answer">${shown}</span>`);
+    if(shown) ($('#qrow')||stage).insertAdjacentHTML('beforeend',`<span class="answer">${accHTML(shown)}</span>`);
     if(!q.kind) setTimeout(()=>G&&tone(G.q.snd,false),250);
   }
   const sc=$('#sc'); if(sc) sc.textContent=G.score;
@@ -1021,10 +1055,10 @@ function summaryCard(g){
   weak.forEach(x=>{ h+=`<div class="topic"><div><b>${x.t}</b><small>${x.ok} of ${x.n} right</small></div><div class="tbar"><i style="width:${Math.round(x.p*100)}%"></i></div></div>`; });
   const tips=[]; if(weak.length){ const t=topicTip(weak[0].t,g.v); if(t) tips.push(t); }
   if(g.game==='valve' && (mix.length||weak.length) && INST_TIP[g.v.inst]) tips.push(INST_TIP[g.v.inst]);
-  tips.forEach(t=>{ h+=`<div class="tipbox">💡 ${t}</div>`; });
+  tips.forEach(t=>{ h+=`<div class="tipbox">💡 ${accHTML(t)}</div>`; });
   if(mix.length) h+=`<div class="sub">Mix-ups</div><div class="trouble">${mix.map(([k,n])=>{ const [a,p]=k.split('\u0001');
-    return `<span>${a}<small> · you picked ${p}</small>${n>1?' ×'+n:''}</span>`; }).join('')}</div>`;
-  if(slow.length) h+=`<div class="sub">Right, but slow (over 4 seconds)</div><div class="trouble slow">${slow.map(x=>`<span>${x}</span>`).join('')}</div>`;
+    return `<span>${accHTML(a)}<small> · you picked ${accHTML(p)}</small>${n>1?' ×'+n:''}</span>`; }).join('')}</div>`;
+  if(slow.length) h+=`<div class="sub">Right, but slow (over 4 seconds)</div><div class="trouble slow">${slow.map(x=>`<span>${accHTML(x)}</span>`).join('')}</div>`;
   if(strong.length) h+=`<div class="small strong">✓ Solid: ${strong.join(', ')}</div>`;
   return h+'</div>';
 }
