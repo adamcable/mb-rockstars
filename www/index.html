@@ -35,12 +35,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 0 #0000001a,0 1px 3px #0000001a;margin-bottom:14px}
 .player{display:flex;align-items:center;gap:12px}
 .avatar{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font-size:32px;
-  background:linear-gradient(135deg,var(--green),var(--blue));box-shadow:0 4px 0 #0002}
+  background:var(--green);box-shadow:0 4px 0 #0002}
 .pname{font-weight:800;font-size:19px}
 .rank{color:var(--green2);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 .xpbar{height:8px;border-radius:8px;background:#e1e6e3;margin-top:6px;overflow:hidden}
 .player .xpbar+.small{margin-top:5px}   /* v1.5.1: a little space above "… XP to …" */
-.xpbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue))}
+.xpbar>i{display:block;height:100%;background:var(--green)}
 .coins{margin-left:auto;text-align:right;font-weight:800;color:var(--green2);font-size:18px}
 .coins small{display:block;color:var(--dim);font-weight:600;font-size:11px}
 .games{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
@@ -50,8 +50,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .game p{margin:0;font-size:13px;line-height:1.4;opacity:.95;position:relative;padding-right:8px}
 .game .ico{position:absolute;right:-4px;bottom:-12px;font-size:54px;opacity:.22;transform:rotate(-12deg)}
 .game.sel{outline:4px solid var(--dark);outline-offset:-4px}
-.g1{background:linear-gradient(140deg,var(--green),var(--green2))}
-.g2{background:linear-gradient(140deg,var(--blue),var(--blue2))}
+.g1{background:#2fae63}
+.g2{background:#0090d9}
 .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700;margin:2px 0 8px}
 .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .chip{background:#f1f4f2;border-radius:14px;padding:9px 4px;text-align:center;font-size:12px;line-height:1.2;box-shadow:inset 0 0 0 2px #00000012}
@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .mode.on{background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--bluesh)}
 .mode.on small{color:#e3f4ff}
 .go{display:block;width:100%;padding:18px;border-radius:20px;font-size:24px;font-weight:900;letter-spacing:1px;
-  background:linear-gradient(180deg,#4fd384,var(--green));color:#fff;box-shadow:0 7px 0 var(--greensh);margin:4px 0 16px;transition:transform .08s}
+  background:var(--green);color:#fff;box-shadow:0 7px 0 var(--greensh);margin:4px 0 16px;transition:transform .08s}
 .go:active{transform:translateY(5px);box-shadow:0 2px 0 var(--greensh)}
 .bests{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px}
 .bests div{background:#f1f4f2;border-radius:12px;padding:8px 10px}
@@ -77,7 +77,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .hudbox b{font-size:20px}
 .combo{margin-left:auto;font-weight:900;font-size:22px;color:var(--green2);min-width:60px;text-align:right}
 .timer{height:12px;border-radius:12px;background:#dde3df;overflow:hidden;margin-bottom:12px}
-.timer>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));background-size:300% 100%}
+.timer>i{display:block;height:100%;width:100%;background:var(--green);transition:background-color .3s}
 .stage{position:relative;background:#fff;border-radius:22px;padding:8px 6px;box-shadow:0 6px 0 #0000001f,0 1px 3px #0000001a;margin-bottom:14px;transition:background .15s}
 .stage.good{background:#d9f5e4}.stage.bad{background:#fde0dd;animation:shake .35s}
 .qrow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;min-height:24px;padding:4px 10px 4px}
@@ -96,20 +96,23 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .rows{background:#fff;border-radius:18px;box-shadow:0 4px 0 #0000001a,0 1px 3px #0000001a;overflow:hidden;margin-bottom:14px}
 .row{display:flex;align-items:center;gap:13px;padding:13px 14px;width:100%;text-align:left;border-top:1px solid #0000000d;background:#fff;color:var(--ink);border-radius:0;box-shadow:none}
 .row:first-child{border-top:0}
+.icon{width:1em;height:1em;display:block}
+.emo{display:block;line-height:1;transform:translateY(-.075em)}
+.row .ic,.cont .cico,.avatar,.iconbtn{line-height:1}
 .row .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;color:#fff;flex:none;box-shadow:0 3px 0 #0002}
 .row .rt{min-width:0;flex:1}.row b{display:block;font-size:16px;line-height:1.25}.row small{display:block;color:var(--dim);font-size:13px;line-height:1.35;margin-top:2px}
 .row .st{text-align:right;font-size:11.5px;color:var(--dim);font-weight:800;flex:none}
 .row .dots{display:flex;gap:3px;justify-content:flex-end;margin-top:5px}.row .dots i{width:8px;height:8px;border-radius:50%;background:#dde3df}.row .dots i.on{background:var(--green)}
-.cont{display:flex;align-items:center;gap:14px;border-radius:20px;padding:15px 16px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--green));box-shadow:0 6px 0 #0003;margin:16px 0 4px;width:100%;text-align:left}
+.cont{display:flex;align-items:center;gap:14px;border-radius:20px;padding:15px 16px;color:#fff;background:var(--blue);box-shadow:0 6px 0 #0003;margin:16px 0 4px;width:100%;text-align:left}
 .cont .cico{width:46px;height:46px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;font-size:24px;flex:none}
 .cont .ctx{min-width:0}.cont b{font-size:18px;display:block;line-height:1.2}.cont small{opacity:.92;font-size:13px;display:block;margin-top:3px;line-height:1.3}
 .cont .pl{margin-left:auto;width:46px;height:46px;border-radius:50%;background:#fff;color:var(--blue2);display:grid;place-items:center;font-size:20px;flex:none;padding-left:3px}
 .sect{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:var(--dim);margin:16px 4px 8px}
-.g9{background:linear-gradient(140deg,#7a3fc4,#4b2391)}
-.g10{background:linear-gradient(140deg,#c44f8a,#8a2a5c)}
-.g11{background:linear-gradient(140deg,#e08a1e,#b25e00)}
-.g12{background:linear-gradient(140deg,#2ab3a6,#16786f)}
-.g13{background:linear-gradient(140deg,#4b2391,var(--blue2))}
+.g9{background:#6c35b5}
+.g10{background:#b0427a}
+.g11{background:#d27712}
+.g12{background:#1f9e92}
+.g13{background:#3f2a8f}
 .staff .tempo{font:bold 19px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
 .staff .dyn{font:italic bold 24px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
 .staff .dirx,.staff .dirs{font:italic bold 14px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
@@ -151,22 +154,22 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .opt{padding:22px 6px;border-radius:20px;font-size:34px;font-weight:900;color:#fff;box-shadow:0 7px 0 #0000003a;transition:transform .07s,filter .15s}
 .opt:active{transform:translateY(5px);box-shadow:0 2px 0 #0000003a}
-.o0{background:linear-gradient(180deg,#4fd384,var(--green))}
-.o1{background:linear-gradient(180deg,#2bb0f2,var(--blue2))}
-.o2{background:linear-gradient(180deg,#3a3a3a,#1b1b1b)}
-.o3{background:linear-gradient(180deg,#2fa862,var(--greensh))}
+.o0{background:var(--green)}
+.o1{background:var(--blue)}
+.o2{background:#2b2b2b}
+.o3{background:#1f7f48}
 .opt.right{outline:5px solid var(--dark);outline-offset:2px;filter:brightness(1.1)}
 .opt.wrong{filter:grayscale(1) brightness(.75)}
 .valves{display:flex;justify-content:center;gap:18px;margin:4px 0 16px}
 .valve{width:84px;height:150px;border-radius:42px 42px 20px 20px;position:relative;
-  background:linear-gradient(90deg,#b8860b,#ffe17a 40%,#c99a1c);box-shadow:0 8px 0 #6b4a00,inset 0 -6px 0 #0002;transition:transform .08s,box-shadow .08s}
+  background:#e2b43c;box-shadow:0 8px 0 #6b4a00,inset 0 -6px 0 #0002;transition:transform .08s,box-shadow .08s}
 .valve span{position:absolute;left:50%;top:22px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#f2f4f3 40%,#c9d1cc);display:grid;place-items:center;font-size:28px;font-weight:900;color:#1b1b1b;box-shadow:0 4px 0 #0004}
+  background:#f4f6f5;display:grid;place-items:center;font-size:28px;font-weight:900;color:#1b1b1b;box-shadow:0 4px 0 #0004}
 .valve.down{transform:translateY(26px);box-shadow:0 0 0 #6b4a00,inset 0 -6px 0 #0002}
-.valve.down span{background:radial-gradient(circle at 35% 30%,#fff,#5fd892 50%,var(--green2));color:#fff}
-.valve.hint span{background:radial-gradient(circle at 35% 30%,#fff,#57c2ff 50%,var(--blue2));color:#fff}
+.valve.down span{background:var(--green2);color:#fff}
+.valve.hint span{background:var(--blue2);color:#fff}
 .blow{display:block;width:100%;padding:18px;border-radius:20px;font-size:24px;font-weight:900;color:#fff;
-  background:linear-gradient(180deg,#2bb0f2,var(--blue2));box-shadow:0 7px 0 var(--bluesh);transition:transform .07s}
+  background:var(--blue);box-shadow:0 7px 0 var(--bluesh);transition:transform .07s}
 .blow:active{transform:translateY(5px);box-shadow:0 2px 0 var(--bluesh)}
 .hintline{text-align:center;color:var(--dim);font-size:13.5px;line-height:1.45;margin-top:16px;padding:0 6px;min-height:18px}
 .hintline.alt{color:var(--green2);font-weight:700}
@@ -196,10 +199,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 /* theory games (added 12 Dec 2026) */
 .games .game{min-height:112px}
-.g3{background:linear-gradient(140deg,#3a3a3a,#1b1b1b)}
-.g4{background:linear-gradient(140deg,#2fa862,var(--greensh))}
-.g5{background:linear-gradient(140deg,var(--blue2),var(--bluesh))}
-.g6{background:linear-gradient(140deg,var(--green2),var(--blue2))}
+.g3{background:#2b2b2b}
+.g4{background:#1f7f48}
+.g5{background:#0b5f94}
+.g6{background:#127f86}
 .staff .nho{fill:none;stroke:#1b1b1b;stroke-width:2.6}
 .staff .beam,.staff .rst,.staff .fl{fill:#1b1b1b}
 .staff .rsl{fill:none;stroke:#1b1b1b;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
@@ -218,7 +221,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tsig b{display:block}
 .listen{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 0 30px}
 .listen .ear{font-size:14px;color:var(--dim);font-weight:700;text-align:center}
-.playbtn{background:linear-gradient(180deg,#2bb0f2,var(--blue2));color:#fff;border-radius:16px;padding:13px 24px;font-weight:900;font-size:19px;box-shadow:0 5px 0 var(--bluesh)}
+.playbtn{background:var(--blue);color:#fff;border-radius:16px;padding:13px 24px;font-weight:900;font-size:19px;box-shadow:0 5px 0 var(--bluesh)}
 .playbtn:disabled{filter:grayscale(.5);opacity:.8}
 /* game -> level -> play screens (12 Dec 2026) */
 .step{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;margin:20px 2px 10px}
@@ -248,20 +251,20 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .modes .mode small{margin-top:3px;line-height:1.35}
 .go:disabled{background:#cfd6d2;color:#6a706c;box-shadow:0 7px 0 #b3bbb6;font-size:19px;letter-spacing:.3px;cursor:default}
 /* v1.3 (12 Dec 2026): slide positions, 4 valves, bass clef, Find The Note, Note Lengths, end-of-game summary */
-.g7{background:linear-gradient(140deg,var(--blue),var(--greensh))}
-.g8{background:linear-gradient(140deg,#3a3a3a,var(--blue2))}
+.g7{background:#14a0b8}
+.g8{background:#4a5763}
 .valves.four{gap:10px}
 .valves.four .valve{width:68px;height:140px;border-radius:34px 34px 18px 18px}
 .valves.four .valve span{width:52px;height:52px;font-size:24px}
 .slide{margin:6px 0 10px}
 .slbar{position:relative;height:20px;border-radius:10px;background:#dde3df;margin:0 4px 16px;box-shadow:inset 0 2px 0 #0000001a}
-.slbar i{position:absolute;left:0;top:0;bottom:0;width:12%;border-radius:10px;background:linear-gradient(180deg,#ffe17a,#c99a1c);box-shadow:0 3px 0 #6b4a00;transition:width .25s}
+.slbar i{position:absolute;left:0;top:0;bottom:0;width:12%;border-radius:10px;background:#e2b43c;box-shadow:0 3px 0 #6b4a00;transition:width .25s}
 .pos{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.pbtn{height:70px;border-radius:16px;font-size:26px;font-weight:900;color:#1b1b1b;background:linear-gradient(180deg,#ffe9a0,#e0b43a);box-shadow:0 6px 0 #8a6300;transition:transform .07s}
+.pbtn{height:70px;border-radius:16px;font-size:26px;font-weight:900;color:#1b1b1b;background:#f0cb5a;box-shadow:0 6px 0 #8a6300;transition:transform .07s}
 .pbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6300}
-.pbtn.right{background:linear-gradient(180deg,#5fd892,var(--green2));color:#fff;box-shadow:0 6px 0 var(--greensh)}
+.pbtn.right{background:var(--green2);color:#fff;box-shadow:0 6px 0 var(--greensh)}
 .pbtn.wrong{filter:grayscale(1) brightness(.75)}
-.pbtn.hint{background:linear-gradient(180deg,#57c2ff,var(--blue2));color:#fff;box-shadow:0 6px 0 var(--bluesh)}
+.pbtn.hint{background:var(--blue2);color:#fff;box-shadow:0 6px 0 var(--bluesh)}
 .ask{text-align:center;padding:24px 10px 14px}
 .ask small{display:block;font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);font-weight:700}
 .ask b{display:block;font-size:40px;font-weight:900;line-height:1.15;margin-top:6px}
@@ -1154,14 +1157,23 @@ const INST_TIP={v3:'Valve 2 lowers a note by a semitone, valve 1 by a tone, 1+2 
 
 // ---- the games ----
 const NOTE_TIP=v=>v&&v.clef==='bass'?'Tip: Good Boys Deserve Football Always (lines) · All Cows Eat Grass (spaces)':'Tip: Every Good Boy Deserves Football (lines) · F A C E (spaces)';
+// v1.5.3: symbol icons drawn as shapes centred in a 24x24 box (font symbols sit off-centre)
+// Emoji sit a little low in their text box on phones and PCs alike; .emo lifts them to the middle (v1.5.3)
+const icoHTML = i => i.startsWith('<') ? i : `<span class="emo">${i}</span>`;
+const ICO_SVG=b=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${b}</svg>`;
+const ICONS={
+  hair:ICO_SVG('<path d="M21 6L3 12L21 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'),
+  slur:ICO_SVG('<path d="M4 10Q12 0 20 10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="6.5" cy="16.5" rx="3.2" ry="2.6" fill="currentColor"/><ellipse cx="17.5" cy="16.5" rx="3.2" ry="2.6" fill="currentColor"/>'),
+  crotchet:ICO_SVG('<ellipse cx="11.6" cy="17.6" rx="4.4" ry="3.1" transform="rotate(-22 11.6 17.6)" fill="currentColor"/><path d="M15.4 17V3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'),
+  sharp:ICO_SVG('<path d="M9.5 4V21.5M14.5 2.5V20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M6 10L18 6.5M6 17.5L18 14" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>')};
 const GAMES={
   note:{title:'Name That Note',desc:'See the note, pick its name from 4.',ico:'🎼',cls:'g1',levels:LEVELS,tip:NOTE_TIP},
   find:{title:'Find The Note',desc:'See the note name, find it on the stave.',ico:'🔎',cls:'g7',make:findQ,levels:LEVELS,tip:NOTE_TIP},
   valve:{title:'Valve Rush',desc:'Press the valves, or pick the slide position.',ico:'🎺',cls:'g2',levels:LEVELS},
-  length:{title:'Note Lengths',desc:'See the name, pick the right note.',ico:'♩',cls:'g8',make:lengthQ,
+  length:{title:'Note Lengths',desc:'See the name, pick the right note.',ico:ICONS.crotchet,cls:'g8',make:lengthQ,
     levels:[{n:1,name:'Basics',desc:'Semibreve, minim, crotchet, quaver'},{n:2,name:'Short & long',desc:'Adds semiquaver and dotted minim'},{n:3,name:'Dotted',desc:'All the dotted notes'},{n:4,name:'Notes & rests',desc:'Is it the note or the rest?'}],
     tip:'Hollow heads last longest: semibreve 4 beats, minim 2. Filled in: crotchet 1, quaver ½ (one flag), semiquaver ¼ (two flags). A dot adds half again.'},
-  key:{title:'Key Signatures',desc:'Name the key from its sharps or flats.',ico:'♯',cls:'g3',make:keyQ,
+  key:{title:'Key Signatures',desc:'Name the key from its sharps or flats.',ico:ICONS.sharp,cls:'g3',make:keyQ,
     levels:[{n:1,name:'Starter',desc:'Up to 2 sharps or flats'},{n:2,name:'Up to 4♯/♭',desc:'Up to 4 sharps or flats'},{n:3,name:'All keys',desc:'All 15 major keys'},{n:4,name:'Minor too',desc:'Major or minor, up to 5♯/♭'}],
     tip:'Sharps go F C G D A E B, flats B E A D G C F. Sharp keys: a semitone above the last sharp. Flat keys: the second-to-last flat.'},
   time:{title:'Time Signatures',desc:'Count the bar, pick its time signature.',ico:'⏱️',cls:'g5',make:timeQ,
@@ -1174,10 +1186,10 @@ const GAMES={
     levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers, minims'},{n:2,name:'Dotted',desc:'Dotted notes, and 3/4'},{n:3,name:'Semiquavers',desc:'Adds semiquavers'},{n:4,name:'Tricky + 6/8',desc:'Syncopation and 6/8'}],
     tip:'Count "1 & 2 & 3 & 4 &" along with the clicks. Tap ▶ to hear it again.'},
   // v1.5 (18 Dec 2026): Expression & reading
-  sign:{title:'Signs & Symbols',desc:'Dynamics, articulation and tempo words.',ico:'ƒ',cls:'g9',make:signQ,
+  sign:{title:'Signs & Symbols',desc:'Dynamics, articulation and tempo words.',ico:ICONS.hair,cls:'g9',make:signQ,
     levels:[{n:1,name:'Dynamics',desc:'pp to ff, hairpins, sfz'},{n:2,name:'Articulation',desc:'Staccato, accents, tenuto, pause'},{n:3,name:'Tempo',desc:'Largo to Presto'},{n:4,name:'Speed changes',desc:'rall., rit., accel., a tempo'},{n:5,name:'Character',desc:'dolce, maestoso, sempre…'}],
     tip:'Markings are in Italian. Dynamics sit under the stave, tempo words above it, articulation right by the note head.'},
-  phrase:{title:'Phrasing & Slurs',desc:'Ties or slurs, tonguing, where to breathe.',ico:'⌒',cls:'g10',make:phraseQ,
+  phrase:{title:'Phrasing & Slurs',desc:'Ties or slurs, tonguing, where to breathe.',ico:ICONS.slur,cls:'g10',make:phraseQ,
     levels:[{n:1,name:'Tie or slur?',desc:'Same note or different notes'},{n:2,name:'Tonguing',desc:'How many times do you tongue?'},{n:3,name:'Slurs & ties',desc:'Both together'},{n:4,name:'Breathing',desc:'Where to breathe in a phrase'}],
     tip:'Tie = same note, play once. Slur = different notes, tongue only the first. Breathe at the end of a phrase mark.'},
   road:{title:'Road Map',desc:'Repeats, 1st/2nd time, D.C. and D.S.',ico:'🔁',cls:'g11',make:roadQ,
@@ -1236,7 +1248,7 @@ const levelsDone = k => { let c=0; GAMES[k].levels.forEach(l=>{ if(Object.keys(S
 const tabOfGame = g => Math.max(0, SECTIONS.findIndex(([,ks])=>ks.includes(g)));
 function carryOn(){ const g=GAMES[S.game]; if(!S.played || !g || !g.levels[S.level-1]) return '';
   const l=g.levels[S.level-1], b=S.best[bestKey(S.game,S.level)], vn=vName(S.game);
-  return `<button class="cont" id="cont"><span class="cico">${g.ico}</span><span class="ctx"><b>Carry on: ${g.title}</b>
+  return `<button class="cont" id="cont"><span class="cico">${icoHTML(g.ico)}</span><span class="ctx"><b>Carry on: ${g.title}</b>
     <small>${vn?vn+' · ':''}Level ${l.n} ${l.name} · ${S.mode==='gig'?'Gig':'Practice'}${b?' · best '+b.score:''}</small></span><span class="pl" aria-hidden="true">▶</span></button>`; }
 function showHome(){
   const r=rankOf(S.xp);
@@ -1245,9 +1257,9 @@ function showHome(){
   app.innerHTML = `
   <div class="brand"><div class="mb"><img src="${LOGO}" alt="Martlesham Brass logo"></div>
     <div><div class="logo">MB <span>Rockstars</span></div></div>
-    <button class="iconbtn" id="snd">${S.sound?'🔊':'🔇'}</button></div>
+    <button class="iconbtn" id="snd">${icoHTML(S.sound?'🔊':'🔇')}</button></div>
   <div class="card player">
-    <button class="avatar" id="av">${S.avatar}</button>
+    <button class="avatar" id="av">${icoHTML(S.avatar)}</button>
     <div style="flex:1;min-width:0">
       <div class="pname" id="pn">${esc(S.name)} ✏️</div>
       <div class="rank">${r.name}</div>
@@ -1260,10 +1272,10 @@ function showHome(){
   <div class="tabs" role="tablist">${SECTIONS.map(([t],i)=>`<button class="tab ${i===tab?'on':''}" data-tab="${i}" role="tab" aria-selected="${i===tab}">${t.replace(' & ','<br>& ')}</button>`).join('')}</div>
   <div class="rows">
     ${SECTIONS[tab][1].map(k=>{ const g=GAMES[k], n=g.levels.length, c=levelsDone(k);
-      return `<button class="row" data-g="${k}"><span class="ic ${g.cls}">${g.ico}</span><span class="rt"><b>${g.title}</b><small>${g.desc}</small></span>
+      return `<button class="row" data-g="${k}"><span class="ic ${g.cls}">${icoHTML(g.ico)}</span><span class="rt"><b>${g.title}</b><small>${g.desc}</small></span>
         <span class="st" aria-label="${c} of ${n} levels with a best score">${c}/${n}<span class="dots">${Array.from({length:n},(_,i)=>`<i class="${i<c?'on':''}"></i>`).join('')}</span></span></button>`; }).join('')}
   </div>
-  <div class="small foot">Treble and bass clef · valves and slide · ${S.played} games played</div>`;
+  `;
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ S.tab=+b.dataset.tab; save(); const y=window.scrollY; showHome(); window.scrollTo(0,y); });
   const co=$('#cont'); if(co) co.onclick=()=>{ pickedLevel=S.level;
     try{ history.pushState({mbr:'levels'},''); histPushed=true; }catch(e){ histPushed=false; }
@@ -1311,7 +1323,16 @@ function levels(){
   $('#back').onclick=home;
   $('#go').onclick=()=>{ if(!pickedLevel) return; S.level=pickedLevel; unlockAudio(LISTEN(S.game)); countdown(start); };
 }
-// phone back button / browser back: game -> levels, levels -> games
+// v1.5.3 (18 Dec 2026, Adam): in the app, the phone's back button goes straight to the home screen from anywhere;
+// on the home screen it leaves the app as usual. Uses the Capacitor App plugin (not present in the browser version).
+(function(){ const cap=window.Capacitor, A=cap&&cap.Plugins&&cap.Plugins.App; if(!A||!A.addListener) return;
+  A.addListener('backButton',()=>{
+    document.querySelectorAll('.countdown,.confetti').forEach(d=>d.remove());
+    if(G){ stopBus(G.q); G=null; showHome(); return; }
+    if(document.getElementById('av')){ if(A.minimizeApp) A.minimizeApp(); else A.exitApp(); return; }
+    showHome(); });
+})();
+// browser back: game -> levels, levels -> games
 window.addEventListener('popstate',()=>{
   if(document.querySelector('.countdown')) document.querySelectorAll('.countdown').forEach(d=>d.remove());
   if(G){ stopBus(G.q); G=null; try{ history.pushState({mbr:'levels'},''); histPushed=true; }catch(e){} levels(); return; }
@@ -1347,7 +1368,7 @@ function start(){
 function tick(){
   if(!G) return;
   const left=Math.max(0,G.dur-(performance.now()-G.t0));
-  const bar=$('.timer>i'); if(bar){ bar.style.width=(left/G.dur*100)+'%'; bar.style.backgroundPosition=(100-left/G.dur*100)+'% 0'; }
+  const bar=$('.timer>i'); if(bar){ bar.style.width=(left/G.dur*100)+'%'; const f=left/G.dur; bar.style.backgroundColor=f>.5?'var(--green)':f>.2?'var(--amber)':'var(--red)';   /* v1.5.3: one colour at a time, no fade */ }
   const tl=$('#tl'); if(tl) tl.textContent=Math.ceil(left/1000);
   if(left<=0) return finish();
   requestAnimationFrame(tick);
