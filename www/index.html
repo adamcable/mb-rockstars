@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>MB Rockstars</title>
-<meta name="claude:search" content="MB Rockstars: a fast arcade-style music theory game for Martlesham Brass learners. Eight games: name a note on the treble or bass clef, find a named note on the stave, press the right valve fingering (3 or 4 valves) or pick the trombone slide position (treble clef B-flat or bass trombone in C), find the note length, key signatures, time signatures, rests and rhythm by ear. Four levels each, 60-second gig mode or untimed practice, and an end-of-game summary of what to work on.">
+<meta name="claude:search" content="MB Rockstars: a fast arcade-style music theory game for Martlesham Brass learners. Thirteen games: name a note on the treble or bass clef, find a named note on the stave, press the right valve fingering (3 or 4 valves) or pick the trombone slide position (treble clef B-flat or bass trombone in C), find the note length, key signatures, time signatures, rests and rhythm by ear. Four levels each, 60-second gig mode or untimed practice, and an end-of-game summary of what to work on.">
 <style>
 :root{
   --bg:#eef1ef; --dark:#1b1b1b; --card:#fff; --ink:#1b1b1b; --dim:#6a706c;
@@ -89,6 +89,42 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .staff .accp path{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
 .staff .accp .thick{stroke-width:3.6}
 .staff .accp rect{fill:#1b1b1b}
+.sect{font-size:12.5px;text-transform:uppercase;letter-spacing:1.2px;font-weight:800;color:var(--dim);margin:16px 4px 8px}
+.g9{background:linear-gradient(140deg,#7a3fc4,#4b2391)}
+.g10{background:linear-gradient(140deg,#c44f8a,#8a2a5c)}
+.g11{background:linear-gradient(140deg,#e08a1e,#b25e00)}
+.g12{background:linear-gradient(140deg,#2ab3a6,#16786f)}
+.g13{background:linear-gradient(140deg,#4b2391,var(--blue2))}
+.staff .tempo{font:bold 19px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
+.staff .dyn{font:italic bold 24px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
+.staff .dirx,.staff .dirs{font:italic bold 14px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
+.staff .dirs{font-size:11.5px}
+.staff .hair{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linejoin:round}
+.staff .hair.big{stroke-width:3.4}
+.staff .slur{fill:#1b1b1b}
+.staff .ferm{fill:none;stroke:#1b1b1b;stroke-width:2.4}
+.staff .breath{fill:#1b1b1b}
+.staff .artl{fill:none;stroke:#1b1b1b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.staff .thickbar{stroke:#1b1b1b;stroke-width:4}
+.staff .numc,.staff .bpc{fill:var(--blue2)}
+.staff .numt{font:900 12px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
+.staff .volta{fill:none;stroke:#1b1b1b;stroke-width:1.4}
+.staff .vtxt{font:bold 10px system-ui,sans-serif;fill:#1b1b1b}
+.staff .barno{font:700 9px system-ui,sans-serif;fill:#6a706c}
+.staff .sgn{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
+.term{font-family:"Times New Roman","Noto Serif","Droid Serif",serif!important;font-style:italic;font-weight:bold}
+.ask b.mid{font-size:24px;line-height:1.3}
+.dynstage{padding:10px 0 4px}
+.dynbig{font:italic bold 64px "Times New Roman","Noto Serif","Droid Serif",serif;display:inline-block;padding:0 10px}
+.dynopt .dynbig{font-size:40px;color:#1b1b1b}
+.dynopt svg{max-width:120px;margin:12px auto}
+.pstage{padding:6px 2px 0}
+.roadq{text-align:center;font-weight:800;font-size:16px;padding:4px 10px 10px;line-height:1.35}
+.opts.mean .opt{font-size:16px;padding:16px 8px;line-height:1.28;font-weight:800}
+.opts.terms .opt{font-size:30px}
+.opts.two .opt{font-size:26px;padding:16px 8px}
+.opts.two .opt small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:4px}
+.opts.hear .opt{font-size:18px;padding:18px 10px}
 .accw{white-space:nowrap}
 .acc2{display:inline-block;width:auto;fill:currentColor;overflow:visible;margin:0 .03em 0 .04em}
 .acc2.ds{height:.5em;vertical-align:.02em}
@@ -655,10 +691,10 @@ function schedRhythm(q,a,bus){ const T=TS[q.ts], beatLen=T.len/T.beats, sx = T.m
   q.events.forEach(e=>{ blip(a,bus,67,t1+pos*sx,Math.max(0.07,Math.min(0.9,e.d*sx*0.8)),0.2); pos+=e.d; });
   return (t1-a.currentTime)+T.len*sx+0.15; }
 function stopBus(q){ if(q && q.bus){ try{ q.bus.disconnect() }catch(e){} q.bus=null; } if(q) q.busy=false; }
-function playQ(first){ const q=G&&G.q; if(!q || q.kind!=='rhythm' || q.busy) return;
+function playQ(first){ const q=G&&G.q; if(!q || (q.kind!=='rhythm' && !q.sched) || q.busy) return;
   const a=ac(true);   // the rhythm game plays even when the sound button is off: it is a listening game
   if(!a){ const e=app.querySelector('.ear'); if(e) e.textContent='Sound isn\'t available on this device'; return; }
-  try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination); const dur=schedRhythm(q,a,q.bus); q.busy=true;
+  try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination); const dur=q.sched?q.sched(a,q.bus):schedRhythm(q,a,q.bus); q.busy=true;
     const btn=$('#replay'); if(btn){ btn.textContent='🔊 Listening…'; btn.disabled=true; }
     if(first) G.qStart=performance.now()+dur*1000;
     setTimeout(()=>{ q.busy=false; if(G && G.q===q){ const b=$('#replay'); if(b){ b.textContent='▶ Play it again'; b.disabled=false; } } }, dur*1000);
@@ -705,6 +741,338 @@ function lengthQ(level,prev){ const cfg=LN_LV[level], items=[];
     label:'', answerText:`${nm(A)} = ${beats}`, trouble:`${nm(A)} = ${beats}`, short:nm(A),
     topic: A.rest?'Notes or rests':dotted?'Dotted notes':A.d<=2?'Quavers and semiquavers':'Semibreves, minims and crotchets', good:chime}; }
 
+// =====================================================================================================
+// v1.5 (18 Dec 2026): Expression & reading. Five new games: Signs & Symbols, Phrasing & Slurs, Road Map,
+// Hear It and Read The Part. Everything is drawn as SVG in the same style as the other staves.
+// =====================================================================================================
+const pickN = (arr,n) => shuffle(arr.slice()).slice(0,n);
+const SERIF = '"Times New Roman","Noto Serif","Droid Serif","DejaVu Serif",serif';
+// Options that mean things: distractors never share a group with the answer or with each other
+function meaningOpts(items, ans, n, key){ key=key||(x=>x.g||x.m); const out=[ans], used=new Set([key(ans)]);
+  for(const it of shuffle(items.slice())){ if(out.length>=n) break; if(used.has(key(it))) continue; used.add(key(it)); out.push(it); }
+  return shuffle(out); }
+
+// ---------- a short written part: notes on a treble stave with slurs, ties, articulation, dynamics ... ----------
+// n: [{s (stave step, C4=0), d (4 crotchet, 8 minim), art, num}], o: {slurs:[[i,j]], ties:[[i,j]], phrases:[[i,j]],
+// breaths:[{after,label}], dyn:[{at,txt}], hair:[{from,to,cresc}], tempo, bars:[index of first note of each later bar],
+// end:'final'|'repeat'|'none', endText, ts, fermataLast}
+function partSVG(n, o){ o=o||{};
+  const y=s=>140-(s-2)*8, xs=[]; let x=o.ts?100:72;
+  n.forEach((m,i)=>{ if(o.bars && o.bars.includes(i)) x+=14; xs.push(x); x+= m.d>=8?54:36; });
+  const W=Math.max(o.minW||0, x+12), top=(o.tempo||o.breaths&&o.breaths.some(b=>b.label))?6:24;
+  let g=`<svg class="staff part" viewBox="0 ${top} ${W} ${222-top}" aria-label="a short written part">`;
+  for(let s=2;s<=10;s+=2) g+=`<line class="sl" x1="4" x2="${W-4}" y1="${y(s)}" y2="${y(s)}"/>`;
+  g+=`<g transform="translate(-8 0)">${CLEF}</g>`;
+  if(o.ts){ const [a,b]=o.ts.split('/'); g+=tsText(a,b,68); }
+  if(o.tempo) g+=`<text class="tempo" x="10" y="34">${o.tempo}</text>`;
+  (o.bars||[]).forEach(i=>{ const bx=xs[i]-24; g+=`<line class="sl" x1="${bx}" x2="${bx}" y1="76" y2="140"/>`; });
+  const up = s => s<6;   // stem up below the middle line
+  n.forEach((m,i)=>{ const cx=xs[i], ny=y(m.s);
+    if(m.s<2) for(let t=0;t>=m.s;t-=2) g+=`<line class="ll" x1="${cx-15}" x2="${cx+15}" y1="${y(t)}" y2="${y(t)}"/>`;
+    if(m.s>10) for(let t=12;t<=m.s;t+=2) g+=`<line class="ll" x1="${cx-15}" x2="${cx+15}" y1="${y(t)}" y2="${y(t)}"/>`;
+    g+= up(m.s) ? `<line class="stem" x1="${cx+8.4}" x2="${cx+8.4}" y1="${ny-2}" y2="${ny-52}"/>`
+                : `<line class="stem" x1="${cx-8.4}" x2="${cx-8.4}" y1="${ny+2}" y2="${ny+52}"/>`;
+    g+=`<ellipse class="${m.d>=8?'nho':'nh'}" cx="${cx}" cy="${ny}" rx="${m.d>=8?8.6:9.2}" ry="${m.d>=8?5.9:6.4}" transform="rotate(-22 ${cx} ${ny})"/>`;
+    if(m.art) g+=artGlyph(m.art, cx, ny, up(m.s));
+    if(m.num) g+=`<circle class="numc" cx="${cx}" cy="210" r="9"/><text class="numt" x="${cx}" y="210">${m.num}</text>`;
+  });
+  const curve=(x1,y1,x2,y2,dir,h,cls)=>{ const mx=(x1+x2)/2, my=(y1+y2)/2+dir*h, my2=my-dir*2.6;
+    return `<path class="${cls||'slur'}" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}Q${mx} ${my2} ${x1} ${y1}Z"/>`; };
+  (o.slurs||[]).forEach(([a,b])=>{ const st=up(n[a].s), dir=st?1:-1, off=st?10:-10;
+    g+=curve(xs[a],y(n[a].s)+off,xs[b],y(n[b].s)+off,dir,10+(xs[b]-xs[a])*0.05); });
+  (o.ties||[]).forEach(([a,b])=>{ const st=up(n[a].s), dir=st?1:-1, off=st?8:-8;
+    g+=curve(xs[a]+5,y(n[a].s)+off,xs[b]-5,y(n[b].s)+off,dir,7); });
+  (o.phrases||[]).forEach(([a,b])=>{ g+=curve(xs[a]-4,58,xs[b]+4,58,-1,12); });
+  (o.breaths||[]).forEach(br=>{ const bx=(xs[br.after]+xs[br.after+1])/2;
+    g+= br.label ? `<circle class="bpc" cx="${bx}" cy="28" r="10"/><text class="numt bpt" x="${bx}" y="28">${br.label}</text>`
+                 : `<path class="breath" d="M${bx} 52c3 0 4 3 2 7l-3 4c2-3 2-4 0-5c-2-1-2-6 1-6Z"/>`; });
+  (o.dyn||[]).forEach(d=>{ g+=`<text class="dyn" x="${xs[d.at]-10}" y="184">${d.txt}</text>`; });
+  (o.hair||[]).forEach(h=>{ const x1=xs[h.from]-2, x2=xs[h.to]+10, yy=178;
+    g+= h.cresc ? `<path class="hair" d="M${x2} ${yy-7}L${x1} ${yy}L${x2} ${yy+7}"/>` : `<path class="hair" d="M${x1} ${yy-7}L${x2} ${yy}L${x1} ${yy+7}"/>`; });
+  if(o.fermataLast){ const fx=xs[n.length-1]; g+=`<path class="ferm" d="M${fx-12} 66a12 11 0 0 1 24 0"/><circle class="nh" cx="${fx}" cy="63" r="2.6"/>`; }
+  const ex=W-6;
+  if(o.end==='repeat') g+=`<circle class="nh" cx="${ex-14}" cy="100" r="2.8"/><circle class="nh" cx="${ex-14}" cy="116" r="2.8"/>`;
+  if(o.end==='repeat'||o.end==='final') g+=`<line class="sl" x1="${ex-7}" x2="${ex-7}" y1="76" y2="140"/><line class="thickbar" x1="${ex-1.5}" x2="${ex-1.5}" y1="76" y2="140"/>`;
+  else g+=`<line class="sl" x1="${ex}" x2="${ex}" y1="76" y2="140"/>`;
+  if(o.endText) g+=`<text class="dirx" x="${ex}" y="198" text-anchor="end">${o.endText}</text>`;
+  if(o.fineAt!==undefined){ const fx=xs[o.fineAt]+24; g+=`<text class="dirx" x="${fx}" y="198" text-anchor="end">Fine</text>`; }
+  return g+'</svg>'; }
+function artGlyph(a, cx, ny, stemUp){
+  const d = stemUp?1:-1, ay = ny + d*16;            // opposite the stem
+  if(a==='stacc') return `<circle class="nh" cx="${cx}" cy="${ay}" r="2.8"/>`;
+  if(a==='staccmo') return `<path class="nh" d="M${cx-3} ${ay-d*5}L${cx+3} ${ay-d*5}L${cx} ${ay+d*5}Z"/>`;
+  if(a==='ten') return `<line class="artl" x1="${cx-8}" x2="${cx+8}" y1="${ay}" y2="${ay}"/>`;
+  if(a==='acc') return `<path class="artl" d="M${cx-8} ${ay-5}L${cx+8} ${ay}L${cx-8} ${ay+5}"/>`;
+  if(a==='marc'){ const my = stemUp ? Math.min(ny-64,62) : Math.min(ny-18,62);
+    return `<path class="artl" d="M${cx-7} ${my+6}L${cx} ${my-7}L${cx+7} ${my+6}"/>`; }
+  return ''; }
+const one = (art,s) => partSVG([{s:s===undefined?(Math.random()<.5?4:8):s,d:4,art}],{minW:150});
+
+// ---------- 1. Signs & Symbols ----------
+const DYN=[{t:'pp',m:'very quiet',n:'pianissimo'},{t:'p',m:'quiet',n:'piano'},{t:'mp',m:'moderately quiet',n:'mezzo piano'},
+  {t:'mf',m:'moderately loud',n:'mezzo forte'},{t:'f',m:'loud',n:'forte'},{t:'ff',m:'very loud',n:'fortissimo'},
+  {t:'sfz',m:'a sudden strong accent',n:'sforzando'},{t:'fp',m:'loud, then quiet at once',n:'fortepiano'},
+  {t:'<',m:'getting gradually louder',n:'crescendo hairpin',g:'cresc',pic:true},{t:'>',m:'getting gradually quieter',n:'diminuendo hairpin',g:'dim',pic:true},
+  {t:'cresc.',m:'getting gradually louder',n:'crescendo',g:'cresc'},{t:'dim.',m:'getting gradually quieter',n:'diminuendo',g:'dim'}];
+const ARTS=[{a:'stacc',m:'short and detached',n:'staccato'},{a:'staccmo',m:'very short and detached',n:'staccatissimo'},
+  {a:'acc',m:'accented: start the note strongly',n:'accent'},{a:'ten',m:'held for its full length',n:'tenuto'},
+  {a:'marc',m:'strongly accented and weighty',n:'marcato'},{a:'ferm',m:'a pause: hold the note longer',n:'pause (fermata)'},
+  {a:'breath',m:'take a breath here',n:'breath mark'}];
+const TEMPI=[{t:'Grave',m:'very slow and serious',r:1,g:'slow'},{t:'Largo',m:'slow and broad',r:2,g:'slow'},{t:'Lento',m:'slow',r:2,g:'slow'},
+  {t:'Adagio',m:'slow and leisurely',r:3,g:'slow'},{t:'Andante',m:'at a walking pace',r:4,g:'walk'},{t:'Moderato',m:'at a moderate speed',r:5,g:'mod'},
+  {t:'Allegretto',m:'fairly quick',r:6,g:'fq'},{t:'Allegro',m:'quick and lively',r:7,g:'fast'},{t:'Vivace',m:'very lively',r:8,g:'fast'},{t:'Presto',m:'very fast',r:9,g:'fast'}];
+const TCHG=[{t:'rall.',m:'gradually getting slower',n:'rallentando',g:'slower'},{t:'rit.',m:'gradually getting slower',n:'ritardando',g:'slower'},
+  {t:'riten.',m:'held back: slower straight away',n:'ritenuto',g:'slowerNow'},{t:'meno mosso',m:'less movement: slower',g:'slowerNow'},
+  {t:'accel.',m:'gradually getting faster',n:'accelerando',g:'faster'},{t:'stringendo',m:'pressing on: getting faster',g:'faster'},
+  {t:'più mosso',m:'more movement: faster',g:'fasterNow'},{t:'a tempo',m:'back to the speed before',g:'back'},
+  {t:'Tempo primo',m:'back to the speed at the start',g:'back'},{t:'allargando',m:'broadening: slower and grander',g:'broad'},
+  {t:'rubato',m:'with some freedom of time',g:'rubato'},{t:'poco a poco',m:'little by little',g:'poco'}];
+const CHARS=[{t:'dolce',m:'sweetly'},{t:'cantabile',m:'in a singing style'},{t:'espressivo',m:'with expression'},{t:'maestoso',m:'majestically'},
+  {t:'giocoso',m:'playfully'},{t:'con brio',m:'with vigour and spirit'},{t:'tranquillo',m:'calmly'},{t:'grazioso',m:'gracefully'},
+  {t:'leggiero',m:'lightly'},{t:'legato',m:'smoothly'},{t:'sostenuto',m:'sustained'},{t:'sempre',m:'always'},{t:'molto',m:'very, much'},
+  {t:'poco',m:'a little'},{t:'subito',m:'suddenly'},{t:'simile',m:'carry on in the same way'},{t:'senza',m:'without'},{t:'tutti',m:'everyone plays'}];
+const termB = t => `<b class="term">${t}</b>`;
+function dynPic(d){ if(d.pic) return `<svg class="staff" viewBox="0 0 120 50" aria-label="${d.n}"><path class="hair big" d="${d.t==='<'?'M108 10L12 25L108 40':'M12 10L108 25L12 40'}"/></svg>`;
+  return `<span class="dynbig">${d.t}</span>`; }
+function artPic(a){ if(a==='ferm') return partSVG([{s:6,d:4}],{minW:150,fermataLast:true});
+  if(a==='breath') return partSVG([{s:6,d:4},{s:7,d:4}],{minW:150,breaths:[{after:0}]});
+  return one(a); }
+function signQ(level,prev){ let q;
+  for(let t=0;t<20;t++){ q=signMake(level); if(!prev||prev.sig!==q.sig) break; } return q; }
+function signMake(level){
+  const ask=(small,big)=>`<div class="ask"><small>${small}</small>${big}</div>`;
+  const textOpts=(list,A,fmt)=>{ const os=meaningOpts(list,A,4); return {opts:os.map(fmt), ans:os.indexOf(A), optNames:os.map(x=>x.m)}; };
+  if(level===1){ const A=pick(DYN), rev=Math.random()<.35;
+    if(rev){ const os=meaningOpts(DYN,A,4); return {kind:'sign',sig:'d'+A.t,topic:'Dynamics',stage:ask('Which marking means',`<b>${A.m}</b>`),
+      opts:os.map(d=>`<span class="pic dynopt">${dynPic(d)}</span>`),optNames:os.map(d=>d.n),ans:os.indexOf(A),optCls:'pic',
+      label:'',answerText:`${A.n}`,trouble:`${A.n} = ${A.m}`,short:A.n,good:chime}; }
+    const o=textOpts(DYN,A,d=>d.m);
+    return {kind:'sign',sig:'d'+A.t,topic:'Dynamics',stage:ask('What does this mean?',`<div class="dynstage">${dynPic(A)}</div>`),...o,optCls:'mean',
+      label:A.n,answerText:A.m,trouble:`${A.n} = ${A.m}`,short:A.n,good:chime}; }
+  if(level===2){ const A=pick(ARTS), rev=Math.random()<.35;
+    if(rev){ const os=meaningOpts(ARTS,A,4); return {kind:'sign',sig:'a'+A.a,topic:'Articulation',stage:ask('Which one means',`<b class="mid">${A.m}</b>`),
+      opts:os.map(x=>`<span class="pic">${artPic(x.a)}</span>`),optNames:os.map(x=>x.n),ans:os.indexOf(A),optCls:'pic',
+      label:'',answerText:A.n,trouble:`${A.n} = ${A.m}`,short:A.n,good:chime}; }
+    const o=textOpts(ARTS,A,x=>x.m);
+    return {kind:'sign',sig:'a'+A.a,topic:'Articulation',stage:`<div class="pstage">${artPic(A.a)}</div>`,...o,optCls:'mean',
+      label:'What does the marking mean?',answerText:A.m,trouble:`${A.n} = ${A.m}`,short:A.n,good:chime}; }
+  if(level===3){ const r=Math.random();
+    if(r<.4){ const fast=Math.random()<.5; let os;   // four different speeds, one clear winner
+      do{ os=pickN(TEMPI,4) }while(new Set(os.map(x=>x.r)).size<4);
+      const A=os.reduce((b,x)=>(fast?x.r>b.r:x.r<b.r)?x:b);
+      return {kind:'sign',sig:'o'+os.map(x=>x.t).join(),topic:'Tempo words',stage:ask(`Which is the ${fast?'fastest':'slowest'}?`,''),
+        opts:os.map(x=>termB(x.t)),optNames:os.map(x=>x.t),ans:os.indexOf(A),optCls:'terms',label:'',
+        answerText:`${A.t}: ${A.m}`,trouble:`${fast?'Fastest':'Slowest'}: ${A.t} (${A.m})`,short:A.t,good:chime}; }
+    const A=pick(TEMPI), o=textOpts(TEMPI,A,x=>x.m);
+    return {kind:'sign',sig:'t'+A.t,topic:'Tempo words',stage:ask('What does this mean?',termB(A.t)),...o,optCls:'mean',
+      label:'',answerText:A.m,trouble:`${A.t} = ${A.m}`,short:A.t,good:chime}; }
+  const L = level===4 ? TCHG : CHARS, A=pick(L), rev=Math.random()<.3, nm=A.n?`${A.t} (${A.n})`:A.t;
+  const topic = level===4 ? 'Changes of tempo' : 'Character words';
+  if(rev){ const os=meaningOpts(L,A,4); return {kind:'sign',sig:'w'+A.t,topic,stage:ask('Which word means',`<b class="mid">${A.m}</b>`),
+    opts:os.map(x=>termB(x.t)),optNames:os.map(x=>x.t),ans:os.indexOf(A),optCls:'terms',label:'',answerText:A.t,trouble:`${nm} = ${A.m}`,short:A.t,good:chime}; }
+  const o=textOpts(L,A,x=>x.m);
+  return {kind:'sign',sig:'w'+A.t,topic,stage:ask('What does this mean?',termB(A.t)),...o,optCls:'mean',
+    label:A.n||'',answerText:A.m,trouble:`${nm} = ${A.m}`,short:A.t,good:chime}; }
+
+// ---------- 2. Phrasing & Slurs ----------
+const regSteps = () => Math.random()<.5 ? [1,5] : [6,10];   // keep every stem the same way so slurs sit cleanly
+function walk(n,[lo,hi],noRepeat){ const out=[rnd(lo,hi)];
+  while(out.length<n){ let s; do{ s=out[out.length-1]+pick([-2,-1,1,2]) }while(s<lo||s>hi||(noRepeat&&s===out[out.length-1])); out.push(s); } return out; }
+function phraseQ(level,prev){ let q; for(let t=0;t<20;t++){ q=phraseMake(level); if(!prev||prev.sig!==q.sig) break; } return q; }
+function phraseMake(level){
+  const R=regSteps();
+  if(level===1){ const tie=Math.random()<.5, s1=rnd(R[0],R[1]); let s2=s1;
+    if(!tie) do{ s2=s1+pick([-2,-1,1,2,3]) }while(s2<R[0]||s2>R[1]);
+    const n=[{s:s1,d:4},{s:s2,d:4}], os=['Tie','Slur'];
+    return {kind:'phrase',sig:'1'+s1+tie+s2,topic:'Ties and slurs',stage:`<div class="pstage">${partSVG(n,{[tie?'ties':'slurs']:[[0,1]],minW:180})}</div>`,
+      opts:['<b>Tie</b><small>one long note: don\'t play the 2nd</small>','<b>Slur</b><small>tongue the 1st note only</small>'],optNames:os,ans:tie?0:1,optCls:'two',
+      label:'Is this a tie or a slur?',answerText:tie?'Tie: same note, held on':'Slur: different notes, played smoothly',
+      trouble:tie?'Tie: the same note joined':'Slur: different notes joined',short:tie?'Tie':'Slur',good:chime}; }
+  if(level<=3){ // build segments: single notes, slur groups and (level 3) ties
+    const total=level===2?rnd(5,6):rnd(7,8), segs=[]; let left=total;
+    while(left>0){ const r=Math.random(), k = left>=2 && r<.45 ? Math.min(left,rnd(2,4)) : left>=2 && level===3 && r<.7 ? -2 : 1;
+      segs.push(k); left-=Math.abs(k); }
+    if(!segs.some(k=>k>1)) return phraseMake(level);
+    const n=[], slurs=[], ties=[]; let i=0, last=null;
+    for(const k of segs){ if(k===-2){ let s; do{ s=rnd(R[0],R[1]) }while(s===last); n.push({s,d:4},{s,d:4}); ties.push([i,i+1]); i+=2; last=s; continue; }
+      let ss; do{ ss=walk(k,R,true) }while(last!==null && ss[0]===last);
+      ss.forEach(s=>n.push({s,d:4})); if(k>1) slurs.push([i,i+k-1]); i+=k; last=ss[ss.length-1]; }
+    const ans=segs.length, cand=[ans-2,ans-1,ans+1,ans+2,ans+3].filter(x=>x>=1&&x<=n.length&&x!==ans);
+    const os=shuffle([ans,...pickN(cand,3)]);
+    const topic = ties.length ? 'Ties and slurs together' : 'Tonguing under slurs';
+    return {kind:'phrase',sig:'2'+n.map(x=>x.s).join()+segs.join(),topic,stage:`<div class="pstage">${partSVG(n,{slurs,ties})}</div>`,
+      opts:os.map(String),optNames:os.map(String),ans:os.indexOf(ans),optCls:'',label:'How many times do you tongue?',
+      answerText:`${ans} times`,trouble:`Tongue count: ${ans} (${n.length} notes)`,short:`Tongue count ${ans}`,good:chime}; }
+  // level 4: where to breathe: two phrase marks, lettered gaps
+  const total=8, cut=pick([3,4,5]), s=walk(total,R,false), n=s.map(x=>({s:x,d:4}));
+  n[cut-1].d=8;   // the phrase ends on a longer note
+  const gaps=shuffle([0,1,2,3,4,5,6].filter(g=>g!==cut-1)).slice(0,3).concat([cut-1]).sort((a,b)=>a-b);
+  const L='ABCD', ansL=L[gaps.indexOf(cut-1)];
+  return {kind:'phrase',sig:'4'+s.join()+cut,topic:'Breathing at the end of a phrase',
+    stage:`<div class="pstage">${partSVG(n,{phrases:[[0,cut-1],[cut,total-1]],breaths:gaps.map((g,i)=>({after:g,label:L[i]}))})}</div>`,
+    opts:L.split(''),optNames:L.split(''),ans:L.indexOf(ansL),optCls:'',label:'Where is the best place to breathe?',
+    answerText:`${ansL}: at the end of the first phrase`,trouble:'Breathe at the end of a phrase mark',short:'Where to breathe',good:chime}; }
+
+// ---------- 3. Road Map ----------
+// A bar list with signs; play() works out the order the bars are played in.
+function roadPlay(m){ const out=[]; let i=1, jumped=false, repTaken=false, guard=0;
+  while(i<=m.n && guard++<100){
+    if(m.volta1 && i===m.volta1 && repTaken){ i=m.volta2; continue; }   // 2nd time round: skip the 1st-time bar
+    out.push(i);
+    if(jumped && m.fine===i) break;
+    if(jumped && m.toCoda===i){ i=m.codaStart; continue; }
+    if(m.repEnd===i && !repTaken && !jumped){ repTaken=true; i=m.repStart||1; continue; }   // repeats are not taken again after D.C./D.S.
+    if(m.jumpAt===i && !jumped){ jumped=true; i=m.segno||1; continue; }
+    i++; }
+  return out; }
+function roadModel(level){
+  let m;
+  const kind = level===5 ? pick(['rep','volta','dc','ds','dsf']) : ['rep','volta','dc','ds'][level-1];
+  if(kind==='rep'){ const n=rnd(4,6), whole=Math.random()<.4; m={n,repStart:whole?1:rnd(2,n-2),repEnd:whole?n:rnd(3,n-1)}; if(m.repEnd<=m.repStart) m.repEnd=m.repStart+1; m.topic='Repeat signs'; }
+  if(kind==='volta'){ const n=rnd(6,7), v1=rnd(3,n-2); m={n,repStart:Math.random()<.5?1:2,repEnd:v1,volta1:v1,volta2:v1+1,topic:'1st and 2nd time bars'}; }
+  if(kind==='dc'){ const n=rnd(5,8), fine=rnd(2,n-2); m={n,fine,jumpAt:n,jumpText:'D.C. al Fine',topic:'D.C. al Fine'}; }
+  if(kind==='dsf'){ const n=rnd(6,8), segno=rnd(2,3), fine=rnd(segno+1,n-2); m={n,segno,fine,jumpAt:n,jumpText:'D.S. al Fine',topic:'D.S. al Fine'}; }
+  if(kind==='ds'){ const n=8, segno=rnd(2,3), toCoda=rnd(segno+1,5), codaStart=7; m={n,segno,toCoda,jumpAt:6,codaStart,jumpText:'D.S. al Coda',topic:'D.S. al Coda'}; }
+  m.order=roadPlay(m); return m; }
+function roadSVG(m){ const per=3, bw=108, rowH=84, rows=Math.ceil(m.n/per), W=8+per*bw+6;
+  let g=`<svg class="staff road" viewBox="0 0 ${W} ${rows*rowH+8}" aria-label="a map of the bars">`;
+  const seg=(x1,y1,x2,y2,c)=>`<line class="${c||'sl'}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
+  for(let b=1;b<=m.n;b++){ const row=Math.floor((b-1)/per), col=(b-1)%per, x=8+col*bw, top=row*rowH+34, mid=top+12;
+    for(let l=0;l<5;l++) g+=seg(x,top+l*6,x+bw,top+l*6);
+    if(col===0) g+=seg(x,top,x,top+24);
+    const gap = m.codaStart===b;   // the coda starts with its own sign
+    g+=`<text class="barno" x="${x+4}" y="${top-6}">${b}</text>`;
+    // a few note heads so it looks like music
+    [0,1,2].forEach(k=>{ const st=((b*7+k*3)%5); g+=`<ellipse class="nh" cx="${x+24+k*20}" cy="${top+24-st*3-3}" rx="4.4" ry="3.1" transform="rotate(-22 ${x+24+k*20} ${top+24-st*3-3})"/>`; });
+    const ex=x+bw;
+    if(m.repStart===b && b>1){ g+=seg(x+1.5,top,x+1.5,top+24,'thickbar')+seg(x+6,top,x+6,top+24)+`<circle class="nh" cx="${x+11}" cy="${top+9}" r="2"/><circle class="nh" cx="${x+11}" cy="${top+15}" r="2"/>`; }
+    if(m.repStart===1 && b===1 && m.repEnd){ g+=seg(x+1.5,top,x+1.5,top+24,'thickbar')+seg(x+6,top,x+6,top+24)+`<circle class="nh" cx="${x+11}" cy="${top+9}" r="2"/><circle class="nh" cx="${x+11}" cy="${top+15}" r="2"/>`; }
+    if(m.repEnd===b) g+=`<circle class="nh" cx="${ex-11}" cy="${top+9}" r="2"/><circle class="nh" cx="${ex-11}" cy="${top+15}" r="2"/>`+seg(ex-6,top,ex-6,top+24)+seg(ex-1.5,top,ex-1.5,top+24,'thickbar');
+    else if(b===m.n || m.fine===b) g+=seg(ex-5,top,ex-5,top+24)+seg(ex-1.5,top,ex-1.5,top+24,'thickbar');
+    else if(m.codaStart && b===m.codaStart-1) g+=seg(ex-5,top,ex-5,top+24)+seg(ex-1,top,ex-1,top+24);
+    else g+=seg(ex,top,ex,top+24);
+    if(m.volta1===b) g+=`<path class="volta" d="M${x+3} ${top-4}V${top-16}H${ex-4}V${top-4}"/><text class="vtxt" x="${x+8}" y="${top-6}">1.</text>`;
+    if(m.volta2===b) g+=`<path class="volta" d="M${x+3} ${top-4}V${top-16}H${ex-4}"/><text class="vtxt" x="${x+8}" y="${top-6}">2.</text>`;
+    if(m.segno===b) g+=segnoSVG(x+30,top-15);
+    if(m.fine===b) g+=`<text class="dirs" x="${ex-3}" y="${top+38}" text-anchor="end">Fine</text>`;
+    if(m.jumpAt===b) g+=`<text class="dirs" x="${ex-3}" y="${top+38}" text-anchor="end">${m.jumpText}</text>`;
+    if(m.toCoda===b) g+=`<text class="dirs" x="${ex-22}" y="${top-8}" text-anchor="end">To Coda</text>`+codaSVG(ex-11,top-13,6);
+    if(gap) g+=codaSVG(x+28,top-13,7)+`<text class="dirs" x="${x+40}" y="${top-8}">Coda</text>`;
+  }
+  return g+'</svg>'; }
+function segnoSVG(x,y){ return `<g class="sgn"><path d="M${x+5} ${y-6}C${x+1} ${y-11} ${x-7} ${y-8} ${x-4} ${y-2}C${x-1} ${y+3} ${x+7} ${y+2} ${x+4} ${y+8}C${x+1} ${y+13} ${x-6} ${y+10} ${x-6} ${y+6}"/><line x1="${x-8}" y1="${y+9}" x2="${x+8}" y2="${y-9}"/></g><circle class="nh" cx="${x-8}" cy="${y+1}" r="1.8"/><circle class="nh" cx="${x+8}" cy="${y-1}" r="1.8"/>`; }
+function codaSVG(x,y,r){ return `<g class="sgn"><ellipse cx="${x}" cy="${y}" rx="${r*.8}" ry="${r}"/><line x1="${x}" y1="${y-r-4}" x2="${x}" y2="${y+r+4}"/><line x1="${x-r-4}" y1="${y}" x2="${x+r+4}" y2="${y}"/></g>`; }
+function roadQ(level,prev){ let m,q;
+  for(let t=0;t<30;t++){ m=roadModel(level); if(!prev||prev.sig!==m.order.join()) break; }
+  const ord=m.order, r=Math.random();
+  // a jump point: a bar whose next bar is not the next number
+  const jumps=[]; ord.forEach((b,i)=>{ if(i<ord.length-1 && ord[i+1]!==b+1) jumps.push(i); });
+  let ask, ans, opts;
+  if(r<.45 || !jumps.length){ ans=ord.length; ask='How many bars do you play altogether?';
+    opts=shuffle([ans,...pickN([ans-3,ans-2,ans-1,ans+1,ans+2,m.n].filter(x=>x>0&&x!==ans).filter((x,i,a)=>a.indexOf(x)===i),3)]).map(String); ans=String(ans); }
+  else if(r<.8){ const i=pick(jumps), b=ord[i], times=ord.slice(0,i+1).filter(x=>x===b).length;
+    ask=`After bar ${b}${ord.filter(x=>x===b).length>1?` (the ${times===1?'first':'second'} time)`:''}, which bar do you play next?`;
+    ans='Bar '+ord[i+1]; const c=[...new Set([b+1,1,m.repStart,m.segno,m.codaStart,m.volta2,b-1,ord[i+1]+1].filter(x=>x&&x>=1&&x<=m.n&&'Bar '+x!==ans))];
+    opts=shuffle([ans,...pickN(c,3).map(x=>'Bar '+x)]); }
+  else { ans='Bar '+ord[ord.length-1]; ask='Which is the last bar you play?';
+    const c=[...new Set([m.n,m.fine,m.toCoda,m.jumpAt,m.repEnd,m.volta1,m.n-1].filter(x=>x&&'Bar '+x!==ans))];
+    opts=shuffle([ans,...pickN(c,3).map(x=>'Bar '+x)]); }
+  while(opts.length<4){ const x='Bar '+rnd(1,m.n); if(!opts.includes(x)) opts.push(x); }
+  return {kind:'road',sig:ord.join(),topic:m.topic,stage:`<div class="pstage roadst">${roadSVG(m)}</div><div class="roadq">${ask}</div>`,
+    opts,optNames:opts,ans:opts.indexOf(ans),optCls:'',label:'',answerText:`${ans} · order: ${ord.join(' ')}`,
+    trouble:`${m.topic}: ${ord.join(' ')}`,short:m.topic,good:chime}; }
+
+// ---------- 4. Hear It ----------
+// Each question has a little tune and a way of playing it; sched() plays it through Web Audio.
+const HEAR_TUNES=[[67,69,71,72,74,72,71,69],[72,71,69,67,65,67,69,71],[67,72,71,69,67,69,71,72],[64,67,72,71,69,67,65,64],[60,64,67,72,67,64,62,60]];
+function hearPlay(style,tune,acc){ return (a,bus)=>{ const t0=a.currentTime+0.12; let t=t0;
+  const n=tune.length;
+  tune.forEach((m,i)=>{ let ioi=0.36, dur=0.34, vol=0.17;
+    if(style==='stacc'){ dur=0.09; }
+    if(style==='legato'){ dur=0.36; }
+    if(style==='cresc') vol=0.03+0.26*i/(n-1);
+    if(style==='dim') vol=0.29-0.26*i/(n-1);
+    if(style==='same') vol=0.17;
+    if(style==='accel') ioi=0.56-0.34*i/(n-1);
+    if(style==='rall') ioi=0.22+0.34*i/(n-1);
+    if(style==='steady') ioi=0.36;
+    if(style==='accent'){ vol = i===acc?0.36:0.085; dur=0.3; }
+    if(['accel','rall','steady'].includes(style)) dur=ioi*0.85;
+    blip(a,bus,m,t,dur,vol); t+=ioi; });
+  return t-a.currentTime+0.2; }; }
+const HEAR={stacc:'Staccato: short and detached',legato:'Legato: smooth and joined',cresc:'Getting louder (crescendo)',dim:'Getting quieter (diminuendo)',
+  same:'Staying the same',accel:'Getting faster (accelerando)',rall:'Getting slower (rallentando)',steady:'Steady speed'};
+function hearQ(level,prev){ let q; for(let t=0;t<20;t++){ q=hearMake(level); if(!prev||prev.sig!==q.sig) break; } return q; }
+function hearMake(level){ const tune=pick(HEAR_TUNES).slice(0, level===4?4:8);
+  const stage=txt=>`<div class="listen"><div class="ear">🎧 ${txt}</div><button class="playbtn" id="replay">▶ Play it again</button></div>`;
+  const base={kind:'hear',good:chime,optCls:'wide hear',label:''};
+  if(level<=3){ const set = level===1?['stacc','legato']:level===2?['cresc','dim','same']:['accel','rall','steady'], A=pick(set);
+    const topic = level===1?'Staccato or legato':level===2?'Louder or quieter':'Faster or slower';
+    return {...base,sig:A+tune.join(),topic,sched:hearPlay(A,tune),stage:stage(level===1?'How are the notes played?':level===2?'What happens to the volume?':'What happens to the speed?'),
+      opts:set.map(k=>HEAR[k]),optNames:set.map(k=>HEAR[k]),ans:set.indexOf(A),answerText:HEAR[A],trouble:`Hearing: ${HEAR[A]}`,short:HEAR[A].split(':')[0].split(' (')[0]}; }
+  if(level===4){ const acc=rnd(0,3), names=['1st note','2nd note','3rd note','4th note'];
+    return {...base,optCls:'',sig:'acc'+acc+tune.join(),topic:'Spotting accents',sched:hearPlay('accent',tune,acc),stage:stage('Four notes. Which one is accented?'),
+      opts:names,optNames:names,ans:acc,answerText:names[acc],trouble:'Spot the accent',short:'Spot the accent'}; }
+  // level 5: match what you hear to the written part
+  const keys=shuffle(['stacc','legato','cresc','dim','accent']).slice(0,4), A=pick(keys), sc=pick([[4,5,6,7],[6,7,8,9],[5,6,7,8]]);
+  const accN=1;
+  const pic=k=>{ const n=sc.map((s,i)=>({s,d:4,art:k==='stacc'?'stacc':(k==='accent'&&i===accN)?'acc':undefined}));
+    const o={minW:200}; if(k==='legato') o.slurs=[[0,3]]; if(k==='cresc') o.hair=[{from:0,to:3,cresc:true}]; if(k==='dim') o.hair=[{from:0,to:3,cresc:false}];
+    if(k==='cresc'||k==='dim') o.dyn=[{at:0,txt:k==='cresc'?'p':'f'}];
+    return `<span class="pic">${partSVG(n,o)}</span>`; };
+  const tune4=sc.map(s=>60+[0,2,4,5,7,9,11][((s%7)+7)%7]+12*Math.floor(s/7));
+  const sty = A==='accent'?'accent':A;
+  return {...base,optCls:'pic',sig:'m'+A+keys.join(),topic:'Matching sound to the page',sched:hearPlay(sty,tune4,accN),stage:stage('Which part matches what you hear?'),
+    opts:keys.map(pic),optNames:keys.map(k=>HEAR[k]||'accent on the 2nd note'),ans:keys.indexOf(A),answerText:'',trouble:`Match: ${HEAR[A]||'an accent'}`,short:'Matching sound to the page'}; }
+
+// ---------- 5. Read The Part ----------
+const NOTE_LET = s => LET[((s%7)+7)%7];
+function readPart(){
+  const R=regSteps(), bars=[[],[]], rh=[[4,4,4,4],[8,4,4],[4,4,8],[4,8,4],[8,8]];
+  bars[0]=pick(rh); bars[1]=pick(rh.slice(0,4));
+  const ds=bars[0].concat(bars[1]), ss=walk(ds.length,R,false), n=ds.map((d,i)=>({s:ss[i],d}));
+  const o={ts:'4/4',bars:[bars[0].length]};
+  const T=pick(TEMPI), D=pick(DYN.slice(0,6)); o.tempo=T.t; o.dyn=[{at:0,txt:D.t}];
+  // a slur over 2-3 notes in bar 1 (only between different notes)
+  const nb=bars[0].length; let slur=null;
+  if(nb>=3 && Math.random()<.7){ const a=rnd(0,nb-2), b=Math.min(nb-1,a+rnd(1,2)); let ok=true; for(let i=a;i<b;i++) if(n[i].s===n[i+1].s) ok=false; if(ok){ slur=[a,b]; o.slurs=[slur]; } }
+  // articulation on a couple of notes outside the slur
+  const free=n.map((_,i)=>i).filter(i=>!slur||i<slur[0]||i>slur[1]);
+  const artIdx=pickN(free,Math.min(2,free.length)); artIdx.forEach(i=>{ n[i].art=pick(['stacc','acc','ten']); });
+  // hairpin in bar 2
+  const h0=nb, h1=n.length-1; let hair=null; if(Math.random()<.6){ hair={from:h0,to:h1,cresc:Math.random()<.5}; o.hair=[hair]; }
+  const endK=pick(['final','repeat','dc','ferm']);
+  if(endK==='repeat') o.end='repeat'; else o.end='final';
+  if(endK==='dc'){ o.endText='D.C. al Fine'; o.fineAt=nb-1; }
+  if(endK==='ferm') o.fermataLast=true;
+  return {n,o,T,D,slur,artIdx,hair,endK,nb}; }
+const END_TXT={final:'Stop: it\'s the end',repeat:'Go back to the start and play it again',dc:'Go back to the start and stop at Fine',ferm:'Hold the last note (pause), then stop'};
+const ART_TXT={stacc:'Short and detached (staccato)',acc:'With an accent',ten:'Held for its full length (tenuto)'};
+const LEN_TXT={4:'1 beat (crotchet)',8:'2 beats (minim)'};
+function readQ(level,prev){ let q; for(let t=0;t<30;t++){ q=readMake(level); if(q && (!prev||prev.sig!==q.sig)) break; } return q; }
+function readMake(level){ const P=readPart(), {n,o}=P;
+  const types = level===1?['tempo','dyn']:level===2?['name','len']:level===3?['art','tongue','hair']:['tempo','dyn','name','art','tongue','hair','end'];
+  const ty=pick(types); let ask, opts, ans, topic, mark=null;
+  const fromList=(list,A,key)=>{ const os=meaningOpts(list,A,4,key); return os; };
+  if(ty==='tempo'){ const os=fromList(TEMPI,P.T); ask='How fast is it?'; opts=os.map(x=>x.m); ans=P.T.m; topic='Reading the tempo'; }
+  if(ty==='dyn'){ const os=fromList(DYN.slice(0,6),P.D); ask='How loud does it start?'; opts=os.map(x=>x.m); ans=P.D.m; topic='Reading the dynamics'; }
+  if(ty==='name'){ mark=rnd(0,n.length-1); ans=NOTE_LET(n[mark].s); ask='What is note ①?';
+    opts=shuffle([ans,...pickN(LET.split('').filter(l=>l!==ans),3)]); topic='Reading the notes'; }
+  if(ty==='len'){ mark=rnd(0,n.length-1); ans=LEN_TXT[n[mark].d]; ask='How long is note ①?';
+    opts=[LEN_TXT[4],LEN_TXT[8],'½ beat (quaver)','4 beats (semibreve)']; topic='Reading the rhythm'; }
+  if(ty==='art'){ if(!P.artIdx.length) return null; mark=pick(P.artIdx); ans=ART_TXT[n[mark].art]; ask='How do you play note ①?';
+    opts=shuffle([ans,...Object.values(ART_TXT).filter(x=>x!==ans),'Smoothly, joined to the next note']); topic='Reading articulation'; }
+  if(ty==='tongue'){ if(!P.slur) return null; const k=P.nb - (P.slur[1]-P.slur[0]); ans=String(k); ask='How many times do you tongue in bar 1?';
+    opts=shuffle([ans,...pickN([k-1,k+1,k+2,P.nb].filter(x=>x>0&&String(x)!==ans).filter((x,i,a)=>a.indexOf(x)===i),3).map(String)]); topic='Reading slurs'; }
+  if(ty==='hair'){ if(!P.hair) return null; ans=P.hair.cresc?'Get gradually louder':'Get gradually quieter'; ask='What happens in bar 2?';
+    opts=shuffle(['Get gradually louder','Get gradually quieter','Get gradually faster','Get gradually slower']); topic='Reading the dynamics'; }
+  if(ty==='end'){ ans=END_TXT[P.endK]; ask='What do you do at the end?'; opts=shuffle(Object.values(END_TXT)); topic='Reading the road map'; }
+  if(mark!==null) n[mark].num='1';
+  opts=opts.slice(0,4); if(!opts.includes(ans)) opts[0]=ans; opts=shuffle(opts);
+  return {kind:'read',sig:ty+n.map(x=>x.s).join(),topic,stage:`<div class="pstage">${partSVG(n,o)}</div>`,
+    opts,optNames:opts,ans:opts.indexOf(ans),optCls:opts.some(x=>x.length>14)?'mean':'',label:ask,answerText:ans,
+    trouble:`${ask.replace(' ①','')} ${ans}`,short:topic,good:chime}; }
+
 // ---- end-of-game tips for each topic (12 Dec 2026) ----
 function topicTip(t,v){ const bass=v&&v.clef==='bass';
   const T={
@@ -736,6 +1104,32 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Semibreves, minims and crotchets':'Semibreve: hollow, no stem (4 beats). Minim: hollow with a stem (2). Crotchet: filled in, with a stem (1).',
     'Quavers and semiquavers':'A quaver has one flag (½ beat), a semiquaver has two (¼ beat).',
     'Dotted notes':'A dot adds half the length again: dotted minim = 3 beats, dotted crotchet = 1½, dotted quaver = ¾.',
+    'Dynamics':'From quiet to loud: pp, p, mp, mf, f, ff. "m" (mezzo) means moderately. A hairpin opening out (<) gets louder; closing (>) gets quieter.',
+    'Articulation':'Dot = short (staccato). Wedge = very short. Line = full length (tenuto). > = accent. ^ = strong accent (marcato).',
+    'Tempo words':'Slow to fast: Grave, Largo, Lento, Adagio, Andante (walking), Moderato, Allegretto, Allegro, Vivace, Presto.',
+    'Changes of tempo':'rall. and rit. slow down gradually, accel. speeds up. a tempo goes back to the speed before; Tempo primo to the speed at the start.',
+    'Character words':'These tell you the mood: dolce sweetly, cantabile singing, maestoso majestically, giocoso playfully. sempre = always, molto = very, poco = a little, subito = suddenly.',
+    'Ties and slurs':'A tie joins two of the SAME note: play it once and hold for both. A slur joins DIFFERENT notes: tongue only the first one.',
+    'Tonguing under slurs':'Count one tongue for each slur and one for every note that is not under a slur.',
+    'Ties and slurs together':'A tied pair is one tongue (it\'s one long note). Each slur is one tongue. Every other note gets its own.',
+    'Breathing at the end of a phrase':'A phrase mark is like a sentence: breathe at the end of it, usually after the longer note, not in the middle.',
+    'Repeat signs':'Go back to the facing repeat sign (or the start if there isn\'t one) and play that section once more.',
+    '1st and 2nd time bars':'First time: play the 1st-time bar and repeat. Second time: skip it and play the 2nd-time bar instead.',
+    'D.C. al Fine':'D.C. (da capo) = go back to the start. al Fine = play on until the word Fine, then stop.',
+    'D.S. al Fine':'D.S. (dal segno) = go back to the sign (the slanted S with two dots). al Fine = stop at Fine.',
+    'D.S. al Coda':'Go back to the sign, play to "To Coda", then jump to the Coda at the end.',
+    'Staccato or legato':'Staccato notes have gaps between them; legato notes join smoothly with no gaps.',
+    'Louder or quieter':'Listen to the first note and the last note: which one is louder?',
+    'Faster or slower':'Tap along: do your taps have to speed up or slow down to keep with the music?',
+    'Spotting accents':'An accented note jumps out: it is louder at the start than the notes around it.',
+    'Matching sound to the page':'Listen for gaps (staccato), smoothness (slur), the volume changing (hairpin) or one note that jumps out (accent).',
+    'Reading the tempo':'The word above the start of the music sets the speed.',
+    'Reading the dynamics':'The dynamic under the first note sets the volume; hairpins change it gradually.',
+    'Reading the notes':'Read the note against the lines and spaces: E G B D F on the lines, F A C E in the spaces.',
+    'Reading the rhythm':'Filled-in head with a stem = crotchet (1 beat). Hollow head with a stem = minim (2 beats).',
+    'Reading articulation':'Look just above or below the note head for dots, lines and accents.',
+    'Reading slurs':'Each slur is one tongue; count the notes outside slurs on top.',
+    'Reading the road map':'Check the end of the music for repeat dots, D.C., Fine or a pause before you start playing.',
     'Notes or rests':'Notes have a head and a stem; rests sit in the stave with no head. Match the length first, then check note or rest.'};
   return T[t]||''; }
 const INST_TIP={v3:'Valve 2 lowers a note by a semitone, valve 1 by a tone, 1+2 (or 3) by three semitones.',
@@ -763,7 +1157,26 @@ const GAMES={
     tip:'The semibreve rest hangs below a line; the minim rest sits on top of one. A dot adds half again.'},
   rhythm:{title:'Rhythm Ears',desc:'Listen, then pick the rhythm you heard.',ico:'👂',cls:'g6',make:rhythmQ,
     levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers, minims'},{n:2,name:'Dotted',desc:'Dotted notes, and 3/4'},{n:3,name:'Semiquavers',desc:'Adds semiquavers'},{n:4,name:'Tricky + 6/8',desc:'Syncopation and 6/8'}],
-    tip:'Count "1 & 2 & 3 & 4 &" along with the clicks. Tap ▶ to hear it again.'}};
+    tip:'Count "1 & 2 & 3 & 4 &" along with the clicks. Tap ▶ to hear it again.'},
+  // v1.5 (18 Dec 2026): Expression & reading
+  sign:{title:'Signs & Symbols',desc:'Dynamics, articulation and tempo words.',ico:'ƒ',cls:'g9',make:signQ,
+    levels:[{n:1,name:'Dynamics',desc:'pp to ff, hairpins, sfz'},{n:2,name:'Articulation',desc:'Staccato, accents, tenuto, pause'},{n:3,name:'Tempo',desc:'Largo to Presto'},{n:4,name:'Speed changes',desc:'rall., rit., accel., a tempo'},{n:5,name:'Character',desc:'dolce, maestoso, sempre…'}],
+    tip:'Markings are in Italian. Dynamics sit under the stave, tempo words above it, articulation right by the note head.'},
+  phrase:{title:'Phrasing & Slurs',desc:'Ties or slurs, tonguing, where to breathe.',ico:'⌒',cls:'g10',make:phraseQ,
+    levels:[{n:1,name:'Tie or slur?',desc:'Same note or different notes'},{n:2,name:'Tonguing',desc:'How many times do you tongue?'},{n:3,name:'Slurs & ties',desc:'Both together'},{n:4,name:'Breathing',desc:'Where to breathe in a phrase'}],
+    tip:'Tie = same note, play once. Slur = different notes, tongue only the first. Breathe at the end of a phrase mark.'},
+  road:{title:'Road Map',desc:'Repeats, 1st/2nd time, D.C. and D.S.',ico:'🔁',cls:'g11',make:roadQ,
+    levels:[{n:1,name:'Repeats',desc:'Repeat signs'},{n:2,name:'1st & 2nd time',desc:'Time bars'},{n:3,name:'D.C. al Fine',desc:'Back to the start'},{n:4,name:'D.S. al Coda',desc:'The sign and the coda'},{n:5,name:'Mixed',desc:'Any of them'}],
+    tip:'Follow the bars in order, then obey each sign once: repeats, time bars, then D.C./D.S. (repeats aren\'t taken again after a D.C. or D.S.).'},
+  hear:{title:'Hear It',desc:'Listen: short or smooth, louder, faster?',ico:'🎧',cls:'g12',make:hearQ,
+    levels:[{n:1,name:'Staccato?',desc:'Short or smooth'},{n:2,name:'Volume',desc:'Louder, quieter or the same'},{n:3,name:'Speed',desc:'Faster, slower or steady'},{n:4,name:'Accents',desc:'Which note is accented?'},{n:5,name:'Match it',desc:'Which part did you hear?'}],
+    tip:'Tap ▶ to hear it again. Listen to the start and the end and compare.'},
+  read:{title:'Read The Part',desc:'Everything together in a real part.',ico:'📜',cls:'g13',make:readQ,
+    levels:[{n:1,name:'Speed & volume',desc:'Tempo and dynamics'},{n:2,name:'Notes & rhythm',desc:'Name it, count it'},{n:3,name:'How to play it',desc:'Articulation, slurs, hairpins'},{n:4,name:'The whole part',desc:'Anything on the page'}],
+    tip:'Before you play: check the speed, the volume, the notes, the markings and the end.'}};
+// Home screen sections (v1.5)
+const SECTIONS=[['Notes & keys',['note','find','valve','key']],['Rhythm & time',['length','rest','time','rhythm']],['Expression & reading',['sign','phrase','road','hear','read']]];
+const LISTEN=g=>g==='rhythm'||g==='hear';
 
 // ---------- saved progress ----------
 const SAVE_KEY='brassblitz.v1';   // kept from the first mock-up so saved progress still loads
@@ -819,9 +1232,9 @@ function showHome(){
     <div class="coins">🪙 ${S.coins}<small>coins</small></div>
   </div>
   ${stepHead(1,'Pick a game')}
-  <div class="games">
-    ${Object.keys(GAMES).map(k=>{ const g=GAMES[k]; return `<button class="game ${g.cls}" data-g="${k}"><h3>${g.title}</h3><p>${g.desc}</p><span class="ico">${g.ico}</span></button>`; }).join('')}
-  </div>
+  ${SECTIONS.map(([t,ks])=>`<div class="sect">${t}</div><div class="games">
+    ${ks.map(k=>{ const g=GAMES[k]; return `<button class="game ${g.cls}" data-g="${k}"><h3>${g.title}</h3><p>${g.desc}</p><span class="ico">${g.ico}</span></button>`; }).join('')}
+  </div>`).join('')}
   <div class="small foot">Treble and bass clef · valves and slide · ${S.played} games played</div>`;
   app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ S.game=b.dataset.g; save(); pickedLevel=null;
     try{ history.pushState({mbr:'levels'},''); histPushed=true; }catch(e){ histPushed=false; }
@@ -853,18 +1266,18 @@ function levels(){
   <div class="card">
     <div class="lbl">How do you want to play?</div>
     <div class="modes">
-      <button class="mode ${S.mode==='gig'?'on':''}" data-m="gig">⚡ Gig<small>${S.game==='rhythm'?90:60} seconds, beat your best</small></button>
+      <button class="mode ${S.mode==='gig'?'on':''}" data-m="gig">⚡ Gig<small>${LISTEN(S.game)?90:60} seconds, beat your best</small></button>
       <button class="mode ${S.mode==='practice'?'on':''}" data-m="practice">🎯 Practice<small>20 ${notes?'notes':'questions'}, no clock, tips</small></button>
     </div>
   </div>
   ${stepHead(3,'Press play')}
   <button class="go" id="go" ${pickedLevel?'':'disabled'}>${pickedLevel?`PLAY LEVEL ${pickedLevel} ▶`:'Pick a level first'}</button>
-  ${S.game==='rhythm'?'<div class="small foot">Rhythm Ears plays sound even when the app is muted.</div>':''}`;
+  ${LISTEN(S.game)?`<div class="small foot">${GAMES[S.game].title} plays sound even when the app is muted.</div>`:''}`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ pickedLevel=+b.dataset.l; S.level=pickedLevel; save(); levels(); });
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; save(); levels(); });
   app.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{ S[VC.key]=b.dataset.vk; save(); levels(); });
   $('#back').onclick=home;
-  $('#go').onclick=()=>{ if(!pickedLevel) return; S.level=pickedLevel; unlockAudio(S.game==='rhythm'); countdown(start); };
+  $('#go').onclick=()=>{ if(!pickedLevel) return; S.level=pickedLevel; unlockAudio(LISTEN(S.game)); countdown(start); };
 }
 // phone back button / browser back: game -> levels, levels -> games
 window.addEventListener('popstate',()=>{
@@ -895,7 +1308,7 @@ function countdown(done){
 let G=null;
 function start(){
   G={game:S.game,level:S.level,mode:S.mode,score:0,streak:0,bestStreak:0,correct:0,total:0,
-     t0:performance.now(),dur:S.game==='rhythm'?90000:60000,lock:false,q:null,wrong:{},valves:new Set(),times:[],
+     t0:performance.now(),dur:LISTEN(S.game)?90000:60000,lock:false,q:null,wrong:{},valves:new Set(),times:[],
      v:vOf(S.game),vk:vKey(S.game),vn:vName(S.game),topics:{},mix:{},slow:{}};
   next(); if(G.mode==='gig') tick();
 }
@@ -924,7 +1337,7 @@ function draw(){
     app.innerHTML = hud + `<div class="opts ${q.optCls||''}">${q.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${o}</button>`).join('')}</div>
       <div class="hintline">${G.mode==='practice'?tipOf(G.game,G.v):''}</div>`;
     app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answerChoice(+b.dataset.i));
-    if(q.kind==='rhythm'){ $('#replay').onclick=()=>playQ(false); playQ(true); }
+    if(q.kind==='rhythm'||q.sched){ $('#replay').onclick=()=>playQ(false); playQ(true); }
   } else if(G.game==='note'){
     G.opts=noteOptions(q,G.level);
     app.innerHTML = hud + `<div class="opts">${G.opts.map((o,i)=>`<button class="opt o${i}" data-i="${i}">${accHTML(o)}</button>`).join('')}</div>
@@ -989,7 +1402,7 @@ function resolve(ok, label, picked, shown){
   if(q.topic){ const t=G.topics[q.topic]=G.topics[q.topic]||{n:0,ok:0}; t.n++; if(ok) t.ok++; }
   if(ok){
     G.correct++; G.streak++; G.bestStreak=Math.max(G.bestStreak,G.streak); G.times.push(ms);
-    if(ms>4000 && q.kind!=='rhythm' && short) G.slow[short]=Math.max(G.slow[short]||0,ms);
+    if(ms>4000 && q.kind!=='rhythm' && !q.sched && short) G.slow[short]=Math.max(G.slow[short]||0,ms);
     const mult=1+Math.min(4,Math.floor((G.streak-1)/5)), speed=ms<1500?5:ms<3000?2:0, pts=(10+speed)*mult;
     G.score+=pts; stage.classList.add('good'); stage.insertAdjacentHTML('beforeend',`<div class="pop">+${pts}</div>`);
     if(q.kind) q.good&&q.good(); else tone(q.snd,true);
@@ -1000,7 +1413,7 @@ function resolve(ok, label, picked, shown){
     if(!q.kind) setTimeout(()=>G&&tone(G.q.snd,false),250);
   }
   const sc=$('#sc'); if(sc) sc.textContent=G.score;
-  const wait = ok ? 380 : (G.mode==='gig'?(G.q.kind==='rhythm'?1400:900):(G.q.kind?2000:1600));
+  const wait = ok ? 380 : (G.mode==='gig'?(G.q.kind==='rhythm'||G.q.sched?1400:900):(G.q.kind?2000:1600));
   setTimeout(()=>{ if(!G) return;
     if(G.mode==='practice' && G.total>=20) return finish();
     if(G.mode==='gig' && performance.now()-G.t0>=G.dur) return;   // tick() will finish

@@ -68,7 +68,7 @@
     if(cur.kind){
       const opts=[...document.querySelectorAll('.opt')];
       let i=cur.ans; if(wrong) i=(cur.ans+1)%opts.length;
-      if(cur.kind==='rhythm') await waitFor(()=>!cur.busy, 15000, 'rhythm to finish playing');
+      if(cur.kind==='rhythm'||cur.sched) await waitFor(()=>!cur.busy, 15000, 'sound to finish playing');
       return tap(`.opt[data-i="${i}"]`, `answer ${i}`);
     }
     if(g.game==='note'){
@@ -143,7 +143,8 @@
     await shot('03-home');
     const plan=[['note',1,'practice'],['find',2,'practice'],['valve',1,'practice','v3'],['valve',2,'practice','slide'],
       ['length',2,'practice'],['key',1,'practice'],['time',1,'practice'],['rest',1,'practice'],['rhythm',1,'practice'],
-      ['note',3,'gig','bass']];
+      ['note',3,'gig','bass'],
+      ['sign',1,'practice'],['phrase',3,'practice'],['road',4,'practice'],['hear',1,'practice'],['read',4,'practice']];
     for(const p of plan){ try{ await playGame(...p); }catch(e){ fail('exception in', p[0], e.message); recover(); } }
     // quit in the middle of a game, then the Android-style back path
     try{
