@@ -88,6 +88,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .staff .clefp circle{fill:#1b1b1b}
 .staff .accp path{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
 .staff .accp .thick{stroke-width:3.6}
+.staff .accp rect{fill:#1b1b1b}
 .staff .nh{fill:#1b1b1b}
 .staff .stem{stroke:#1b1b1b;stroke-width:2.2}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -290,14 +291,15 @@ const SH_STEPS=[10,7,11,8,5,9,6], FL_STEPS=[6,9,5,8,4,7,3];   // staff steps (C4
 const LEVELS = [
   {n:1,name:'Warm-up',  desc:'On the stave'},
   {n:2,name:'Full range',desc:'Low F♯ to top C'},
-  {n:3,name:'♯ & ♭',     desc:'Accidentals'},
-  {n:4,name:'Key sigs', desc:'Up to 3♯/3♭'}];
+  {n:3,name:'♯ ♭ ♮',     desc:'Sharps, flats and naturals'},
+  {n:4,name:'Key sigs', desc:'Up to 3♯/3♭, with naturals'},
+  {n:5,name:'Doubles',  desc:'Double sharps (x) and flats (♭♭), E♯, C♭…'}];   // v1.4 (18 Dec 2026)
 const RANKS = [[0,'Busker'],[150,'Practice-Room Hero'],[500,'Bandroom Regular'],[1200,'Section Star'],
   [2500,'Principal Player'],[5000,'Solo Legend'],[10000,'Brass Immortal']];
 
 const midiOf = n => 12*(n.oct+1) + SEMI[n.l] + n.acc;
 const stepOf = n => (n.oct-4)*7 + LET.indexOf(n.l);
-const accSym = a => a>0?'♯':a<0?'♭':'';
+const accSym = a => a===2?'♯♯':a===-2?'♭♭':a>0?'♯':a<0?'♭':'';   // ♯♯ / ♭♭ = double sharp / double flat (v1.4)
 const nameOf = n => n.l + accSym(n.acc);
 const fromStep = s => ({l:LET[((s%7)+7)%7], oct:4+Math.floor(s/7)});
 const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
@@ -311,13 +313,16 @@ const valveText = f => f==='' ? 'Open' : f.split('').join('+');
 // Note range and stave position for each clef / instrument (12 Dec 2026). Steps count letter names from middle C = 0.
 // Bass clef is for bass trombone, which reads in C (concert pitch): its notes sit 12 steps lower on the stave.
 function rangeOf(v){ v=v||{};
-  if(v.clef==='bass') return {clef:'bass',off:12,lo:40,hi:70,steps:{1:[-11,-1],2:[-12,4],3:[-12,4],4:[-12,4]}};
+  if(v.clef==='bass') return {clef:'bass',off:12,lo:40,hi:70,steps:{1:[-11,-1],2:[-12,4],3:[-12,4],4:[-12,4],5:[-12,4]}};
   const four=v.inst==='v4';
-  return {clef:'treble',off:0,lo:four?50:LO,hi:HI,steps:{1:[1,11],2:[four?-6:-3,14],3:[four?-6:-4,14],4:[four?-6:-3,14]}};
+  return {clef:'treble',off:0,lo:four?50:LO,hi:HI,steps:{1:[1,11],2:[four?-6:-3,14],3:[four?-6:-4,14],4:[four?-6:-3,14],5:[four?-6:-4,14]}};
 }
 function noteTopic(q){ const ds=q.ds;
-  if(q.key && q.acc) return 'Notes the key signature changes';
+  if(q.showAcc && Math.abs(q.acc)===2) return 'Double sharps and flats';
+  if(q.showAcc && q.acc===0) return 'Naturals';
+  if(q.showAcc && odd(q)) return 'E♯, B♯, C♭ and F♭';
   if(q.showAcc) return 'Sharps and flats';
+  if(q.key && q.acc) return 'Notes the key signature changes';
   if(ds<1) return 'Ledger lines below the stave';
   if(ds>11) return 'Ledger lines above the stave';
   return ds%2===0 ? 'Notes on lines' : 'Notes in spaces'; }
@@ -326,15 +331,25 @@ function finishNote(q,v){ const R=rangeOf(v);
   q.w   = R.clef==='bass' ? q.midi+14 : q.midi;   // the B♭ treble-clef note with the same fingering / slide position
   q.snd = R.clef==='bass' ? q.midi+2  : q.midi;   // tone() sounds a tone below what it is given
   q.topic=noteTopic(q); return q; }
-function makeQuestion(level, prev, v, fixedKey){
+// lockKey (Find The Note): use fixedKey as it is, even when it is undefined (no key signature)
+function makeQuestion(level, prev, v, fixedKey, lockKey){
   const R=rangeOf(v), [a,b]=R.steps[level];
   for(let tries=0; tries<300; tries++){
-    const base=fromStep(rnd(a,b)); let q;
+    const base=fromStep(rnd(a,b)); let q, r=Math.random();
     if(level<=2) q={...base,acc:0,showAcc:false};
-    else if(level===3){ const acc=Math.random()<.7?pick([-1,1]):0; q={...base,acc,showAcc:acc!==0}; }
-    else { const key=fixedKey||pick(KEYS.slice(1)); q={...base,acc:keyAcc(key,base.l),showAcc:false,key}; }
+    else if(level===3){   // v1.4: naturals too (a ♮ in front of a plain note)
+      const acc=r<.35?1:r<.7?-1:0; q={...base,acc,showAcc:r<.85}; }
+    else if(level===4){   // key signature; v1.4: sometimes a natural cancels it, or a sharp/flat is added
+      const key=fixedKey||pick(KEYS.slice(1)), ka=keyAcc(key,base.l);
+      q={...base,acc:ka,showAcc:false,key};
+      if(r<.3){ if(ka) q.acc=0; else q.acc=key.acc>0?1:-1; q.showAcc=true; }
+    } else {              // level 5 (v1.4): double sharps and flats, naturals, E♯ B♯ C♭ F♭, half with a key signature
+      const key=lockKey?fixedKey:(r<.5?pick(KEYS.slice(1)):undefined), ka=key?keyAcc(key,base.l):0;
+      const opts=[2,-2,2,-2,1,-1].filter(x=>x!==ka); if(ka) opts.push(0,0);
+      q={...base,acc:pick(opts),showAcc:true}; if(key) q.key=key;
+    }
     q.midi=midiOf(q);
-    if(q.midi<R.lo||q.midi>R.hi||odd(q)) continue;
+    if(q.midi<R.lo||q.midi>R.hi||(level<5&&odd(q))) continue;
     if(prev && prev.midi===q.midi && prev.l===q.l) continue;
     finishNote(q,v);
     const fs=fingSet(q.w, v&&v.inst); q.fing=fs.std; q.fings=fs.ok;
@@ -347,10 +362,10 @@ function noteOptions(q, level){
   let pool = [];
   if(level<=2) pool = LET.split('').filter(l=>l!==q.l);
   else {
-    for(const l of LET) for(const a of [-1,0,1]){ const n={l,acc:a,oct:4}; if(odd(n)) continue;
+    for(const l of LET) for(const a of (level===5?[-2,-1,0,1,2]:[-1,0,1])){ const n={l,acc:a,oct:4}; if(level<5&&odd(n)) continue;
       if(((SEMI[l]+a)%12+12)%12===pc) continue; pool.push(nameOf(n)); }
     // make it tricky: prefer same-letter variants & neighbours
-    const near = shuffle(pool.filter(x=>x[0]===q.l)).slice(0,1);
+    const near = shuffle(pool.filter(x=>x[0]===q.l)).slice(0,level===5?2:1);
     pool = near.concat(shuffle(pool.filter(x=>!near.includes(x))));
     return shuffle([q.name, ...pool.slice(0,3)]);
   }
@@ -364,6 +379,13 @@ function accPath(a, x, y){
   if(a>0) return `<g class="accp"><path d="M${x-3} ${y-12}V${y+14}M${x+3} ${y-14}V${y+12}"/><path class="thick" d="M${x-7} ${y-3}L${x+7} ${y-7}M${x-7} ${y+7}L${x+7} ${y+3}"/></g>`;
   if(a<0) return `<g class="accp"><path d="M${x-4} ${y-22}V${y+6}"/><path class="thick" d="M${x-4} ${y+6}C${x+9} ${y-1} ${x+8} ${y-10} ${x-4} ${y-3}"/></g>`;
   return `<g class="accp"><path d="M${x-4} ${y-16}V${y+6}M${x+4} ${y-6}V${y+16}"/><path class="thick" d="M${x-4} ${y+1}L${x+4} ${y-3}M${x-4} ${y+9}L${x+4} ${y+5}"/></g>`;
+}
+// Accidental in front of a note: as accPath, plus double sharp (x) and double flat (♭♭) (v1.4, 18 Dec 2026)
+function noteAccPath(a, x, y){
+  if(a===2) return `<g class="accp dsharp"><path class="thick" d="M${x-5} ${y-5}L${x+5} ${y+5}M${x+5} ${y-5}L${x-5} ${y+5}"/>`+
+    [[-5,-5],[5,-5],[-5,5],[5,5]].map(([dx,dy])=>`<rect x="${x+dx-2.6}" y="${y+dy-2.6}" width="5.2" height="5.2" rx="1"/>`).join('')+`</g>`;
+  if(a===-2) return accPath(-1, x-11, y)+accPath(-1, x+1, y);
+  return accPath(a, x, y);
 }
 // Bass (F) clef: the big dot sits on the F line (4th line up), with two dots either side of that line (12 Dec 2026)
 const BASS_CLEF = `<g class="clefp"><path d="M23 91C21 77 33 70 43 71C56 72 61 84 58 98C55 114 41 129 20 140"/><circle cx="27" cy="92" r="6"/><circle cx="67" cy="84" r="3.2"/><circle cx="67" cy="100" r="3.2"/></g>`;
@@ -381,7 +403,7 @@ function staffSVG(q,o){ o=o||{};
   const s=q.ds!==undefined?q.ds:q.step, ny=y(s);
   if(s<2) for(let t=0;t>=s;t-=2) g+=`<line class="ll" x1="${x-15}" x2="${x+15}" y1="${y(t)}" y2="${y(t)}"/>`;
   if(s>10) for(let t=12;t<=s;t+=2) g+=`<line class="ll" x1="${x-15}" x2="${x+15}" y1="${y(t)}" y2="${y(t)}"/>`;
-  if(q.showAcc) g+=accPath(q.acc, x-27, ny);
+  if(q.showAcc) g+=noteAccPath(q.acc, x-27, ny);
   g+= s>=6 ? `<line class="stem" x1="${x-8.4}" x2="${x-8.4}" y1="${ny+2}" y2="${ny+52}"/>`
            : `<line class="stem" x1="${x+8.4}" x2="${x+8.4}" y1="${ny-2}" y2="${ny-52}"/>`;
   g+=`<ellipse class="nh" cx="${x}" cy="${ny}" rx="9.2" ry="6.4" transform="rotate(-22 ${x} ${ny})"/>`;
@@ -630,9 +652,11 @@ function rhythmTopic(ts,segs){ const ks=segs.map(s=>s.k);
 function findQ(level,prev,v){ const R=rangeOf(v); let q;
   do{ q=makeQuestion(level,null,v) }while(prev && prev.ansName===q.name);
   const pc=n=>((n.midi%12)+12)%12, picks=[q];
-  if(level===3) for(const a of shuffle([-1,0,1])){ if(a===q.acc) continue;      // same letter, different sign: the tricky one
-    const d=finishNote({l:q.l,oct:q.oct,acc:a,showAcc:a!==0},v); if(odd(d)||d.midi<R.lo||d.midi>R.hi) continue; picks.push(d); break; }
-  for(let t=0; picks.length<4 && t<400; t++){ const d=makeQuestion(level,null,v,q.key);
+  if(level===3||level===5) for(const a of shuffle(level===5?[-2,-1,0,1,2]:[-1,0,1])){ if(a===q.acc) continue;      // same letter, different sign: the tricky one
+    const d=finishNote({l:q.l,oct:q.oct,acc:a,showAcc:a!==0||level===5,key:q.key},v); if((level<5&&odd(d))||d.midi<R.lo||d.midi>R.hi) continue;
+    if(q.key && level===5 && a===keyAcc(q.key,q.l)) continue;   // would show a sign the key already gives
+    picks.push(d); break; }
+  for(let t=0; picks.length<4 && t<400; t++){ const d=makeQuestion(level,null,v,q.key,level===5);
     if(d && !picks.some(p=>p.name===d.name || pc(p)===pc(d))) picks.push(d); }
   const os=shuffle(picks.slice()), pic=d=>`<span class="pic">${staffSVG(d,{W:220,x:160,vb:'0 16 220 186'})}</span>`;
   return {kind:'find', ansName:q.name, topic:q.topic, short:q.name,
@@ -666,6 +690,9 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Ledger lines below the stave': bass?'Count down from the bottom line, G: F hangs just below it and E sits on the first ledger line.':'Middle C sits on the first ledger line below. Count down from there: B just under it, A on the second ledger line, G under that.',
     'Ledger lines above the stave': bass?'Count up from the top line, A: B sits on top and middle C is on the first ledger line above.':'Count up from the top line, F: G sits on top, A is on the first ledger line, C on the second.',
     'Sharps and flats':'A sharp raises a note by a semitone and a flat lowers it. The sign sits just before the note, on the same line or space.',
+    'Naturals':'A natural (♮) cancels a sharp or flat, from the key signature or earlier in the bar: the note goes back to its plain letter.',
+    'Double sharps and flats':'A double sharp (x) raises a note by two semitones and a double flat (♭♭) lowers it by two: F♯♯ is played as G, B♭♭ as A.',
+    'E♯, B♯, C♭ and F♭':'There is no black note between E and F, or between B and C: E♯ is played as F, B♯ as C, C♭ as B and F♭ as E.',
     'Notes the key signature changes':'Read the key signature first: every note on a line or space with a sharp or flat at the start is played sharp or flat all the way through.',
     'Sharp keys':'Sharp keys: the key is a semitone above the last sharp (last sharp F♯ = G major).',
     'Flat keys':'Flat keys: the second-to-last flat names the key (B♭ E♭ = B♭ major). One flat is F major.',
