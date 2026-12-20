@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <circle cx="512" cy="512" r="512" fill="#38be70"/>
+  <g transform="translate(512 470) scale(0.9) translate(-512 -470)">
+  <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- lead pipe from mouthpiece to valves -->
+    <path d="M178 452 H330" stroke-width="34"/>
+    <!-- mouthpiece -->
+    <path d="M140 428 L178 440 L178 464 L140 476 Z" fill="#111" stroke-width="14"/>
+    <!-- main tubing loop under the valves -->
+    <path d="M330 452 Q300 452 300 500 V600 Q300 650 350 650 H560 Q610 650 610 600 V466" stroke-width="30"/>
+    <!-- tube from valves into the bell -->
+    <path d="M560 452 H640" stroke-width="34"/>
+    <!-- bell -->
+    <path d="M630 432 Q700 432 760 400 Q820 360 862 300 L862 604 Q820 544 760 504 Q700 472 630 472 Z" fill="#111" stroke-width="10"/>
+    <ellipse cx="862" cy="452" rx="34" ry="152" fill="#111" stroke-width="10"/>
+  </g>
+  <!-- valves -->
+  <g fill="#111">
+    <rect x="352" y="380" width="52" height="190" rx="14"/>
+    <rect x="428" y="380" width="52" height="190" rx="14"/>
+    <rect x="504" y="380" width="52" height="190" rx="14"/>
+    <rect x="364" y="330" width="28" height="56" rx="6"/>
+    <rect x="440" y="330" width="28" height="56" rx="6"/>
+    <rect x="516" y="330" width="28" height="56" rx="6"/>
+    <ellipse cx="378" cy="322" rx="30" ry="13"/>
+    <ellipse cx="454" cy="322" rx="30" ry="13"/>
+    <ellipse cx="530" cy="322" rx="30" ry="13"/>
+  </g>
+  <!-- star -->
+  <path transform="translate(690 230) rotate(12)" d="M0 -110 L29 -40 L105 -34 L47 15 L65 89 L0 49 L-65 89 L-47 15 L-105 -34 L-29 -40 Z" fill="#fff" stroke="#111" stroke-width="18" stroke-linejoin="round"/>
+  </g>
+  <!-- BB -->
+  <text x="512" y="850" text-anchor="middle" font-family="Arial Black, Segoe UI Black, Arial, sans-serif" font-weight="900" font-size="190" fill="#111" letter-spacing="6">BB</text>
+</svg>

@@ -1,5 +1,5 @@
 @echo off
-rem Build the signed Google Play bundle (.aab) for MB Rockstars from ..\brass-blitz\index.html
+rem Build the signed Google Play bundle (.aab) for BB Rockstars from ..\brass-blitz\index.html
 rem Made by Claude, 12 Dec 2026. Signs with the upload key in C:\Users\Adam\Documents\mb-rockstars-signing\.
 rem Bump versionCode (and versionName) in android\app\build.gradle before each new Play upload.
 cd /d "%~dp0"
@@ -10,5 +10,5 @@ call npx cap sync android || exit /b 1
 cd android
 call .\gradlew.bat bundleRelease || exit /b 1
 cd ..
-copy /y android\app\build\outputs\bundle\release\app-release.aab MB-Rockstars-release.aab
-echo Built %CD%\MB-Rockstars-release.aab
+copy /y android\app\build\outputs\bundle\release\app-release.aab BB-Rockstars-release.aab
+echo Built %CD%\BB-Rockstars-release.aab

@@ -1,23 +1,24 @@
-MB ROCKSTARS - APPLE APP STORE LISTING PACK
-Version 1.6.0, bundle ID uk.co.adsar.mbrockstars, iPhone only
+BB ROCKSTARS - APPLE APP STORE LISTING PACK
+Version 1.7.0, bundle ID uk.co.adsar.bbrockstars, iPhone only
+Renamed from BB Rockstars on 20 Dec 2026: new name and logo, and a NEW App Store record (the old BB Rockstars record, bundle ID uk.co.adsar.mbrockstars, was removed at Adam's request; Apple never lets a removed bundle ID be reused).
 Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. All text is within Apple's character limits.
-Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > MB Rockstars.
+Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > BB Rockstars.
 
 ======================================================================
 1. NEW APP  (Apps > + > New App)
 ======================================================================
 Platform: iOS
-Name: MB Rockstars
+Name: BB Rockstars
 Primary language: English (U.K.)
-Bundle ID: uk.co.adsar.mbrockstars  (register it first under Certificates, Identifiers & Profiles > Identifiers > + > App IDs > App, Explicit; no capabilities needed)
-SKU: MBROCKSTARS1  (any unique text; never shown)
+Bundle ID: uk.co.adsar.bbrockstars  (register it first under Certificates, Identifiers & Profiles > Identifiers > + > App IDs > App, Explicit; no capabilities needed)
+SKU: BBROCKSTARS1  (any unique text; never shown)
 User access: Full access
 
 ======================================================================
 2. APP INFORMATION  (General > App Information)
 ======================================================================
 NAME (max 30; this is 12)
-MB Rockstars
+BB Rockstars
 
 SUBTITLE (max 30; this is 28)
 Music theory for brass bands
@@ -41,7 +42,7 @@ PROMOTIONAL TEXT (max 170; this is 160; can be changed at any time without a new
 
 DESCRIPTION (max 4000; this is about 3,420. App Store Connect refused the ♭ sign here with "invalid characters"; "&" and straight quotes were also taken out to be safe, 20 Dec 2026)
 ----- copy from here -----
-MB Rockstars turns music theory practice into a quick, arcade-style game. It was made for the learners of Martlesham Brass, and it works for any brass band player who wants to read music faster and more confidently.
+BB Rockstars turns music theory practice into a quick, arcade-style game. It is made for brass band learners: any player who wants to read music faster and more confidently.
 
 15 GAMES IN THREE SECTIONS
 
@@ -74,7 +75,7 @@ PLAY YOUR WAY
 • Carry on takes you straight back into your last game, and a dot for each level shows how far you've got.
 
 SEE WHAT TO WORK ON
-At the end of each round MB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
+At the end of each round BB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
 
 LEVEL UP
 Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick your avatar and track your personal best on every level.
@@ -85,7 +86,6 @@ SIMPLE AND PRIVATE
 • Your progress stays on your iPhone. Nothing is collected or sent anywhere.
 • The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
 
-Made for Martlesham Brass. Find out more about the band at martleshambrass.co.uk.
 ----- to here -----
 
 KEYWORDS (max 100, commas, no spaces; this is 99. Words already in the name/subtitle are left out)
@@ -118,7 +118,8 @@ App preview video: optional, none.
 APP ICON: no upload needed; it comes from the build. A copy is in graphics/app-store-icon-1024.png (1024 x 1024, no transparency).
 
 WHAT'S NEW IN THIS VERSION (max 4000; only for an update, not the first release)
-Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
+(first release of BB Rockstars: not needed)
+Was, for 1.6.0: Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
 
 BUILD: pick the build that GitHub Actions uploaded (it appears about 10-30 minutes after the upload, once Apple has processed it).
 Export compliance: already answered in the app (ITSAppUsesNonExemptEncryption = NO), so Apple won't ask.
@@ -128,7 +129,7 @@ Sign-in required: No
 Contact: your name, phone number and email (only Apple sees these)
 Notes:
 ----- copy from here -----
-MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All 15 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears, Hear It and Play The Note), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent. New in 1.6.0: Play The Note (Notes & keys tab) asks for the microphone; it listens live while the player plays a note on their instrument and checks the pitch on the device. No audio is recorded, stored or sent. To try it without an instrument, sing or whistle the note, or tap Hear it and let the microphone pick up the speaker; Skip moves on. Find The Beat (Rhythm & time tab) needs no permissions.
+BB Rockstars is a self-contained music theory game for brass band learners (UK). All 15 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears, Hear It and Play The Note), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent. Play The Note (Notes & keys tab) asks for the microphone; it listens live while the player plays a note on their instrument and checks the pitch on the device. No audio is recorded, stored or sent. To try it without an instrument, sing or whistle the note, or tap Hear it and let the microphone pick up the speaker; Skip moves on. Find The Beat (Rhythm & time tab) needs no permissions.
 ----- to here -----
 
 VERSION RELEASE: "Manually release this version" lets you choose the day; "Automatically release" puts it live as soon as it's approved.
@@ -152,17 +153,17 @@ Availability: United Kingdom only, or all countries.
 6. TESTFLIGHT (before going public, optional but recommended)
 ======================================================================
 Internal testing: add up to 100 people who are users on your App Store Connect team; builds are available straight away.
-External testing: create a group, add the build, and turn on a Public Link. The first build gets a short Beta App Review (usually under a day). Anyone with the link installs the TestFlight app and then MB Rockstars. Each build lasts 90 days.
+External testing: create a group, add the build, and turn on a Public Link. The first build gets a short Beta App Review (usually under a day). Anyone with the link installs the TestFlight app and then BB Rockstars. Each build lasts 90 days.
 
 ======================================================================
 7. THINGS APPLE MAY QUESTION
 ======================================================================
-- Guideline 4.2 (minimum functionality): Apple sometimes rejects apps that are "just a website". MB Rockstars is a full offline game bundled in the app, and the review notes above say so. If it is rejected anyway, the usual reply is to point out that it works in Airplane Mode with no web content.
+- Guideline 4.2 (minimum functionality): Apple sometimes rejects apps that are "just a website". BB Rockstars is a full offline game bundled in the app, and the review notes above say so. If it is rejected anyway, the usual reply is to point out that it works in Airplane Mode with no web content.
 - Seller name: with an individual developer account the App Store shows your own name as the seller. To show "Martlesham Brass", the band would need an organisation account (which needs a D-U-N-S number).
 
 CHECKLIST
 [ ] Apple Developer Program membership (about GBP 79 a year)
-[ ] Register bundle ID uk.co.adsar.mbrockstars
+[ ] Register bundle ID uk.co.adsar.bbrockstars
 [ ] Create the app in App Store Connect (section 1)
 [ ] App Store Connect API key + GitHub secrets, then run the "iOS build" workflow with upload ticked
 [ ] App Information, age rating, App Privacy, privacy policy URL live

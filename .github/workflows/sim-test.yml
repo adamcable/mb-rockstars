@@ -1,4 +1,4 @@
-# Plays through MB Rockstars on an iPhone and an iPad simulator, like an App Store reviewer would.
+# Plays through BB Rockstars on an iPhone and an iPad simulator, like an App Store reviewer would.
 # Made by Claude, 15 Dec 2026, after the "2.1 App Completeness" rejection.
 #
 # Start it by pushing a tag such as simtest-1 (or "Run workflow" on the Actions tab).
@@ -102,7 +102,7 @@ jobs:
         run: |
           R="$RUNNER_TEMP/results"; mkdir -p "$R"
           {
-            echo "MB Rockstars simulator test, run ${{ github.run_number }}, commit ${GITHUB_SHA::7}"
+            echo "BB Rockstars simulator test, run ${{ github.run_number }}, commit ${GITHUB_SHA::7}"
             echo "Xcode: $(xcodebuild -version | head -1)"
             echo "iPhone: ${{ steps.sims.outputs.phone_name }}   iPad: ${{ steps.sims.outputs.pad_name }}"
             for d in iphone ipad; do [ -f "$R/$d/events.txt" ] || continue

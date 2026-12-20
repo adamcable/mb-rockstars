@@ -1,4 +1,4 @@
-// MB Rockstars simulator test driver (Claude, 15 Dec 2026).
+// BB Rockstars simulator test driver (Claude, 15 Dec 2026).
 // Only added to the app by .github/workflows/sim-test.yml; never part of a real build.
 // It plays through every game the way a reviewer would. It asks the shell script (simtest.sh)
 // for real touches by logging "AUTOTEST TAP x y", and for screenshots with "AUTOTEST SHOT name".

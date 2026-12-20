@@ -1,3 +1,4 @@
+// BB Rockstars (renamed from MB Rockstars, 20 Dec 2026).
 // Builds the source images @capacitor/assets turns into Android icons and splash screens.
 const sharp = require('sharp');
 const path = require('path');
@@ -5,13 +6,9 @@ const A = p => path.join(__dirname, 'assets', p);
 const DARK = '#1b1b1b', GREEN = '#38be70', BLUE = '#0099e6';
 
 async function logoDisc(size) {
-  // Green disc with the black MB logo on top (as in the app header).
-  // Line art from assets/mb-logo-ink-2048.png, made from Adam's 7009px logo-highres.png (12 Dec 2026),
-  // replacing the 240px mb-logo-240.png that looked soft on splash screens.
-  const inner = Math.round(size * 0.94), off = Math.round((size - inner) / 2);
-  const ink = await sharp(A('mb-logo-ink-2048.png')).resize(inner, inner, { kernel: 'lanczos3' }).png().toBuffer();
-  const disc = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${size/2}" fill="${GREEN}"/></svg>`);
-  return sharp(disc).composite([{ input: ink, left: off, top: off }]).png().toBuffer();
+  // BB Rockstars logo (20 Dec 2026): green disc with a black cornet, star and "BB", drawn as vector art
+  // in assets/bb-logo/bb-logo.svg. Replaces the Martlesham Brass crest (mb-logo-ink-2048.png) at Adam's request.
+  return sharp(A('bb-logo/bb-logo.svg'), { density: Math.max(72, Math.ceil(72 * size / 1024) + 1) }).resize(size, size).png().toBuffer();
 }
 
 async function splash(file) {
@@ -20,7 +17,7 @@ async function splash(file) {
     <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2f2c"/><stop offset="1" stop-color="${DARK}"/></radialGradient></defs>
     <rect width="${W}" height="${W}" fill="url(#g)"/>
     <circle cx="${W/2}" cy="${W/2 - 150}" r="${d/2 + 40}" fill="none" stroke="${BLUE}" stroke-width="22"/>
-    <text x="${W/2}" y="${W/2 + 640}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="210" fill="#fff">MB <tspan fill="${GREEN}">Rockstars</tspan></text>
+    <text x="${W/2}" y="${W/2 + 640}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="210" fill="#fff">BB <tspan fill="${GREEN}">Rockstars</tspan></text>
   </svg>`);
   const disc = await logoDisc(d);
   await sharp(bg).composite([{ input: disc, left: (W - d) / 2, top: (W - d) / 2 - 150 }]).png().toFile(A(file));

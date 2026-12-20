@@ -1,9 +1,9 @@
 #!/bin/bash
-# Runs MB Rockstars on one simulator and plays through it with autotest.js (Claude, 15 Dec 2026).
+# Runs BB Rockstars on one simulator and plays through it with autotest.js (Claude, 15 Dec 2026).
 # Usage: simtest.sh <udid> <label> <path/to/App.app> <outdir> <taps: 1 = real touches, 0 = JS clicks only>
 set -u
 UDID=$1; LABEL=$2; APP=$3; OUT=$4; TAPS=$5
-BID=uk.co.adsar.mbrockstars
+BID=uk.co.adsar.bbrockstars
 mkdir -p "$OUT/shots"
 LOGF="$OUT/app-console.txt"; EV="$OUT/events.txt"; : > "$EV"
 note(){ echo "$(date +%H:%M:%S) $*" | tee -a "$EV"; }

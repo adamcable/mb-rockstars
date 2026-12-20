@@ -1,5 +1,6 @@
-MB ROCKSTARS - GOOGLE PLAY LISTING PACK
-Version 1.6.0 (versionCode 16), package uk.co.adsar.mbrockstars
+BB ROCKSTARS - GOOGLE PLAY LISTING PACK
+Version 1.7.0 (versionCode 18), package uk.co.adsar.mbrockstars (Play never lets the package name change, so it keeps "mb"; users never see it)
+Renamed from BB Rockstars on 20 Dec 2026: new name and logo.
 Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
 
 ======================================================================
@@ -7,14 +8,14 @@ Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2
 ======================================================================
 
 APP NAME (max 30; this is 12)
-MB Rockstars
+BB Rockstars
 
 SHORT DESCRIPTION (max 80; this is 76)
 15 music theory games for brass bands: notes, pitch, rhythm, reading & more.
 
 FULL DESCRIPTION (max 4000; this is about 3,420)
 ----- copy from here -----
-MB Rockstars turns music theory practice into a quick, arcade-style game. It was made for the learners of Martlesham Brass, and it works for any brass band player who wants to read music faster and more confidently.
+BB Rockstars turns music theory practice into a quick, arcade-style game. It is made for brass band learners: any player who wants to read music faster and more confidently.
 
 15 GAMES IN THREE SECTIONS
 
@@ -47,7 +48,7 @@ PLAY YOUR WAY
 • "Carry on" takes you straight back into your last game, and a dot for each level shows how far you've got.
 
 SEE WHAT TO WORK ON
-At the end of each round MB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
+At the end of each round BB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
 
 LEVEL UP
 Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick your avatar and track your personal best on every level.
@@ -58,7 +59,6 @@ SIMPLE AND PRIVATE
 • Your progress stays on your phone. Nothing is collected or sent anywhere.
 • The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
 
-Made for Martlesham Brass. Find out more about the band at martleshambrass.co.uk.
 ----- to here -----
 
 APP ICON: graphics/app-icon-512.png (512 x 512 PNG)
@@ -107,7 +107,7 @@ CONTENT RATING (IARC questionnaire):
 
 TARGET AUDIENCE AND CONTENT:
   Learners in a brass band are often children, so you will probably want to tick younger age groups too.
-  - If you include any group under 13: the app comes under Google's Families policy. MB Rockstars already meets it (no ads, no data collection, no third-party SDKs, no links out of the app), but Google may review it more carefully.
+  - If you include any group under 13: the app comes under Google's Families policy. BB Rockstars already meets it (no ads, no data collection, no third-party SDKs, no links out of the app), but Google may review it more carefully.
   - Simplest compliant choice: 9-12, 13-15, 16-17 and 18+ (or 13+ only if you'd rather avoid the Families review).
 
 DATA SAFETY:
@@ -122,16 +122,16 @@ GOVERNMENT APP: No.  FINANCIAL FEATURES: None.  HEALTH: None.  NEWS APP: No.
 ======================================================================
 4. RELEASE  (Test and release)
 ======================================================================
-Bundle: MB-Rockstars-release.aab (versionCode 16, versionName 1.6.0), already signed with the upload key in Documents\mb-rockstars-signing. Choose "Let Google manage and protect your app signing key" (Play App Signing) when asked.
+Bundle: BB-Rockstars-release.aab (versionCode 18, versionName 1.7.0), already signed with the upload key in Documents\mb-rockstars-signing. Choose "Let Google manage and protect your app signing key" (Play App Signing) when asked.
 Target SDK: 37 (meets Google Play's current target API requirement). Min SDK: 26 (Android 8.0).
 
 RELEASE NOTES (max 500 per language; en-GB):
 <en-GB>
-Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
+MB Rockstars is now BB Rockstars (as in brass band), with a new logo. Same 15 games, and your progress is kept.
 </en-GB>
 (If this is the app's first release on Play, use this instead:
 <en-GB>
-First release of MB Rockstars: 15 music theory games for brass band players in three sections (notes and keys, rhythm and time, expression and reading), with Gig and Practice modes, treble and bass clef, valves and slide positions, and an end-of-round summary of what to work on.
+First release of BB Rockstars: 15 music theory games for brass band players in three sections (notes and keys, rhythm and time, expression and reading), with Gig and Practice modes, treble and bass clef, valves and slide positions, and an end-of-round summary of what to work on.
 </en-GB>)
 
 IMPORTANT FOR A NEW PERSONAL DEVELOPER ACCOUNT
@@ -140,10 +140,10 @@ If your Play developer account is a personal account created after November 2023
 Countries: United Kingdom (or all countries). Price: Free (this cannot be changed to paid later).
 
 CHECKLIST
-[ ] Create app in Play Console (name MB Rockstars, default language English (United Kingdom) en-GB, App, Free)
+[ ] Create app in Play Console (name BB Rockstars, default language English (United Kingdom) en-GB, App, Free)
 [ ] Main store listing: name, short + full description, icon, feature graphic, phone screenshots (+ 7-inch tablet)
 [ ] Store settings: category, contact email, website
 [ ] Privacy policy URL live and entered
 [ ] App content: ads, app access, content rating, target audience, data safety, government/financial/health declarations
 [ ] Closed test with 12 testers for 14 days (personal accounts only)
-[ ] Production release with MB-Rockstars-release.aab and release notes; send for review (usually a few days for a new app)
+[ ] Production release with BB-Rockstars-release.aab and release notes; send for review (usually a few days for a new app)

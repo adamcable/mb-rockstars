@@ -1,5 +1,5 @@
 @echo off
-rem Rebuild the MB Rockstars Android APK from ..\brass-blitz\index.html
+rem Rebuild the BB Rockstars Android APK from ..\brass-blitz\index.html
 rem Made by Claude, 11 Dec 2026. Needs JDK 21 (Microsoft OpenJDK) and the Android SDK in C:\Users\Adam\Android\sdk.
 cd /d "%~dp0"
 set "JAVA_HOME=C:\Program Files\Microsoft\jdk-21.0.13.103-hotspot"
@@ -12,5 +12,5 @@ call npx cap sync android || exit /b 1
 cd android
 call .\gradlew.bat assembleDebug || exit /b 1
 cd ..
-copy /y android\app\build\outputs\apk\debug\app-debug.apk MB-Rockstars-1.0-debug.apk
-echo Built %CD%\MB-Rockstars-1.0-debug.apk
+copy /y android\app\build\outputs\apk\debug\app-debug.apk BB-Rockstars-1.0-debug.apk
+echo Built %CD%\BB-Rockstars-1.0-debug.apk

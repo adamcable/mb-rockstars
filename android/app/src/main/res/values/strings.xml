@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MB Rockstars</string>
-    <string name="title_activity_main">MB Rockstars</string>
+    <string name="app_name">BB Rockstars</string>
+    <string name="title_activity_main">BB Rockstars</string>
     <string name="package_name">uk.co.adsar.mbrockstars</string>
     <string name="custom_url_scheme">uk.co.adsar.mbrockstars</string>
 </resources>
