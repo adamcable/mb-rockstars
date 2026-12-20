@@ -35,4 +35,6 @@
     <!-- v1.6: Play The Note listens to the player through the microphone (on the device only) -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- Microphone is optional (Play The Note only), so devices without one still get the app -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 </manifest>
