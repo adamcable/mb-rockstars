@@ -146,7 +146,7 @@ DATA COLLECTION: "No, we do not collect data from this app."
 5. PRICING AND AVAILABILITY
 ======================================================================
 Price: Free (USD 0 / GBP 0)
-Availability: United Kingdom only, or all countries.
+Availability (BB Rockstars, 20 Dec 2026): all countries except China mainland (China needs a security assessment and AI declaration for new apps).
   If you include EU countries, Apple asks for your trader status under the EU Digital Services Act. A trader's address and phone number are shown on the listing. For a free band app you can normally declare "not a trader", or leave the EU out.
 
 ======================================================================
