@@ -1,6 +1,6 @@
 MB ROCKSTARS - APPLE APP STORE LISTING PACK
-Version 1.3.2, bundle ID uk.co.adsar.mbrockstars, iPhone only
-Prepared by Claude, 12 Dec 2026. All text is within Apple's character limits.
+Version 1.5.3, bundle ID uk.co.adsar.mbrockstars, iPhone only
+Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026. All text is within Apple's character limits.
 Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > MB Rockstars.
 
 ======================================================================
@@ -34,33 +34,45 @@ AGE RATING (questionnaire): answer None / No to everything
   Made for Kids: leave this off (No). The app suits children, but the Kids category adds extra Apple rules and is hard to leave once chosen. A 4+ rating already lets anyone download it.
 
 ======================================================================
-3. VERSION PAGE  (iOS App > 1.3.2 Prepare for Submission)
+3. VERSION PAGE  (iOS App > 1.5.3 Prepare for Submission; on an app already live, press + next to "iOS App" to add version 1.5.3)
 ======================================================================
-PROMOTIONAL TEXT (max 170; this is 144; can be changed at any time without a new review)
-Eight quick music theory games for brass band players: notes, valves, slide positions, keys, rhythm and more. No ads, no account, works offline.
+PROMOTIONAL TEXT (max 170; this is 158; can be changed at any time without a new review)
+13 quick music theory games for brass band players: notes, valves, keys, rhythm, dynamics, repeats and reading a real part. No ads, no account, works offline.
 
-DESCRIPTION (max 4000; this is about 1,973)
+DESCRIPTION (max 4000; this is 2,801. App Store Connect refused the ♭ sign here with "invalid characters"; "&" and straight quotes were also taken out to be safe, 20 Dec 2026)
 ----- copy from here -----
 MB Rockstars turns music theory practice into a quick, arcade-style game. It was made for the learners of Martlesham Brass, and it works for any brass band player who wants to read music faster and more confidently.
 
-EIGHT GAMES
-• Name That Note: see a note on the stave and pick its name. Treble clef (B♭ brass band parts) or bass clef.
+13 GAMES IN THREE SECTIONS
+
+Notes and keys
+• Name That Note: see a note on the stave and pick its name. Treble clef (Bb brass band parts) or bass clef.
 • Find The Note: see the note name and find it on the stave.
 • Valve Rush: press the right valves for each note on a 3-valve instrument (cornet, flugel, horn, baritone) or 4-valve instrument (euphonium and basses), or pick the slide position on trombone or bass trombone. Alternative fingerings count too.
-• Note Lengths: from semibreves to semiquavers, dotted notes, and notes versus rests.
 • Key Signatures: name the key from its sharps or flats, all the way up to minor keys.
-• Time Signatures: count the bar and pick its time signature, simple and compound.
+
+Rhythm and time
+• Note Lengths: from semibreves to semiquavers, dotted notes, and notes versus rests.
 • Rests: name the rest, count its beats and pick the one that finishes the bar.
+• Time Signatures: count the bar and pick its time signature, simple and compound.
 • Rhythm Ears: listen to a rhythm and pick the one you heard.
 
+Expression and reading (new)
+• Signs and Symbols: dynamics, hairpins, articulation, tempo words such as Largo and Presto, rall. and accel., and character words such as dolce and maestoso.
+• Phrasing and Slurs: tie or slur, how many times to tongue, and where to breathe.
+• Road Map: repeats, 1st and 2nd time bars, D.C. al Fine and D.S. al Coda. Work out how many bars you really play.
+• Hear It: listen and tell staccato from legato, louder from quieter, faster from slower, and spot the accent.
+• Read The Part: a real two-bar part with questions on the speed, volume, notes, rhythm and markings, just like checking your music before you play.
+
 PLAY YOUR WAY
-• Four levels in every game, from first steps to tricky.
-• Gig mode: answer as many as you can in 60 seconds (90 for Rhythm Ears) and beat your best score.
+• Four or five levels in every game, from first steps to double sharps and flats.
+• Gig mode: answer as many as you can in 60 seconds (90 for the listening games) and beat your best score.
 • Practice mode: 20 questions, no clock, with a helpful tip for each one.
 • Streaks build a score multiplier, so keep the run going.
+• Carry on takes you straight back into your last game, and a dot for each level shows how far you've got.
 
 SEE WHAT TO WORK ON
-At the end of each round MB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the notes or keys you mixed up, and the ones you got right but slowly.
+At the end of each round MB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
 
 LEVEL UP
 Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick your avatar and track your personal best on every level.
@@ -86,19 +98,24 @@ Pick the folder that matches the size box you are uploading into (each box only 
   "iPhone 6.9-inch Display" box: screenshots/iphone-6.9-captioned/ (1320 x 2868). If refused, use iphone-6.7-captioned/ (1290 x 2796).
   "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
   Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.
-The files are numbered in the suggested order (the first three show in search results):
- 01 home              Eight music games for brass band players
- 02 name-that-note    Name the note against the clock
- 03 valve-rush        Valve Rush: press the right fingering
- 04 trombone-slide    Trombone? Pick the slide position
- 05 results           See exactly what to work on next
- 06 key-signatures    Key signatures with handy tips
- 07 time-signatures   Time signatures, rests and rhythm
- 08 valve-rush-levels 4 levels per game, Gig or Practice
+The files are numbered in the suggested order (the first three show in search results). All ten fit (Apple allows 10):
+ 01 home               13 music games for brass band players
+ 02 home-expression    New: expression and reading music
+ 03 name-that-note     Name the note against the clock
+ 04 valve-rush         Valve Rush: press the right fingering
+ 05 signs-symbols      Dynamics, tempo and Italian terms
+ 06 road-map           Repeats, D.C. and D.S. al Coda
+ 07 read-the-part      Read a real part before you play it
+ 08 results            See exactly what to work on next
+ 09 trombone-slide     Trombone? Pick the slide position
+ 10 levels             Up to 5 levels, Gig or Practice
 iPad screenshots are not needed: the app is set to iPhone only (it still runs on iPads in iPhone mode).
 App preview video: optional, none.
 
 APP ICON: no upload needed; it comes from the build. A copy is in graphics/app-store-icon-1024.png (1024 x 1024, no transparency).
+
+WHAT'S NEW IN THIS VERSION (max 4000; only for an update, not the first release)
+Five new games for expression and reading music, a new home screen with Carry on and tabs, and cleaner colours.
 
 BUILD: pick the build that GitHub Actions uploaded (it appears about 10-30 minutes after the upload, once Apple has processed it).
 Export compliance: already answered in the app (ITSAppUsesNonExemptEncryption = NO), so Apple won't ask.
@@ -108,7 +125,7 @@ Sign-in required: No
 Contact: your name, phone number and email (only Apple sees these)
 Notes:
 ----- copy from here -----
-MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All eight games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears), then tap PLAY LEVEL. Results show at the end, and progress is saved on the device.
+MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All 13 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears and Hear It), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent.
 ----- to here -----
 
 VERSION RELEASE: "Manually release this version" lets you choose the day; "Automatically release" puts it live as soon as it's approved.
@@ -116,7 +133,7 @@ VERSION RELEASE: "Manually release this version" lets you choose the day; "Autom
 ======================================================================
 4. APP PRIVACY  (General > App Privacy)
 ======================================================================
-PRIVACY POLICY URL (required): https://www.martleshambrass.co.uk/mbrockstars/privacy/  (not live yet: reply and I'll put privacy-policy.html there)
+PRIVACY POLICY URL (required): https://www.martleshambrass.co.uk/mb_rockstars.htm  (app-specific policy, already set in App Store Connect; the band-wide policy is https://www.martleshambrass.co.uk/privacy_policy.htm)
 DATA COLLECTION: "No, we do not collect data from this app."
   The privacy label will then show "Data Not Collected".
   (The name, avatar, scores and settings stay in the app's own storage on the iPhone and are never sent off it, which Apple does not count as collection.)
