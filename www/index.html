@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>BB Rockstars</title>
-<meta name="claude:search" content="BB Rockstars: a fast arcade-style music theory game for brass band learners. Sixteen games: name a note on the treble or bass clef, find a named note on the stave, press the right valve fingering (3 or 4 valves) or pick the trombone slide position (treble clef B-flat or bass trombone in C), find the note length, key signatures, time signatures, rests, rhythm by ear and tapping rhythms along with a metronome. Four levels each, 60-second gig mode or untimed practice, and an end-of-game summary of what to work on.">
+<meta name="claude:search" content="BB Rockstars: a fast arcade-style music theory game for brass band learners. Seventeen games: name a note on the treble or bass clef, find a named note on the stave, press the right valve fingering (3 or 4 valves) or pick the trombone slide position (treble clef B-flat or bass trombone in C), find the note length, key signatures, time signatures, rests, rhythm by ear and tapping rhythms along with a metronome, and playing a bar while the microphone checks the rhythm and notes. Four levels each, 60-second gig mode or untimed practice, and an end-of-game summary of what to work on.">
 <style>
 :root{
   --bg:#eef1ef; --dark:#1b1b1b; --card:#fff; --ink:#1b1b1b; --dim:#6a706c;
@@ -116,6 +116,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .g14{background:#c2462a}
 .g15{background:#7a5a12}
 .g16{background:#2d6e8e}
+.g17{background:#6b3fa0}
 /* v1.8: Tap The Rhythm pad */
 .tpad{display:block;width:100%;height:140px;margin:2px 0 14px;border-radius:24px;font-size:30px;font-weight:900;color:#fff;background:#2d6e8e;
   box-shadow:0 8px 0 #1d4b61;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -610,12 +611,14 @@ const tsNum=(t,x,mid)=>{ const f=tsFit(t); return `<text class="tsd" x="${x}" y=
 const tsText=(a,b,x)=>tsNum(a,x,92)+tsNum(b,x,124);
 const tsHTML=ts=>{ const [a,b]=ts.split('/'); return `<span class="tsig"><b>${a}</b><b>${b}</b></span>`; };
 function flag(sx,top){ return `<path class="fl" d="M${sx} ${top}C${sx+1} ${top+10} ${sx+14} ${top+13} ${sx+11} ${top+30}C${sx+10} ${top+20} ${sx+5} ${top+17} ${sx} ${top+14}Z"/>`; }
-function noteGlyph(d,x,beamed){ const y=108, b=BASE[d]; let s='';
+function noteGlyph(d,x,beamed,y=108,top=60){ const b=BASE[d]; let s='';
+  for(let ly=156; ly<=y+4; ly+=16) s+=`<line class="ll" x1="${x-14}" x2="${x+14}" y1="${ly}" y2="${ly}"/>`;   // v1.9: pitched notes (Play The Bar)
+  for(let ly=60; ly>=y-4; ly-=16) s+=`<line class="ll" x1="${x-14}" x2="${x+14}" y1="${ly}" y2="${ly}"/>`;
   if(b===16) s+=`<ellipse class="nho" cx="${x}" cy="${y}" rx="9" ry="6"/>`;
   else s+=`<ellipse class="${b===8?'nho':'nh'}" cx="${x}" cy="${y}" rx="${b===8?8.2:8.8}" ry="${b===8?5.6:6.1}" transform="rotate(-22 ${x} ${y})"/>`;
-  if(b<16) s+=`<line class="stem" x1="${x+7.8}" x2="${x+7.8}" y1="${y-2}" y2="60"/>`;
-  if(!beamed && b<=2){ s+=flag(x+7.8,60); if(b===1) s+=flag(x+7.8,70); }
-  if(d!==b) s+=`<circle class="nh" cx="${x+(b===16?18:17)}" cy="100" r="2.8"/>`;
+  if(b<16) s+=`<line class="stem" x1="${x+7.8}" x2="${x+7.8}" y1="${y-2}" y2="${top}"/>`;
+  if(!beamed && b<=2){ s+=flag(x+7.8,top); if(b===1) s+=flag(x+7.8,top+10); }
+  if(d!==b) s+=`<circle class="nh" cx="${x+(b===16?18:17)}" cy="${(y-76)%16===0?y-8:y}" r="2.8"/>`;
   return s; }
 function restGlyph(d,x){ const b=BASE[d]; let s='';
   if(b===16) s=`<rect class="rst" x="${x-9}" y="92" width="18" height="8"/>`;
@@ -628,30 +631,32 @@ function restGlyph(d,x){ const b=BASE[d]; let s='';
   return s; }
 const STAVE=(x1,x2)=>[76,92,108,124,140].map(y=>`<line class="sl" x1="${x1}" x2="${x2}" y1="${y}" y2="${y}"/>`).join('');
 function barSVG(ev,o){ const W=o.W||440; let s=STAVE(6,W-8)+`<line class="sl" x1="6" x2="6" y1="76" y2="140"/>`, x0=18;
-  if(o.ts==='?'){ s+=`<text class="tsq" x="34" y="108">?</text>`; x0=62; }
-  else if(o.ts){ const [a,b]=o.ts.split('/'); s+=tsText(a,b,32); x0=62; }
+  const tx=o.clef==='bass'?100:o.clef?86:32; if(o.clef){ s+=o.clef==='bass'?BASS_CLEF:CLEF; x0=72; }
+  if(o.ts==='?'){ s+=`<text class="tsq" x="${tx+2}" y="108">?</text>`; x0=tx+30; }
+  else if(o.ts){ const [a,b]=o.ts.split('/'); s+=tsText(a,b,tx); x0=tx+30; }
   const items=ev.map(e=>({...e})); if(o.gap) items.push({d:o.gap,gap:1});
   const tot=items.reduce((a,e)=>a+WT[e.d],0), u=(W-30-x0)/tot; let cx=x0;
   items.forEach(e=>{ e.x=cx+12; e.w=WT[e.d]*u; cx+=e.w; });
   s+=`<line class="sl" x1="${W-15}" x2="${W-15}" y1="76" y2="140"/><rect class="rst" x="${W-11}" y="76" width="5" height="64"/>`;
-  const groups={};
+  const groups={}, gTop={}, stemTop=e=>Math.min(60,(e.y||108)-48);
+  items.forEach(e=>{ if(e.g!=null && !e.rest && !e.gap) gTop[e.g]=Math.min(gTop[e.g]==null?60:gTop[e.g],stemTop(e)); });
   items.forEach(e=>{
     if(e.gap){ const w=Math.max(34,e.w-6); s+=`<rect class="gapbox" x="${e.x-12}" y="80" width="${w}" height="56" rx="8"/><text class="gapq" x="${e.x-12+w/2}" y="108">?</text>`; return; }
     if(e.rest){ s+=restGlyph(e.d,e.x+4); return; }
-    s+=noteGlyph(e.d,e.x,e.g!=null); if(e.g!=null)(groups[e.g]=groups[e.g]||[]).push(e); });
+    s+=noteGlyph(e.d,e.x,e.g!=null,e.y||108,e.g!=null?gTop[e.g]:stemTop(e)); if(e.g!=null)(groups[e.g]=groups[e.g]||[]).push(e); });
   const sx=e=>e.x+7.8, beam=(x1,x2,y)=>`<polygon class="beam" points="${x1},${y} ${x2},${y} ${x2},${y+6.5} ${x1},${y+6.5}"/>`;
-  for(const k in groups){ const gs=groups[k]; if(gs.length<2) continue;
-    s+=beam(sx(gs[0]),sx(gs[gs.length-1]),60);
+  for(const k in groups){ const gs=groups[k], gt=gTop[k]; if(gs.length<2) continue;
+    s+=beam(sx(gs[0]),sx(gs[gs.length-1]),gt);
     gs.forEach((e,i)=>{ if(BASE[e.d]!==1) return; const nx=gs[i+1], pv=gs[i-1];
-      if(nx && BASE[nx.d]===1) s+=beam(sx(e),sx(nx),70);
-      else if(!(pv && BASE[pv.d]===1)) s+= pv ? beam(sx(e)-11,sx(e),70) : beam(sx(e),sx(e)+11,70); }); }
+      if(nx && BASE[nx.d]===1) s+=beam(sx(e),sx(nx),gt+10);
+      else if(!(pv && BASE[pv.d]===1)) s+= pv ? beam(sx(e)-11,sx(e),gt+10) : beam(sx(e),sx(e)+11,gt+10); }); }
   if(o.marks){ const by={}; o.marks.forEach(m=>{ (by[m.i]=by[m.i]||[]).push(m); });   // v1.6: beat numbers above the notes (Find The Beat)
     for(const k in by){ const e=items[k], cx=e.x+(e.rest?4:0);
       const pills=['ok','bad','miss'].map(c=>({c,t:by[k].filter(m=>m.c===c).map(m=>m.t).join(' ')})).filter(p=>p.t).map(p=>({...p,w:14+p.t.length*8}));
       let x=cx-(pills.reduce((a,p)=>a+p.w,0)+(pills.length-1)*4)/2;
-      pills.forEach(p=>{ s+=`<g class="bm ${p.c}"><rect x="${x}" y="20" width="${p.w}" height="24" rx="12"/><text x="${x+p.w/2}" y="32.5">${p.t}</text></g>`; x+=p.w+4; }); } }
+      const my=o.markY==null?20:o.markY; pills.forEach(p=>{ s+=`<g class="bm ${p.c}"><rect x="${x}" y="${my}" width="${p.w}" height="24" rx="12"/><text x="${x+p.w/2}" y="${my+12.5}">${p.t}</text></g>`; x+=p.w+4; }); } }
   if(o.hit) items.forEach((e,i)=>{ s+=`<rect class="hit" data-i="${i}" x="${e.x-12}" y="14" width="${e.w}" height="140"/>`; });
-  const vb = o.vbTop ? `0 14 ${W} 146` : o.crop==='opt' ? `0 52 ${W} 90` : `0 40 ${W} 130`;
+  const vt=Math.min(14,(o.markY==null?20:o.markY)-6), vb = o.vbTop ? `0 ${vt} ${W} ${(o.vbH||146)+14-vt}` : o.crop==='opt' ? `0 52 ${W} 90` : `0 40 ${W} 130`;
   return `<svg class="staff" viewBox="${vb}" aria-label="one bar of rhythm">${s}</svg>`; }
 function restStage(d){ return `<svg class="staff" viewBox="0 34 300 158" aria-label="a rest on the stave">${STAVE(6,294)}${CLEF}${restGlyph(d,175)}</svg>`; }
 function restPic(d){ return `<svg class="staff" viewBox="0 68 110 80" aria-label="rest">${STAVE(4,106)}${restGlyph(d,52)}</svg>`; }
@@ -1141,6 +1146,7 @@ const PL_RANGE={treble:[[60,72],[55,77],[55,77],[55,79]], bass:[[48,60],[41,62],
 const PC_SH=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'], PC_FL=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
 const pcName = (m,flats) => (flats?PC_FL:PC_SH)[((Math.round(m)%12)+12)%12];
 const pcDiff = d => { let x=((d%12)+12)%12; if(x>6) x-=12; return x; };    // -6..6 semitones, octave ignored
+const MICG=g=>g==='pitch'||g==='bar';   // games that use the microphone
 const MIC={stream:null,src:null,an:null,sink:null,buf:null,timer:null,failed:false,err:''};
 async function micStart(){
   if(MIC.stream) return true;
@@ -1149,7 +1155,7 @@ async function micStart(){
     const a=ac(true); if(!a) throw {name:'NoAudio'};
     if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw {name:'NoMic'};
     const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    if(!G||G.game!=='pitch'){ st.getTracks().forEach(t=>t.stop()); return false; }
+    if(!G||!MICG(G.game)){ st.getTracks().forEach(t=>t.stop()); return false; }
     MIC.stream=st; MIC.src=a.createMediaStreamSource(st); MIC.an=a.createAnalyser(); MIC.an.fftSize=8192;
     MIC.sink=a.createGain(); MIC.sink.gain.value=0; MIC.src.connect(MIC.an); MIC.an.connect(MIC.sink); MIC.sink.connect(a.destination);
     MIC.buf=new Float32Array(MIC.an.fftSize);
@@ -1360,6 +1366,120 @@ function tapJudge(q){ if(!G||G.q!==q||q.state!==1) return; q.state=3;
     : `${ok} of ${N} notes in time<small>${bits.join(' · ')}</small>`;
   resolve(good, q.trouble); }
 
+// ---------- Play The Bar (v1.9, 20 Dec 2026): count in, play a written bar, the mic checks rhythm and notes ----------
+const BP_LV={
+  1:{ts:['4/4','4/4','3/4'], w:{Q:3,H:1.5,W:.4}, rests:0, bpm:72, leap:1, topic:'Playing crotchets and minims'},
+  2:{ts:['4/4','4/4','3/4','2/4'], w:{Q:2,E2:2.5,H:1}, rests:0, bpm:72, leap:2, topic:'Playing quavers'},
+  3:{ts:['4/4','3/4'], w:{Q:2,E2:1.5,H:1,DQE:2,DH:.5}, rests:.3, bpm:69, leap:2, topic:'Playing dotted rhythms and rests'},
+  4:{ts:['4/4','3/4','2/4','6/8'], w:{Q:1.5,E2:1.5,H:1,DQE:1.5,DH:.4,DQ:1.5,E3:1.5,QE:1.5,EQ:1.5}, rests:.25, bpm:72, leap:3, topic:'Playing a mixed bar'}};
+// written range per level as diatonic steps (C4 = 0)
+const BP_RANGE={treble:[[0,7],[0,8],[-1,8],[-3,9]], bass:[[-9,-3],[-10,-2],[-11,-1],[-12,0]]};
+const dMidi = D => 60+12*Math.floor(D/7)+[0,2,4,5,7,9,11][((D%7)+7)%7];
+const dName = D => 'CDEFGAB'[((D%7)+7)%7];
+function barQ(level,prev){ const cfg=BP_LV[level], P=pInst(), clef=P[4], [lo,hi]=BP_RANGE[clef][level-1]; let q=null;
+  for(let t=0;t<80;t++){
+    const ts=pick(cfg.ts), bar=genBar(ts,cfg.w,false), T=TS[ts], ev=bar.ev.map(e=>({...e}));
+    if(cfg.rests) ev.forEach((e,i)=>{ if(i>0 && e.g==null && Math.random()<cfg.rests && !ev[i-1].rest) e.rest=true; });
+    let pos=0, D=rnd(lo+1,hi-1);
+    ev.forEach((e,i)=>{ e.at=pos; pos+=e.d; if(e.rest) return;
+      if(i>0){ let n; do{ n=D+pick([-1,1,-1,1,...Array.from({length:cfg.leap-1},(_,k)=>(k+2)*pick([-1,1]))]); }while(n<lo||n>hi||n===D); D=n; }   // never the same note twice in a row
+      e.D=D; e.y=(clef==='bass'?140-(D+10)*8:140-(D-2)*8); e.w=dMidi(D); e.snd=e.w+P[3]; });
+    const notes=ev.map((e,i)=>i).filter(i=>!ev[i].rest);
+    if(notes.length<2 || (notes.length<3 && t<60)) continue;
+    const sig=P[0]+ts+':'+ev.map(e=>e.rest?'r'+e.d:e.D+'/'+e.d).join('.');
+    if(prev && prev.sig===sig) continue;
+    const sx = T.m==='c' ? 60/52/6 : 60/cfg.bpm/4, fs=notes.map(i=>440*Math.pow(2,(ev[i].snd-69)/12));
+    const maxY=Math.max(...ev.map(e=>e.y||108));
+    q={kind:'bar',custom:true,noSlow:true,ts,ev,notes,sig,sx,clef,inst:P,topic:cfg.topic,marks:[],state:0,frames:[],waits:[900,3200],
+      fmin:Math.max(28,Math.min(...fs)/2.2), fmax:Math.max(...fs)*2.2, vbH:Math.max(clef==='bass'?146:176,maxY-14+20),   // room for the treble clef's tail
+      
+      short:cfg.topic, trouble:cfg.topic, label:'',
+      stage:`<div class="bstage" id="bst"></div><div class="bhint" id="phint">🎤 Getting the microphone ready…</div>`,
+      body:()=>`<div class="prow"><button class="playbtn" id="pgo">▶ Start</button><button class="btn3" id="phear2">🔊 Hear it</button><button class="btn3" id="pskip2">Skip ⏭</button></div>`,
+      bind:()=>{ barDraw(q); $('#pgo').onclick=()=>barPlay(q,false); $('#phear2').onclick=()=>barPlay(q,true); $('#pskip2').onclick=()=>barSkip(q);
+        micStart().then(ok=>{ if(!G||G.q!==q||q.state) return; const h=$('#phint'); if(h) h.innerHTML = ok ? 'Tap ▶ Start: one bar of clicks (with your first note), then play the bar' : micMsg(); }); },
+      good:chime};
+    break; }
+  return q; }
+function barDraw(q){ const st=$('#bst'), top=Math.min(60,...q.ev.filter(e=>!e.rest).map(e=>e.y-48)); if(st) st.innerHTML=barSVG(q.ev,{ts:q.ts,clef:q.clef,marks:q.marks,vbTop:true,vbH:q.vbH,markY:Math.min(20,top-30),W:Math.max(340,Math.min(440,200+q.ev.length*26))}); }
+// A metronome tick made of filtered noise: it has no pitch, so the microphone can't mistake it for a note
+function tick2(a,dest,t,accent,vol){ const n=Math.floor(a.sampleRate*0.035), b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);
+  const s=a.createBufferSource(), f=a.createBiquadFilter(), g=a.createGain(); s.buffer=b; f.type='bandpass'; f.frequency.value=accent?2600:4200; f.Q.value=0.9;
+  g.gain.value=vol*(accent?1.5:1); s.connect(f); f.connect(g); g.connect(dest); s.start(t); }
+const median = a => { const b=a.slice().sort((x,y)=>x-y); return b.length ? b[b.length>>1] : null; };
+function barPlay(q,demo){ if(!G||G.q!==q||G.lock||q.state===1||q.state===2) return;
+  const a=ac(true), h=$('#phint');
+  if(!a){ if(h) h.textContent='Sound isn\'t available on this device'; return; }
+  if(!demo && !MIC.an){ if(h) h.innerHTML=MIC.failed?micMsg():'🎤 Waiting for the microphone…'; return; }
+  try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination);
+    const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=n<=2?n*2:n, t0=a.currentTime+0.35, t1=t0+ci*bl, first=q.ev[q.notes[0]];
+    for(let b=0;b<ci+n;b++) tick2(a,q.bus,t0+b*bl,b%n===0,0.9);
+    blip(a,q.bus,first.snd+2,t0,Math.min(1.2,bl*0.9),0.13);                       // your first note, on beat 1 of the count-in
+    if(demo) q.ev.forEach(e=>{ if(!e.rest) blip(a,q.bus,e.snd+2,t1+e.at*q.sx,Math.max(0.08,e.d*q.sx*0.85),0.2); });
+    q.state=demo?2:1; q.t1=t1; q.on=q.notes.map(i=>t1+q.ev[i].at*q.sx); q.end=t1+T.len*q.sx; q.frames=[]; q.marks=[]; barDraw(q);
+    ['#pgo','#phear2','#pskip2'].forEach(s=>{ const b=$(s); if(b) b.disabled=true; });
+    const at=(t,f)=>setTimeout(()=>{ if(G && G.q===q) f(); }, Math.max(0,(t-a.currentTime)*1000));
+    const say=x=>{ const e=$('#phint'); if(e) e.innerHTML=x; };
+    say(demo?'Listen: count in, then the bar':'Count in… (that\'s your first note)');
+    for(let b=0;b<ci;b++) at(t0+b*bl,()=>say(`<span class="cnt">${b%n+1}</span>`));
+    at(t1-0.05,()=>say(demo?'🔊 Listen…':'🎺 Play!'));
+    if(demo) at(q.end+0.4,()=>{ q.state=0; ['#pgo','#phear2','#pskip2'].forEach(s=>{ const b=$(s); if(b) b.disabled=false; }); say('Your turn: tap ▶ Start'); });
+    else { at(t1-0.5,()=>{ q.timer=setInterval(()=>barSample(q),10); }); at(q.end+0.6,()=>barJudge(q)); }
+  }catch(e){} }
+function barSample(q){ if(!G||G.q!==q||q.state!==1||!MIC.an){ clearInterval(q.timer); return; }
+  const P=performance.now(), an=MIC.an, sr=an.context.sampleRate, b=MIC.buf; an.getFloatTimeDomainData(b);
+  const n=Math.min(b.length,Math.round(sr*Math.max(0.012,2/q.fmin))); let r=0; for(let i=b.length-n;i<b.length;i++) r+=b[i]*b[i]; r=Math.sqrt(r/n);
+  const p=detectPitch(b,sr,q.fmin,q.fmax), m=p?69+12*Math.log2(p.f/440):null;
+  q.frames.push({t:tapTime(P),r,m});
+  if(m!=null && q.frames.length%6===0){ const e=$('#phint'); if(e) e.innerHTML=`🎺 Play!<small>🎤 hearing ${accHTML(pcName(m-q.inst[3]))}</small>`; } }
+// Split the microphone track into notes: a new note starts after a gap, when the pitch moves, or when the sound dips and comes back (tonguing)
+function barEvents(fr){ const out=[], peak=Math.max(0,...fr.map(f=>f.r)), floor=Math.max(0.004,peak*0.08); let cur=null, gap=0;
+  const close=(t)=>{ if(cur){ cur.end=t; out.push(cur); cur=null; } };
+  for(let i=0;i<fr.length;i++){ const f=fr[i], v=f.m!=null && f.r>floor;
+    if(!v){ if(++gap>=2) close(fr[i-gap+1].t); if(cur) cur.dip=true; continue; }
+    gap=0;
+    if(cur){ const med=median(cur.ms.slice(-6)), nx=fr.slice(i,i+3).filter(g=>g.m!=null);
+      const moved = Math.abs(f.m-med)>0.7 && nx.length>=3 && nx.every(g=>Math.abs(g.m-f.m)<0.5);
+      if(f.r<cur.pk*0.45) cur.dip=true;
+      const back = cur.dip && f.r>cur.pk*0.75 && f.t-cur.on>0.08;
+      if(moved||back){ close(f.t); }
+      else { cur.ms.push(f.m); cur.pk=Math.max(cur.pk,f.r); continue; } }
+    let j=i; while(j>0 && fr[j-1].r>Math.max(floor,f.r*0.3) && f.t-fr[j-1].t<0.06) j--;   // the attack starts a little before the pitch is clear
+    cur={on:fr[j].t, ms:[f.m], pk:f.r, dip:false}; }
+  if(fr.length) close(fr[fr.length-1].t);
+  return out.filter(e=>e.end-e.on>=0.06).map(e=>({on:e.on,end:e.end,m:median(e.ms)})); }
+function barJudge(q){ if(!G||G.q!==q||q.state!==1) return; clearInterval(q.timer); q.state=3;
+  const fr=q.frames.filter(f=>f.t>=q.on[0]-0.5 && f.t<=q.end+0.5), evs=barEvents(fr), on=q.on, N=on.length;
+  const dur=k=>q.ev[q.notes[k]].d*q.sx, gp=k=>Math.min(k>0?on[k]-on[k-1]:9,k<N-1?on[k+1]-on[k]:9);
+  const match=(off,tolf)=>{ const used=new Set(); const res=on.map((o,k)=>{ const tol=tolf(k); let best=-1,bd=0;
+      evs.forEach((e,j)=>{ if(used.has(j)) return; const d=e.on-off-o; if(Math.abs(d)<=tol && (best<0||Math.abs(d)<Math.abs(bd))){ best=j; bd=d; } });
+      if(best<0) return null; used.add(best); return bd; }); return {res,used}; };
+  const wide=k=>Math.min(0.35,0.5*gp(k)), tight=k=>Math.max(0.1,Math.min(0.2,0.45*gp(k)));
+  let off=median(match(0,wide).res.filter(d=>d!=null)); off=off==null?0:Math.max(-0.25,Math.min(0.25,off));
+  const W=match(off,wide), Sx=match(off,tight);
+  const pitchOf=k=>{ const s=on[k]+off+Math.min(0.08,dur(k)*0.3), e=on[k]+off+dur(k)-0.03; return median(fr.filter(f=>f.m!=null && f.t>=s && f.t<=e).map(f=>f.m)); };
+  let rOk=0,pOk=0; const probs=[];
+  q.marks=q.notes.map((i,k)=>{ const e=q.ev[i], m=pitchOf(k), pgood=m!=null && Math.abs(pcDiff(m-e.snd))<=0.5, rgood=Sx.res[k]!=null;
+    if(rgood) rOk++; if(pgood) pOk++;
+    if(m==null && W.res[k]==null) probs.push(`Note ${k+1} wasn't heard`);
+    else { if(!rgood) probs.push(W.res[k]!=null?`Note ${k+1} came in ${W.res[k]<0?'early':'late'}`:`Note ${k+1} didn't start on time`);
+      if(!pgood) probs.push(m==null?`Note ${k+1}: no clear note`:pcName(m-q.inst[3])===dName(e.D)?`Note ${k+1} was out of tune`:`Note ${k+1}: you played ${pcName(m-q.inst[3])}, it's ${dName(e.D)}`); }
+    return {i,t:rgood&&pgood?'✓':'✗',c:rgood&&pgood?'ok':'bad'}; });
+  let restBad=0; q.ev.forEach(e=>{ if(!e.rest) return; const s=q.t1+e.at*q.sx+off+0.1, t=q.t1+(e.at+e.d)*q.sx+off-0.04, w=fr.filter(f=>f.t>=s&&f.t<=t);
+    if(w.length && w.filter(f=>f.m!=null).length/w.length>0.5) restBad++; });
+  if(restBad) probs.push('You played in the rest');
+  const extra=evs.filter((e,j)=>!W.used.has(j) && e.end-e.on>=0.1 && e.on-off>=on[0]-0.25 && e.on-off<q.end
+    && !on.some((o,k)=>W.res[k]==null && Math.abs(e.on-off-o)<0.45)).length;   // a late or early note isn't also an extra one
+  if(extra) probs.push(`${extra} extra note${extra>1?'s':''}`);
+  const good=rOk===N && pOk===N && !restBad && !extra; barDraw(q);
+  const h=$('#phint'); if(h) h.innerHTML = good ? '✓ Spot on: right notes, right rhythm!'
+    : !evs.length ? 'Nothing heard<small>Play the bar straight after the count-in, close to the phone</small>'
+    : `Rhythm ${rOk}/${N} · Notes ${pOk}/${N}<small>${probs.slice(0,2).map(x=>accHTML(x)).join(' · ')}</small>`;
+  resolve(good, q.trouble); }
+function barSkip(q){ if(!G||G.lock||G.q!==q||q.state===1) return; clearInterval(q.timer);
+  const h=$('#phint'); if(h) h.innerHTML='Skipped'; resolve(false, q.trouble); }
+
 // ---- end-of-game tips for each topic (12 Dec 2026) ----
 function topicTip(t,v){ const bass=v&&v.clef==='bass';
   const T={
@@ -1429,7 +1549,11 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Tapping dotted rhythms':'A dotted crotchet lasts 1½ beats, so the quaver after it lands on the "&" of the next beat.',
     'Tapping semiquavers':'Count "1 e & a": four even semiquavers fill each beat. Keep your taps small and steady.',
     'Tapping syncopation':'A syncopated note starts on an "&" and carries over the next click. Keep counting the clicks in your head.',
-    'Tapping in 6/8':'Count six quavers, "1 2 3 4 5 6": the clicks fall on 1 and 4.'};
+    'Tapping in 6/8':'Count six quavers, "1 2 3 4 5 6": the clicks fall on 1 and 4.',
+    'Playing crotchets and minims':'Read the bar during the count-in, then start each note exactly on its click. Hold minims for two full clicks.',
+    'Playing quavers':'Two quavers share one click: think "1 &" and tongue both cleanly.',
+    'Playing dotted rhythms and rests':'Hold dotted notes for their full length, and keep counting through rests so the next note comes in on time.',
+    'Playing a mixed bar':'Check the time signature first. In 6/8 the clicks fall on every third quaver.'};
   return T[t]||''; }
 const INST_TIP={v3:'Valve 2 lowers a note by a semitone, valve 1 by a tone, 1+2 (or 3) by three semitones.',
   v4:'On 4 valves the 4th valve replaces 1+3: low G and D are 4, low F♯ and C♯ are 2+4.',
@@ -1492,10 +1616,14 @@ const GAMES={
   // v1.8 (20 Dec 2026)
   tap:{title:'Tap The Rhythm',desc:'Tap the rhythm in time with the clicks.',ico:'👏',cls:'g16',make:tapQ,
     levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers and minims'},{n:2,name:'Rests',desc:'Long notes, and don\'t tap the rests'},{n:3,name:'Dotted',desc:'Dotted crotchets and minims'},{n:4,name:'Semiquavers',desc:'Four notes to a beat'},{n:5,name:'Syncopation & 6/8',desc:'Off the beat, and compound time'}],
-    tip:'Tap the pad to start. Count along with the first bar of clicks, then tap once for every note as the clicks carry on. Don\'t tap the rests.'}};
+    tip:'Tap the pad to start. Count along with the first bar of clicks, then tap once for every note as the clicks carry on. Don\'t tap the rests.'},
+  // v1.9 (20 Dec 2026)
+  bar:{title:'Play The Bar',desc:'Play a bar: the mic checks rhythm and notes.',ico:'🎶',cls:'g17',make:barQ,
+    levels:[{n:1,name:'Crotchets',desc:'Crotchets and minims, step by step'},{n:2,name:'Quavers',desc:'Adds quavers and small leaps'},{n:3,name:'Dotted & rests',desc:'Dotted notes and rests'},{n:4,name:'Mixed',desc:'Wider range, 2/4, 3/4 and 6/8'}],
+    tip:'Tap ▶ Start. You hear one bar of clicks and your first note, then play the bar as the clicks carry on. Tap 🔊 Hear it to listen first.'}};
 // Home screen sections (v1.5)
-const SECTIONS=[['Notes & keys',['note','find','valve','key','pitch']],['Rhythm & time',['length','rest','time','rhythm','beat','tap']],['Expression & reading',['sign','phrase','road','hear','read']]];
-const LISTEN=g=>g==='rhythm'||g==='hear'||g==='tap';
+const SECTIONS=[['Notes & keys',['note','find','valve','key','pitch']],['Rhythm & time',['length','rest','time','rhythm','beat','tap']],['Expression & reading',['sign','phrase','road','hear','read','bar']]];
+const LISTEN=g=>g==='rhythm'||g==='hear'||g==='tap'||g==='bar';
 const LONG=g=>LISTEN(g)||g==='pitch';   // 90-second gigs (v1.6: Play The Note too)
 
 // ---------- saved progress ----------
@@ -1513,13 +1641,14 @@ const VARS={
   valve:{lbl:'Which instrument?',key:'inst',opts:[['v3','3 valves','Cornet, flugel, horn, baritone'],['v4','4 valves','Euphonium and basses'],['slide','Trombone','Slide positions, treble clef B♭'],['bass','Bass trombone','Slide positions, bass clef in C']]}};
 VARS.find=VARS.note;
 VARS.pitch={lbl:'Which instrument do you play?',key:'pinst',opts:PINST.map(p=>[p[0],p[1],p[2]])};
+VARS.bar=VARS.pitch;
 function vOf(game){ if(game==='valve') return {inst:S.inst, clef:S.inst==='bass'?'bass':'treble'};
   if(game==='note'||game==='find') return {clef:S.clef, inst:'v3'}; return {}; }
 function vKey(game){ const VC=VARS[game]; if(!VC) return ''; const k=S[VC.key]; return k===VC.opts[0][0]?'':k; }
 function vName(game){ const VC=VARS[game]; if(!VC) return ''; const o=VC.opts.find(x=>x[0]===S[VC.key]); return o?o[1]:''; }
 const bestKey=(game,n)=>game+'-'+n+(vKey(game)?'-'+vKey(game):'');
 const slideInst=v=>v&&(v.inst==='slide'||v.inst==='bass');
-function lvDesc(game,l){ if(!VARS[game] || l.n!==2 || game==='pitch') return accHTML(l.desc||'');
+function lvDesc(game,l){ if(!VARS[game] || l.n!==2 || MICG(game)) return accHTML(l.desc||'');
   const v=vOf(game); return v.clef==='bass'?'Low E to the G above middle C':v.inst==='v4'?'Low D to top C':'Low G to top C'; }
 const tipOf=(game,v)=>{ const t=GAMES[game].tip; return typeof t==='function'?t(v):(t||''); };
 const save = () => { try{ localStorage.setItem(SAVE_KEY, JSON.stringify(S)) }catch(e){} };
@@ -1612,7 +1741,7 @@ function levels(){
   ${stepHead(3,'Press play')}
   <button class="go" id="go" ${pickedLevel?'':'disabled'}>${pickedLevel?`PLAY LEVEL ${pickedLevel} ▶`:'Pick a level first'}</button>
   ${LISTEN(S.game)?`<div class="small foot">${GAMES[S.game].title} plays sound even when the app is muted.</div>`:''}
-  ${S.game==='pitch'?`<div class="small foot">🎤 This game listens through the microphone. Nothing is recorded or sent anywhere.</div>`:''}`;
+  ${MICG(S.game)?`<div class="small foot">🎤 This game listens through the microphone. Nothing is recorded or sent anywhere.</div>`:''}`;
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ pickedLevel=+b.dataset.l; S.level=pickedLevel; save(); levels(); });
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ S.mode=b.dataset.m; save(); levels(); });
   app.querySelectorAll('[data-vk]').forEach(b=>b.onclick=()=>{ S[VC.key]=b.dataset.vk; save(); levels(); });
@@ -1659,7 +1788,7 @@ function start(){
   G={game:S.game,level:S.level,mode:S.mode,score:0,streak:0,bestStreak:0,correct:0,total:0,
      t0:performance.now(),dur:LONG(S.game)?90000:60000,lock:false,q:null,wrong:{},valves:new Set(),times:[],
      v:vOf(S.game),vk:vKey(S.game),vn:vName(S.game),topics:{},mix:{},slow:{}};
-  if(G.game==='pitch') MIC.failed=false; else micStop();
+  if(MICG(G.game)) MIC.failed=false; else micStop();
   next(); if(G.mode==='gig') tick();
 }
 function tick(){

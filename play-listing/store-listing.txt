@@ -11,13 +11,13 @@ APP NAME (max 30; this is 12)
 BB Rockstars
 
 SHORT DESCRIPTION (max 80; this is 76)
-16 music theory games for brass bands: notes, pitch, rhythm, reading & more.
+17 music theory games for brass bands: notes, pitch, rhythm, reading & more.
 
 FULL DESCRIPTION (max 4000; this is about 3,420)
 ----- copy from here -----
 BB Rockstars turns music theory practice into a quick, arcade-style game. It is made for brass band learners: any player who wants to read music faster and more confidently.
 
-16 GAMES IN THREE SECTIONS
+17 GAMES IN THREE SECTIONS
 
 Notes & keys
 • Name That Note: see a note on the stave and pick its name. Treble clef (B♭ brass band parts) or bass clef.
@@ -40,6 +40,7 @@ Expression & reading
 • Road Map: repeats, 1st and 2nd time bars, D.C. al Fine and D.S. al Coda. Work out how many bars you really play.
 • Hear It: listen and tell staccato from legato, louder from quieter, faster from slower, and spot the accent.
 • Read The Part: a real two-bar part with questions on the speed, volume, notes, rhythm and markings, just like checking your music before you play.
+• Play The Bar: pick your instrument, count in with the metronome (you hear your first note too), then play a bar of music. The microphone checks every note is in time and the right pitch, and tells you which ones to fix.
 
 PLAY YOUR WAY
 • Four or five levels in every game, from first steps to double sharps and flats.
@@ -58,7 +59,7 @@ SIMPLE AND PRIVATE
 • No adverts, no in-app purchases, no account.
 • Works offline.
 • Your progress stays on your phone. Nothing is collected or sent anywhere.
-• The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
+• The microphone is used only by Play The Note and Play The Bar, while you play, to hear which note it is. Nothing is recorded.
 
 ----- to here -----
 
@@ -128,7 +129,7 @@ Target SDK: 37 (meets Google Play's current target API requirement). Min SDK: 26
 
 RELEASE NOTES (max 500 per language; en-GB):
 <en-GB>
-New game: Tap The Rhythm. Read a bar, count in with the metronome, then tap the rhythm in time. Five levels, from crotchets to syncopation and 6/8. The BB Rockstars title now fits on one line.
+New game: Play The Bar. Count in with the metronome, play a bar of music, and the microphone checks your rhythm and notes. Also new: Tap The Rhythm, and the BB Rockstars title now fits on one line.
 </en-GB>
 (If this is the app's first release on Play, use this instead:
 <en-GB>
