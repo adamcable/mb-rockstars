@@ -1,6 +1,6 @@
 MB ROCKSTARS - GOOGLE PLAY LISTING PACK
-Version 1.5.3 (versionCode 15), package uk.co.adsar.mbrockstars
-Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026. Character counts are within Google Play's limits.
+Version 1.6.0 (versionCode 16), package uk.co.adsar.mbrockstars
+Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
 
 ======================================================================
 1. MAIN STORE LISTING  (Grow users > Store presence > Main store listing)
@@ -9,28 +9,30 @@ Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026. Character counts are wit
 APP NAME (max 30; this is 12)
 MB Rockstars
 
-SHORT DESCRIPTION (max 80; this is 75)
-13 music theory games for brass bands: notes, rhythm, expression & reading.
+SHORT DESCRIPTION (max 80; this is 76)
+15 music theory games for brass bands: notes, pitch, rhythm, reading & more.
 
-FULL DESCRIPTION (max 4000; this is about 2,792)
+FULL DESCRIPTION (max 4000; this is about 3,420)
 ----- copy from here -----
 MB Rockstars turns music theory practice into a quick, arcade-style game. It was made for the learners of Martlesham Brass, and it works for any brass band player who wants to read music faster and more confidently.
 
-13 GAMES IN THREE SECTIONS
+15 GAMES IN THREE SECTIONS
 
 Notes & keys
 • Name That Note: see a note on the stave and pick its name. Treble clef (B♭ brass band parts) or bass clef.
 • Find The Note: see the note name and find it on the stave.
 • Valve Rush: press the right valves for each note on a 3-valve instrument (cornet, flugel, horn, baritone) or 4-valve instrument (euphonium and basses), or pick the slide position on trombone or bass trombone. Alternative fingerings count too.
 • Key Signatures: name the key from its sharps or flats, all the way up to minor keys.
+• Play The Note: pick your instrument (cornet, soprano, tenor horn, baritone, euphonium, trombone, bass trombone, E♭ or B♭ bass), then play the note you see. The microphone checks you played the right note; it doesn't have to be perfectly in tune. The sound is never recorded or sent anywhere.
 
 Rhythm & time
 • Note Lengths: from semibreves to semiquavers, dotted notes, and notes versus rests.
 • Rests: name the rest, count its beats and pick the one that finishes the bar.
 • Time Signatures: count the bar and pick its time signature, simple and compound.
 • Rhythm Ears: listen to a rhythm and pick the one you heard.
+• Find The Beat: tap where each beat of the bar falls in a passage of music, in 2/4, 3/4, 4/4, 5/4, 2/2, 6/8, 9/8 and 12/8, including beats that land in the middle of long notes, on rests and in syncopated rhythms.
 
-Expression & reading (new)
+Expression & reading
 • Signs & Symbols: dynamics, hairpins, articulation, tempo words such as Largo and Presto, rall. and accel., and character words such as dolce and maestoso.
 • Phrasing & Slurs: tie or slur, how many times to tongue, and where to breathe.
 • Road Map: repeats, 1st and 2nd time bars, D.C. al Fine and D.S. al Coda. Work out how many bars you really play.
@@ -39,7 +41,7 @@ Expression & reading (new)
 
 PLAY YOUR WAY
 • Four or five levels in every game, from first steps to double sharps and flats.
-• Gig mode: answer as many as you can in 60 seconds (90 for the listening games) and beat your best score.
+• Gig mode: answer as many as you can in 60 seconds (90 for the listening and playing games) and beat your best score.
 • Practice mode: 20 questions, no clock, with a helpful tip for each one.
 • Streaks build a score multiplier, so keep the run going.
 • "Carry on" takes you straight back into your last game, and a dot for each level shows how far you've got.
@@ -54,6 +56,7 @@ SIMPLE AND PRIVATE
 • No adverts, no in-app purchases, no account.
 • Works offline.
 • Your progress stays on your phone. Nothing is collected or sent anywhere.
+• The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
 
 Made for Martlesham Brass. Find out more about the band at martleshambrass.co.uk.
 ----- to here -----
@@ -63,12 +66,12 @@ FEATURE GRAPHIC: graphics/feature-graphic-1024x500.jpg (1024 x 500 JPEG)
 
 PHONE SCREENSHOTS (2 to 8 allowed; 1080 x 1920, 9:16)
 Use screenshots/phone-captioned/ (with headlines, recommended) OR screenshots/phone/ (plain app screens). Upload them in file order:
- 1. 01-home.png               13 music games for brass band players
- 2. 02-home-expression.png    New: expression and reading music
- 3. 03-name-that-note.png     Name the note against the clock
- 4. 04-valve-rush.png         Valve Rush: press the right fingering
- 5. 05-signs-symbols.png      Dynamics, tempo and Italian terms
- 6. 06-road-map.png           Repeats, D.C. and D.S. al Coda
+ 1. 01-home.png               15 music games for brass band players
+ 2. 02-play-the-note.png      New: play the note, the mic checks it
+ 3. 03-find-the-beat.png      New: tap where the beats fall
+ 4. 04-name-that-note.png     Name the note against the clock
+ 5. 05-valve-rush.png         Valve Rush: press the right fingering
+ 6. 06-signs-symbols.png      Dynamics, tempo and Italian terms
  7. 07-read-the-part.png      Read a real part before you play it
  8. 08-results.png            See exactly what to work on next
 
@@ -110,6 +113,7 @@ TARGET AUDIENCE AND CONTENT:
 DATA SAFETY:
   Does your app collect or share any of the required user data types? NO.
   (The player name, avatar, scores, coins and XP are saved only on the phone, in the app's local storage. Google's definition: data processed only on the device and never sent off it is not "collected".)
+  Microphone (new in 1.6.0, RECORD_AUDIO): Play The Note analyses the sound on the phone to find the pitch, live, and throws it away. Nothing is stored or sent, so audio is NOT "collected" either: the answer stays NO.
   Is all of the user data encrypted in transit? Not applicable (nothing is transmitted). Account deletion: not applicable (no accounts).
   Note: the app declares the INTERNET permission (standard in Capacitor apps) but makes no network requests; the game is bundled inside the app.
 
@@ -118,16 +122,16 @@ GOVERNMENT APP: No.  FINANCIAL FEATURES: None.  HEALTH: None.  NEWS APP: No.
 ======================================================================
 4. RELEASE  (Test and release)
 ======================================================================
-Bundle: MB-Rockstars-release.aab (versionCode 15, versionName 1.5.3), already signed with the upload key in Documents\mb-rockstars-signing. Choose "Let Google manage and protect your app signing key" (Play App Signing) when asked.
+Bundle: MB-Rockstars-release.aab (versionCode 16, versionName 1.6.0), already signed with the upload key in Documents\mb-rockstars-signing. Choose "Let Google manage and protect your app signing key" (Play App Signing) when asked.
 Target SDK: 37 (meets Google Play's current target API requirement). Min SDK: 26 (Android 8.0).
 
 RELEASE NOTES (max 500 per language; en-GB):
 <en-GB>
-Five new games for expression and reading music, a new home screen with Carry on and tabs, cleaner colours, and the back button now takes you home.
+Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
 </en-GB>
 (If this is the app's first release on Play, use this instead:
 <en-GB>
-First release of MB Rockstars: 13 music theory games for brass band players in three sections (notes and keys, rhythm and time, expression and reading), with Gig and Practice modes, treble and bass clef, valves and slide positions, and an end-of-round summary of what to work on.
+First release of MB Rockstars: 15 music theory games for brass band players in three sections (notes and keys, rhythm and time, expression and reading), with Gig and Practice modes, treble and bass clef, valves and slide positions, and an end-of-round summary of what to work on.
 </en-GB>)
 
 IMPORTANT FOR A NEW PERSONAL DEVELOPER ACCOUNT

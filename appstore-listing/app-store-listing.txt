@@ -1,6 +1,6 @@
 MB ROCKSTARS - APPLE APP STORE LISTING PACK
-Version 1.5.3, bundle ID uk.co.adsar.mbrockstars, iPhone only
-Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026. All text is within Apple's character limits.
+Version 1.6.0, bundle ID uk.co.adsar.mbrockstars, iPhone only
+Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. All text is within Apple's character limits.
 Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > MB Rockstars.
 
 ======================================================================
@@ -34,30 +34,32 @@ AGE RATING (questionnaire): answer None / No to everything
   Made for Kids: leave this off (No). The app suits children, but the Kids category adds extra Apple rules and is hard to leave once chosen. A 4+ rating already lets anyone download it.
 
 ======================================================================
-3. VERSION PAGE  (iOS App > 1.5.3 Prepare for Submission; on an app already live, press + next to "iOS App" to add version 1.5.3)
+3. VERSION PAGE  (iOS App > 1.6.0 Prepare for Submission; on an app already live, press + next to "iOS App" to add version 1.6.0)
 ======================================================================
-PROMOTIONAL TEXT (max 170; this is 158; can be changed at any time without a new review)
-13 quick music theory games for brass band players: notes, valves, keys, rhythm, dynamics, repeats and reading a real part. No ads, no account, works offline.
+PROMOTIONAL TEXT (max 170; this is 160; can be changed at any time without a new review)
+15 quick music theory games for brass band players: notes, valves, pitch, rhythm, the beat, dynamics and reading a real part. No ads, no account, works offline.
 
-DESCRIPTION (max 4000; this is 2,801. App Store Connect refused the ♭ sign here with "invalid characters"; "&" and straight quotes were also taken out to be safe, 20 Dec 2026)
+DESCRIPTION (max 4000; this is about 3,420. App Store Connect refused the ♭ sign here with "invalid characters"; "&" and straight quotes were also taken out to be safe, 20 Dec 2026)
 ----- copy from here -----
 MB Rockstars turns music theory practice into a quick, arcade-style game. It was made for the learners of Martlesham Brass, and it works for any brass band player who wants to read music faster and more confidently.
 
-13 GAMES IN THREE SECTIONS
+15 GAMES IN THREE SECTIONS
 
 Notes and keys
 • Name That Note: see a note on the stave and pick its name. Treble clef (Bb brass band parts) or bass clef.
 • Find The Note: see the note name and find it on the stave.
 • Valve Rush: press the right valves for each note on a 3-valve instrument (cornet, flugel, horn, baritone) or 4-valve instrument (euphonium and basses), or pick the slide position on trombone or bass trombone. Alternative fingerings count too.
 • Key Signatures: name the key from its sharps or flats, all the way up to minor keys.
+• Play The Note: pick your instrument (cornet, soprano, tenor horn, baritone, euphonium, trombone, bass trombone, Eb or Bb bass), then play the note you see. The microphone checks you played the right note; it does not have to be perfectly in tune. The sound is never recorded or sent anywhere.
 
 Rhythm and time
 • Note Lengths: from semibreves to semiquavers, dotted notes, and notes versus rests.
 • Rests: name the rest, count its beats and pick the one that finishes the bar.
 • Time Signatures: count the bar and pick its time signature, simple and compound.
 • Rhythm Ears: listen to a rhythm and pick the one you heard.
+• Find The Beat: tap where each beat of the bar falls in a passage of music, in 2/4, 3/4, 4/4, 5/4, 2/2, 6/8, 9/8 and 12/8, including beats that land in the middle of long notes, on rests and in syncopated rhythms.
 
-Expression and reading (new)
+Expression and reading
 • Signs and Symbols: dynamics, hairpins, articulation, tempo words such as Largo and Presto, rall. and accel., and character words such as dolce and maestoso.
 • Phrasing and Slurs: tie or slur, how many times to tongue, and where to breathe.
 • Road Map: repeats, 1st and 2nd time bars, D.C. al Fine and D.S. al Coda. Work out how many bars you really play.
@@ -66,7 +68,7 @@ Expression and reading (new)
 
 PLAY YOUR WAY
 • Four or five levels in every game, from first steps to double sharps and flats.
-• Gig mode: answer as many as you can in 60 seconds (90 for the listening games) and beat your best score.
+• Gig mode: answer as many as you can in 60 seconds (90 for the listening and playing games) and beat your best score.
 • Practice mode: 20 questions, no clock, with a helpful tip for each one.
 • Streaks build a score multiplier, so keep the run going.
 • Carry on takes you straight back into your last game, and a dot for each level shows how far you've got.
@@ -81,6 +83,7 @@ SIMPLE AND PRIVATE
 • No adverts, no in-app purchases, no account.
 • Works offline.
 • Your progress stays on your iPhone. Nothing is collected or sent anywhere.
+• The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
 
 Made for Martlesham Brass. Find out more about the band at martleshambrass.co.uk.
 ----- to here -----
@@ -99,23 +102,23 @@ Pick the folder that matches the size box you are uploading into (each box only 
   "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
   Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.
 The files are numbered in the suggested order (the first three show in search results). All ten fit (Apple allows 10):
- 01 home               13 music games for brass band players
- 02 home-expression    New: expression and reading music
- 03 name-that-note     Name the note against the clock
- 04 valve-rush         Valve Rush: press the right fingering
- 05 signs-symbols      Dynamics, tempo and Italian terms
- 06 road-map           Repeats, D.C. and D.S. al Coda
- 07 read-the-part      Read a real part before you play it
- 08 results            See exactly what to work on next
- 09 trombone-slide     Trombone? Pick the slide position
- 10 levels             Up to 5 levels, Gig or Practice
+ 01 home               15 music games for brass band players
+ 02 play-the-note      New: play the note, the mic checks it
+ 03 find-the-beat      New: tap where the beats fall
+ 04 name-that-note     Name the note against the clock
+ 05 valve-rush         Valve Rush: press the right fingering
+ 06 signs-symbols      Dynamics, tempo and Italian terms
+ 07 road-map           Repeats, D.C. and D.S. al Coda
+ 08 read-the-part      Read a real part before you play it
+ 09 results            See exactly what to work on next
+ 10 trombone-slide     Trombone? Pick the slide position
 iPad screenshots are not needed: the app is set to iPhone only (it still runs on iPads in iPhone mode).
 App preview video: optional, none.
 
 APP ICON: no upload needed; it comes from the build. A copy is in graphics/app-store-icon-1024.png (1024 x 1024, no transparency).
 
 WHAT'S NEW IN THIS VERSION (max 4000; only for an update, not the first release)
-Five new games for expression and reading music, a new home screen with Carry on and tabs, and cleaner colours.
+Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
 
 BUILD: pick the build that GitHub Actions uploaded (it appears about 10-30 minutes after the upload, once Apple has processed it).
 Export compliance: already answered in the app (ITSAppUsesNonExemptEncryption = NO), so Apple won't ask.
@@ -125,7 +128,7 @@ Sign-in required: No
 Contact: your name, phone number and email (only Apple sees these)
 Notes:
 ----- copy from here -----
-MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All 13 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears and Hear It), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent.
+MB Rockstars is a self-contained music theory game for brass band learners at Martlesham Brass (UK). All 15 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears, Hear It and Play The Note), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent. New in 1.6.0: Play The Note (Notes & keys tab) asks for the microphone; it listens live while the player plays a note on their instrument and checks the pitch on the device. No audio is recorded, stored or sent. To try it without an instrument, sing or whistle the note, or tap Hear it and let the microphone pick up the speaker; Skip moves on. Find The Beat (Rhythm & time tab) needs no permissions.
 ----- to here -----
 
 VERSION RELEASE: "Manually release this version" lets you choose the day; "Automatically release" puts it live as soon as it's approved.
