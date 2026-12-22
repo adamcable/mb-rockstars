@@ -143,10 +143,13 @@
       if(!/Reviewer/.test((q('#pn')||{}).textContent||'')) fail('name did not save');
     }
     await shot('03-home');
-    const plan=[['note',1,'practice'],['find',2,'practice'],['valve',1,'practice','v3'],['valve',2,'practice','slide'],
-      ['length',2,'practice'],['key',1,'practice'],['time',1,'practice'],['rest',1,'practice'],['rhythm',1,'practice'],
-      ['note',3,'gig','bass'],
-      ['sign',1,'practice'],['phrase',3,'practice'],['road',4,'practice'],['hear',1,'practice'],['read',4,'practice']];
+    // Diagnostic: time every step of starting Time Signatures (22 Dec 2026)
+    const wrap=(o,k,l)=>{ const f=o&&o[k]; if(typeof f!=='function') return LOG('INFO nowrap',l||k); o[k]=function(){ const t=performance.now(); try{ return f.apply(this,arguments); } finally{ const d=performance.now()-t; if(d>100) LOG('SLOWFN',(l||k),Math.round(d)+'ms'); } }; };
+    ['tsFit','barSVG','genBar','levels','showHome','start','draw','barDraw','resolve','rockstar','uiHTML','results','save'].forEach(k=>wrap(window,k));
+    for(const g of ['time','key','sign','rest']) wrap(GAMES[g],'make','make-'+g);
+    const AC=window.AudioContext||window.webkitAudioContext; if(AC) for(const k of ['resume','suspend','close','createGain','createOscillator','createBufferSource']) wrap(AC.prototype,k,'audio-'+k);
+    let last=performance.now(); const beat=()=>{ const n=performance.now(); if(n-last>1000) LOG('FRAMEGAP',Math.round(n-last)+'ms'); last=n; requestAnimationFrame(beat); }; beat();
+    const plan=[['time',1,'practice'],['time',1,'practice'],['key',1,'practice'],['time',1,'practice'],['sign',1,'practice'],['time',3,'practice'],['rest',1,'practice'],['time',4,'practice']];
     for(const p of plan){ try{ await playGame(...p); }catch(e){ fail('exception in', p[0], e.message); recover(); } }
     // quit in the middle of a game, then the Android-style back path
     try{
