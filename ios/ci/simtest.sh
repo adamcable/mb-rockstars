@@ -39,6 +39,11 @@ SIMCTL_CHILD_NSUnbufferedIO=YES xcrun simctl launch --console-pty --terminate-ru
 CONSOLE=$!
 sleep 3; PID1=$(apppid); note "app pid $PID1"
 
+# Independent stopwatch (diagnostic, 22 Dec 2026): times things outside the app, to tell machine stalls from app stalls
+now(){ perl -MTime::HiRes=time -e 'printf "%.2f",time'; }
+( while :; do a=$(now); sleep 0.5; b=$(now); xcrun simctl spawn "$UDID" /usr/bin/true >/dev/null 2>&1; c=$(now)
+  echo "$(date +%H:%M:%S) $(echo "$b-$a-0.5" | bc) $(echo "$c-$b" | bc) load $(sysctl -n vm.loadavg | tr -d '{}') swap $(sysctl -n vm.swapusage | awk '{print $6}') free $(memory_pressure -Q 2>/dev/null | awk '/percentage/{print $5}')"; done ) > "$OUT/host.txt" 2>&1 &
+HOSTW=$!
 n=0; t0=$(date +%s); RESULT=timeout
 while [ $(( $(date +%s) - t0 )) -lt 1500 ]; do
   total=$(wc -l < "$LOGF" 2>/dev/null | tr -d ' '); total=${total:-0}   # whole lines only
@@ -50,7 +55,7 @@ while [ $(( $(date +%s) - t0 )) -lt 1500 ]; do
       case "$1" in
         TAP)  [ "$TAPPER" != none ] && tap "$2" "$3" ;;
         TYPE) [ "$TAPPER" != none ] && typetext "$2"; echo "$cmd" >> "$EV" ;;
-        SHOT) shot "$2" "$cmd" ;;
+        SHOT) if [ "$LABEL" = "${LABEL#iPad}" ]; then shot "$2" "$cmd"; else note "noshot $cmd"; fi ;;
         DONE) note "$cmd"; RESULT=done ;;
         STALL|SLOWSTART|FAIL|ERROR) note "$cmd" ;;
         *)    echo "$cmd" >> "$EV" ;;
@@ -64,6 +69,7 @@ while [ $(( $(date +%s) - t0 )) -lt 1500 ]; do
 done
 [ "$RESULT" = timeout ] && note "FAIL test did not finish in 25 minutes"
 
+kill $HOSTW 2>/dev/null
 if [ "$RESULT" = done ]; then
   # send the app to the background, open Settings, then come back
   xcrun simctl launch "$UDID" com.apple.Preferences >/dev/null 2>&1; sleep 4
