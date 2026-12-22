@@ -12,11 +12,11 @@ const cap=async(f,l,out,W,H,frac)=>{const k=W/1080,sw=Math.round(W*frac),s=await
  <rect x="${left-e}" y="${top-e}" width="${sw+2*e}" height="${s.h+2*e}" rx="${68*k}" fill="${INK}"/></svg>`;await sharp(Buffer.from(bg)).composite([{input:s.b,left,top}]).removeAlpha().png().toFile(out);};
 const mk=d=>(fs.mkdirSync(d,{recursive:true}),d);
 (async()=>{const P=mk(path.join(OUT,'play')),J=[];const nm=(i,n)=>String(i+1).padStart(2,'0')+n.slice(2)+'.png';
- J.push(sharp(path.join(A,'icon-only.png')).resize(512,512).png().toFile(path.join(P,'bb-app-icon-512.png')));
- PLAY.forEach((n,i)=>{J.push(cap(`${RAW}/phone/${n}.png`,CAP[n],path.join(P,'bb-phone-'+nm(i,n)),1080,1920,.74),sharp(`${RAW}/tablet7/${n}.png`).removeAlpha().png().toFile(path.join(P,'bb-tab7-'+nm(i,n))));});
+ J.push(sharp(path.join(A,'icon-only.png')).resize(512,512).png().toFile(path.join(P,'rs-app-icon-512.png')));
+ PLAY.forEach((n,i)=>{J.push(cap(`${RAW}/phone/${n}.png`,CAP[n],path.join(P,'rs-phone-'+nm(i,n)),1080,1920,.74),sharp(`${RAW}/tablet7/${n}.png`).removeAlpha().png().toFile(path.join(P,'rs-tab7-'+nm(i,n))));});
  for(const [sz,W,H] of [['iphone-6.9',1320,2868],['iphone-6.5',1284,2778],['iphone-6.3',1206,2622]]){const d=mk(path.join(OUT,'apple',sz));APPS.forEach((n,i)=>J.push(cap(`${RAW}/${sz}/${n}.png`,CAP[n],path.join(d,nm(i,n)),W,H,.78)));}
  const s=await round(`${RAW}/phone/01-home.png`,250,30),star=await sharp(path.join(A,'icon-foreground.png')).resize(330).png().toBuffer();
  J.push(sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500"><rect width="1024" height="500" fill="${G}"/>${st(60,60,90)}${st(560,440,80)}${st(690,60,60)}
  <text x="352" y="218" font-family="${FONT}" font-weight="900" font-size="58" fill="${INK}">BB Rockstars</text><text x="354" y="270" font-family="${FONT}" font-weight="700" font-size="28" fill="${INK}">17 music theory games</text><text x="354" y="308" font-family="${FONT}" font-weight="700" font-size="28" fill="${INK}">for brass band players</text>
- <rect x="734" y="42" width="266" height="500" rx="38" fill="${INK}"/></svg>`)).composite([{input:star,left:14,top:85},{input:await sharp(s.b).extract({left:0,top:0,width:250,height:444}).png().toBuffer(),left:742,top:50}]).removeAlpha().jpeg({quality:93}).toFile(path.join(P,'bb-feature-graphic.jpg')));
+ <rect x="734" y="42" width="266" height="500" rx="38" fill="${INK}"/></svg>`)).composite([{input:star,left:14,top:85},{input:await sharp(s.b).extract({left:0,top:0,width:250,height:444}).png().toBuffer(),left:742,top:50}]).removeAlpha().jpeg({quality:93}).toFile(path.join(P,'rs-feature-graphic.jpg')));
  await Promise.all(J);console.log('done');})();

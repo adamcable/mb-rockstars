@@ -86,6 +86,8 @@
 
   async function playGame(game, level, gameMode, variant){
     LOG('STEP', game, 'level', level, gameMode, variant||''); step=game+' '+(variant||'');
+    // Home shows one section at a time (three tabs), so open the tab this game is in
+    if(!q(`[data-g="${game}"]`)){ await tap(`[data-tab="${tabOfGame(game)}"]`, `tab for ${game}`); await waitFor(()=>q(`[data-g="${game}"]`), 4000); }
     if(!await tap(`[data-g="${game}"]`, `game ${game}`)) return;
     await waitFor(()=>q('#go'), 4000, 'level screen for '+game);
     if(variant) await tap(`[data-vk="${variant}"]`, `variant ${variant}`);
@@ -148,6 +150,7 @@
     for(const p of plan){ try{ await playGame(...p); }catch(e){ fail('exception in', p[0], e.message); recover(); } }
     // quit in the middle of a game, then the Android-style back path
     try{
+      if(!q('[data-g="key"]')){ await tap(`[data-tab="${tabOfGame('key')}"]`,'tab for key'); await waitFor(()=>q('[data-g="key"]'),4000); }
       await tap('[data-g="key"]','game key'); await waitFor(()=>q('#go'),4000,'key levels');
       await tap('[data-l="3"]','level 3'); await tap('[data-m="gig"]','mode gig'); await tap('#go','play');
       await waitFor(()=>G&&q('#quit'),6000,'gig start'); await sleep(1500);
