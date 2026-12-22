@@ -1,0 +1,103 @@
+2026-12-22 11:15:52.860 App[23789:74237] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/BB674A5A-607E-47FD-9BFA-9830B6BE4534/data/Containers/Data/Application/D514FD66-A6EB-4E1C-980E-6C054ABDD86A/Library/Cookies/uk.co.adsar.bbrockstars.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  To Native ->  App addListener 17288281
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+⚡️  WebView loaded
+⚡️  [log] - AUTOTEST SHOT 01-launch @4.0
+⚡️  [log] - AUTOTEST INFO games on home: 5 @5.3
+⚡️  [log] - AUTOTEST TAP 66 138 avatar @5.3
+⚡️  [log] - AUTOTEST MODE javascript clicks (no real touch arrived) @15.4
+⚡️  [log] - AUTOTEST TYPE Reviewer @16.2
+⚡️  [log] - AUTOTEST INFO typing did not arrive, setting the name from JavaScript @22.2
+⚡️  [log] - AUTOTEST SHOT 02-rename @22.2
+⚡️  [log] - AUTOTEST INFO name box focused: true @23.5
+⚡️  [log] - AUTOTEST SHOT 03-home @23.9
+⚡️  [log] - AUTOTEST INFO nowrap uiHTML @25.2
+⚡️  [log] - AUTOTEST INFO nowrap results @25.2
+⚡️  [log] - AUTOTEST INFO nowrap save @25.2
+⚡️  [log] - AUTOTEST STEP key level 1 practice  @25.3
+⚡️  [log] - AUTOTEST SHOT key-levels @25.7
+⚡️  [log] - AUTOTEST INFO play to first question took 2904ms key @29.9
+⚡️  [log] - AUTOTEST SHOT key-play @30.3
+⚡️  [log] - AUTOTEST SHOT key-answered @33.0
+⚡️  [log] - AUTOTEST RESULT key answers 20 255 @50.1
+⚡️  [log] - AUTOTEST SHOT key-results @50.1
+⚡️  [log] - AUTOTEST STEP sign level 1 practice  @52.2
+⚡️  [log] - AUTOTEST SLOWFN showHome 138ms @52.3
+⚡️  [log] - AUTOTEST SHOT sign-levels @52.3
+⚡️  [log] - AUTOTEST INFO play to first question took 2368ms sign @56.0
+⚡️  [log] - AUTOTEST SHOT sign-play @56.4
+⚡️  [log] - AUTOTEST SHOT sign-answered @59.1
+⚡️  [log] - AUTOTEST FRAMEGAP 1144ms @71.7
+⚡️  [log] - AUTOTEST RESULT sign answers 20 255 @76.2
+⚡️  [log] - AUTOTEST SHOT sign-results @76.2
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @78.3
+⚡️  [log] - AUTOTEST SHOT time-levels @78.3
+⚡️  [log] - AUTOTEST FRAMEGAP 1302ms @83.2
+⚡️  [log] - AUTOTEST STALL 1286ms during time_ @83.2
+⚡️  [log] - AUTOTEST INFO play to first question took 3621ms time @83.2
+⚡️  [log] - AUTOTEST SHOT time-play @83.7
+⚡️  [log] - AUTOTEST SHOT time-answered @86.4
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @103.4
+⚡️  [log] - AUTOTEST SHOT time-results @103.4
+⚡️  [log] - AUTOTEST STEP key level 2 practice  @105.5
+⚡️  [log] - AUTOTEST SHOT key-levels @105.9
+⚡️  [log] - AUTOTEST INFO play to first question took 2016ms key @109.2
+⚡️  [log] - AUTOTEST SHOT key-play @109.6
+⚡️  [log] - AUTOTEST SHOT key-answered @112.3
+⚡️  [log] - AUTOTEST RESULT key answers 20 255 @129.4
+⚡️  [log] - AUTOTEST SHOT key-results @129.4
+⚡️  [log] - AUTOTEST STEP sign level 2 practice  @131.5
+⚡️  [log] - AUTOTEST SHOT sign-levels @131.5
+⚡️  [log] - AUTOTEST INFO play to first question took 2367ms sign @135.2
+⚡️  [log] - AUTOTEST SHOT sign-play @135.6
+⚡️  [log] - AUTOTEST SHOT sign-answered @138.3
+⚡️  [log] - AUTOTEST RESULT sign answers 20 255 @155.4
+⚡️  [log] - AUTOTEST SHOT sign-results @155.4
+⚡️  [log] - AUTOTEST STEP time level 3 practice  @157.5
+⚡️  [log] - AUTOTEST SHOT time-levels @157.5
+⚡️  [log] - AUTOTEST INFO play to first question took 2019ms time @160.8
+⚡️  [log] - AUTOTEST SHOT time-play @161.3
+⚡️  [log] - AUTOTEST SHOT time-answered @164.0
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @181.0
+⚡️  [log] - AUTOTEST SHOT time-results @181.0
+⚡️  [log] - AUTOTEST STEP key level 4 practice  @183.1
+⚡️  [log] - AUTOTEST SHOT key-levels @183.1
+⚡️  [log] - AUTOTEST INFO play to first question took 2018ms key @186.5
+⚡️  [log] - AUTOTEST SHOT key-play @186.9
+⚡️  [log] - AUTOTEST SHOT key-answered @189.6
+⚡️  [log] - AUTOTEST RESULT key answers 20 255 @206.6
+⚡️  [log] - AUTOTEST SHOT key-results @206.6
+⚡️  [log] - AUTOTEST STEP sign level 4 practice  @208.7
+⚡️  [log] - AUTOTEST SHOT sign-levels @208.8
+⚡️  [log] - AUTOTEST INFO play to first question took 2371ms sign @212.4
+⚡️  [log] - AUTOTEST SHOT sign-play @212.9
+⚡️  [log] - AUTOTEST SHOT sign-answered @215.6
+⚡️  [log] - AUTOTEST RESULT sign answers 20 255 @232.6
+⚡️  [log] - AUTOTEST SHOT sign-results @232.6
+⚡️  [log] - AUTOTEST STEP rest level 1 practice  @234.7
+⚡️  [log] - AUTOTEST SHOT rest-levels @235.5
+⚡️  [log] - AUTOTEST INFO play to first question took 2017ms rest @238.8
+⚡️  [log] - AUTOTEST SHOT rest-play @239.2
+⚡️  [log] - AUTOTEST SHOT rest-answered @241.9
+⚡️  [log] - AUTOTEST RESULT rest answers 20 255 @259.0
+⚡️  [log] - AUTOTEST SHOT rest-results @259.0
+⚡️  [log] - AUTOTEST STEP key level 1 practice  @261.1
+⚡️  [log] - AUTOTEST SHOT key-levels @261.8
+⚡️  [log] - AUTOTEST INFO play to first question took 2015ms key @265.1
+⚡️  [log] - AUTOTEST SHOT key-play @265.5
+⚡️  [log] - AUTOTEST SHOT key-answered @268.3
+⚡️  [log] - AUTOTEST RESULT key answers 20 255 @285.3
+⚡️  [log] - AUTOTEST SHOT key-results @285.3
+⚡️  [log] - AUTOTEST STEP sign level 1 practice  @287.4
+⚡️  [log] - AUTOTEST SHOT sign-levels @288.1
+⚡️  [log] - AUTOTEST INFO play to first question took 2017ms sign @291.4
+⚡️  [log] - AUTOTEST SHOT sign-play @291.8
+⚡️  [log] - AUTOTEST SHOT sign-answered @294.6
+⚡️  [log] - AUTOTEST RESULT sign answers 20 255 @311.6
+⚡️  [log] - AUTOTEST SHOT sign-results @311.6
+⚡️  [log] - AUTOTEST SHOT 99-home-end @317.7
+⚡️  [log] - AUTOTEST DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 307 saved 996b @319.0
+⚡️  [log] - AUTOTEST FRAMEGAP 9754ms @342.5
+uk.co.adsar.bbrockstars: 23789

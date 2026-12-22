@@ -1,0 +1,79 @@
+BB Rockstars simulator test, run 11, commit 472b988
+Xcode: Xcode 26.6
+iPhone: iPhone 17 Pro (iOS-26-5)   iPad: iPad Air 11-inch (M4) (iOS-26-5)
+
+== iphone ==
+11:00:45 device iPhone 17 Pro (iOS-26-5) 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, touches via axe
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.5
+INFO name box focused: true @22.8
+INFO nowrap uiHTML @24.6
+INFO nowrap results @24.6
+INFO nowrap save @24.6
+INFO play to first question took 2464ms key @28.4
+RESULT key answers 20 255 @48.6
+11:06:39 FAIL timeout waiting for home after key @97.5
+11:07:57 STALL 47091ms during sign_ @97.5
+INFO play to first question took 2376ms sign @101.2
+RESULT sign answers 20 255 @121.4
+INFO play to first question took 2020ms time @126.9
+11:08:56 STALL 1052ms during time_ @142.6
+RESULT time answers 20 255 @147.0
+INFO play to first question took 2023ms key @152.2
+RESULT key answers 20 255 @172.5
+INFO play to first question took 2370ms sign @177.9
+RESULT sign answers 20 255 @198.1
+INFO play to first question took 2014ms time @203.5
+RESULT time answers 20 255 @223.7
+INFO play to first question took 2017ms key @228.8
+RESULT key answers 20 255 @248.9
+INFO play to first question took 2368ms sign @254.4
+RESULT sign answers 20 255 @274.5
+INFO play to first question took 2015ms rest @280.0
+RESULT rest answers 20 255 @300.2
+INFO play to first question took 2027ms key @305.2
+RESULT key answers 20 255 @325.4
+INFO play to first question took 2368ms sign @330.9
+RESULT sign answers 20 255 @351.1
+11:10:52 DONE fails 1 errors 0 stalls 2 realTaps 0 jsTaps 307 saved 1049b @358.1
+11:11:18 screenshot zz-resumed
+11:11:19 resume OK: same app process 7328
+11:11:41 finished: done
+
+== ipad ==
+11:11:41 device iPad Air 11-inch (M4) (iOS-26-5) BB674A5A-607E-47FD-9BFA-9830B6BE4534, touches via none
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @22.2
+INFO name box focused: true @23.5
+INFO nowrap uiHTML @25.2
+INFO nowrap results @25.2
+INFO nowrap save @25.2
+INFO play to first question took 2904ms key @29.9
+RESULT key answers 20 255 @50.1
+INFO play to first question took 2368ms sign @56.0
+RESULT sign answers 20 255 @76.2
+11:17:30 STALL 1286ms during time_ @83.2
+INFO play to first question took 3621ms time @83.2
+RESULT time answers 20 255 @103.4
+INFO play to first question took 2016ms key @109.2
+RESULT key answers 20 255 @129.4
+INFO play to first question took 2367ms sign @135.2
+RESULT sign answers 20 255 @155.4
+INFO play to first question took 2019ms time @160.8
+RESULT time answers 20 255 @181.0
+INFO play to first question took 2018ms key @186.5
+RESULT key answers 20 255 @206.6
+INFO play to first question took 2371ms sign @212.4
+RESULT sign answers 20 255 @232.6
+INFO play to first question took 2017ms rest @238.8
+RESULT rest answers 20 255 @259.0
+INFO play to first question took 2015ms key @265.1
+RESULT key answers 20 255 @285.3
+INFO play to first question took 2017ms sign @291.4
+RESULT sign answers 20 255 @311.6
+11:21:29 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 307 saved 996b @319.0
+11:21:56 screenshot zz-resumed
+11:21:57 resume OK: same app process 23789
+11:22:28 finished: done

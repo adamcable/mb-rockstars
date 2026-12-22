@@ -1,0 +1,102 @@
+11:11:41 device iPad Air 11-inch (M4) (iOS-26-5) BB674A5A-607E-47FD-9BFA-9830B6BE4534, touches via none
+11:15:54 app pid 23789
+START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+11:16:23 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @16.2
+INFO typing did not arrive, setting the name from JavaScript @22.2
+11:16:41 screenshot SHOT 02-rename @22.2
+INFO name box focused: true @23.5
+11:16:57 screenshot SHOT 03-home @23.9
+INFO nowrap uiHTML @25.2
+INFO nowrap results @25.2
+INFO nowrap save @25.2
+STEP key level 1 practice  @25.3
+11:17:05 screenshot SHOT key-levels @25.7
+INFO play to first question took 2904ms key @29.9
+11:17:07 screenshot SHOT key-play @30.3
+11:17:07 screenshot SHOT key-answered @33.0
+RESULT key answers 20 255 @50.1
+11:17:19 screenshot SHOT key-results @50.1
+STEP sign level 1 practice  @52.2
+SLOWFN showHome 138ms @52.3
+11:17:19 screenshot SHOT sign-levels @52.3
+INFO play to first question took 2368ms sign @56.0
+11:17:20 screenshot SHOT sign-play @56.4
+11:17:20 screenshot SHOT sign-answered @59.1
+FRAMEGAP 1144ms @71.7
+RESULT sign answers 20 255 @76.2
+11:17:23 screenshot SHOT sign-results @76.2
+STEP time level 1 practice  @78.3
+11:17:25 screenshot SHOT time-levels @78.3
+FRAMEGAP 1302ms @83.2
+11:17:30 STALL 1286ms during time_ @83.2
+INFO play to first question took 3621ms time @83.2
+11:17:32 screenshot SHOT time-play @83.7
+11:17:34 screenshot SHOT time-answered @86.4
+RESULT time answers 20 255 @103.4
+11:17:54 screenshot SHOT time-results @103.4
+STEP key level 2 practice  @105.5
+11:17:57 screenshot SHOT key-levels @105.9
+INFO play to first question took 2016ms key @109.2
+11:17:58 screenshot SHOT key-play @109.6
+11:18:00 screenshot SHOT key-answered @112.3
+RESULT key answers 20 255 @129.4
+11:18:19 screenshot SHOT key-results @129.4
+STEP sign level 2 practice  @131.5
+11:18:21 screenshot SHOT sign-levels @131.5
+INFO play to first question took 2367ms sign @135.2
+11:18:23 screenshot SHOT sign-play @135.6
+11:18:26 screenshot SHOT sign-answered @138.3
+RESULT sign answers 20 255 @155.4
+11:18:43 screenshot SHOT sign-results @155.4
+STEP time level 3 practice  @157.5
+11:18:45 screenshot SHOT time-levels @157.5
+INFO play to first question took 2019ms time @160.8
+11:18:49 screenshot SHOT time-play @161.3
+11:18:52 screenshot SHOT time-answered @164.0
+RESULT time answers 20 255 @181.0
+11:19:09 screenshot SHOT time-results @181.0
+STEP key level 4 practice  @183.1
+11:19:11 screenshot SHOT key-levels @183.1
+INFO play to first question took 2018ms key @186.5
+11:19:15 screenshot SHOT key-play @186.9
+11:19:17 screenshot SHOT key-answered @189.6
+RESULT key answers 20 255 @206.6
+11:19:35 screenshot SHOT key-results @206.6
+STEP sign level 4 practice  @208.7
+11:19:37 screenshot SHOT sign-levels @208.8
+INFO play to first question took 2371ms sign @212.4
+11:19:41 screenshot SHOT sign-play @212.9
+11:19:44 screenshot SHOT sign-answered @215.6
+RESULT sign answers 20 255 @232.6
+11:20:01 screenshot SHOT sign-results @232.6
+STEP rest level 1 practice  @234.7
+11:20:04 screenshot SHOT rest-levels @235.5
+INFO play to first question took 2017ms rest @238.8
+11:20:06 screenshot SHOT rest-play @239.2
+11:20:09 screenshot SHOT rest-answered @241.9
+RESULT rest answers 20 255 @259.0
+11:20:26 screenshot SHOT rest-results @259.0
+STEP key level 1 practice  @261.1
+11:20:29 screenshot SHOT key-levels @261.8
+INFO play to first question took 2015ms key @265.1
+11:20:33 screenshot SHOT key-play @265.5
+11:20:35 screenshot SHOT key-answered @268.3
+RESULT key answers 20 255 @285.3
+11:20:54 screenshot SHOT key-results @285.3
+STEP sign level 1 practice  @287.4
+11:20:58 screenshot SHOT sign-levels @288.1
+INFO play to first question took 2017ms sign @291.4
+11:21:02 screenshot SHOT sign-play @291.8
+11:21:06 screenshot SHOT sign-answered @294.6
+RESULT sign answers 20 255 @311.6
+11:21:20 screenshot SHOT sign-results @311.6
+11:21:29 screenshot SHOT 99-home-end @317.7
+11:21:29 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 307 saved 996b @319.0
+11:21:48 screenshot zz-settings-in-front
+11:21:56 screenshot zz-resumed
+11:21:57 resume OK: same app process 23789
+11:22:20 screenshot zz-cold-start-again
+11:22:28 finished: done
