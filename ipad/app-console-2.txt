@@ -1,0 +1,8 @@
+⚡️  Loading app at capacitor://localhost...
+⚡️  To Native ->  App addListener 129183659
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+⚡️  WebView loaded
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  [log] - AUTOTEST SHOT 01-launch @4.0
+⚡️  [log] - AUTOTEST INFO games on home: 5 @5.3
+⚡️  [log] - AUTOTEST TAP 66 138 avatar @5.4

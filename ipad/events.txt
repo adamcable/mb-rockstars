@@ -1,0 +1,121 @@
+10:01:00 device iPad Air 11-inch (M3) (iOS-26-2) 567F2D49-AE28-46C8-ADB7-49DA82D9C634, touches via none
+10:08:47 app pid 36261
+START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+10:11:06 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.3
+TYPE Reviewer @16.2
+INFO typing did not arrive, setting the name from JavaScript @22.3
+10:11:31 screenshot SHOT 02-rename @22.3
+INFO name box focused: true @23.6
+10:11:47 screenshot SHOT 03-home @24.0
+STEP note level 1 practice  @25.3
+10:12:01 screenshot SHOT note-levels @26.0
+INFO play to first question took 3029ms note @30.3
+10:12:14 screenshot SHOT note-play @30.9
+10:12:19 screenshot SHOT note-answered @33.6
+RESULT note answers 20 255 @49.4
+10:12:22 screenshot SHOT note-results @49.4
+STEP find level 2 practice  @51.5
+10:12:24 screenshot SHOT find-levels @52.0
+INFO play to first question took 1989ms find @55.2
+10:12:31 screenshot SHOT find-play @55.7
+10:12:33 screenshot SHOT find-answered @58.4
+RESULT find answers 20 255 @75.4
+10:12:36 screenshot SHOT find-results @75.4
+STEP valve level 1 practice v3 @77.5
+10:12:38 screenshot SHOT valve-v3-levels @78.6
+INFO play to first question took 1975ms valve @81.9
+10:13:24 screenshot SHOT valve-v3-play @82.3
+10:13:26 screenshot SHOT valve-v3-answered @85.0
+RESULT valve answers 20 255 @100.7
+10:13:33 screenshot SHOT valve-v3-results @100.7
+STEP valve level 2 practice slide @102.8
+10:13:35 screenshot SHOT valve-slide-levels @103.6
+INFO play to first question took 2035ms valve @107.0
+10:13:37 screenshot SHOT valve-slide-play @107.4
+10:13:38 screenshot SHOT valve-slide-answered @110.1
+RESULT valve answers 20 255 @125.8
+10:13:40 screenshot SHOT valve-slide-results @125.8
+STEP length level 2 practice  @127.9
+10:13:41 screenshot SHOT length-levels @128.3
+INFO play to first question took 2003ms length @131.6
+10:13:44 screenshot SHOT length-play @132.1
+10:13:45 screenshot SHOT length-answered @134.7
+RESULT length answers 20 255 @151.7
+10:13:46 screenshot SHOT length-results @151.7
+STEP key level 1 practice  @153.8
+10:13:48 screenshot SHOT key-levels @154.9
+INFO play to first question took 1958ms key @158.2
+10:13:49 screenshot SHOT key-play @158.6
+10:13:50 screenshot SHOT key-answered @161.2
+RESULT key answers 20 255 @178.2
+10:13:52 screenshot SHOT key-results @178.2
+STEP time level 1 practice  @180.3
+10:13:55 screenshot SHOT time-levels @181.6
+10:14:08 FAIL timeout waiting for game to start: time @234.3
+10:14:23 screenshot SHOT time-stuck-start @234.3
+10:14:23 STALL 49329ms during time_ @234.3
+STEP rest level 1 practice  @235.6
+10:14:47 screenshot SHOT rest-levels @236.0
+INFO play to first question took 2030ms rest @239.4
+10:15:09 screenshot SHOT rest-play @239.8
+10:15:27 screenshot SHOT rest-answered @242.5
+RESULT rest answers 20 255 @259.8
+10:15:30 screenshot SHOT rest-results @259.8
+STEP rhythm level 1 practice  @261.9
+10:15:34 screenshot SHOT rhythm-levels @263.0
+INFO play to first question took 2028ms rhythm @266.3
+10:15:48 screenshot SHOT rhythm-play @272.3
+10:16:24 screenshot SHOT rhythm-answered @295.7
+RESULT rhythm answers 20 255 @395.2
+10:16:58 screenshot SHOT rhythm-results @395.2
+STEP note level 3 gig bass @397.3
+10:16:59 screenshot SHOT note-bass-levels @397.7
+INFO play to first question took 2034ms note @401.1
+10:17:03 screenshot SHOT note-bass-play @401.5
+10:17:06 screenshot SHOT note-bass-answered @404.2
+RESULT note answers 116 1455 @466.7
+10:17:09 screenshot SHOT note-bass-results @466.7
+STEP sign level 1 practice  @468.8
+10:17:13 screenshot SHOT sign-levels @469.2
+INFO play to first question took 2021ms sign @472.5
+10:17:16 screenshot SHOT sign-play @472.9
+10:17:17 screenshot SHOT sign-answered @475.6
+RESULT sign answers 20 255 @492.4
+10:17:20 screenshot SHOT sign-results @492.4
+STEP phrase level 3 practice  @494.5
+10:17:32 screenshot SHOT phrase-levels @494.9
+INFO play to first question took 2024ms phrase @498.2
+10:17:34 screenshot SHOT phrase-play @498.7
+10:17:35 screenshot SHOT phrase-answered @501.3
+RESULT phrase answers 20 255 @518.2
+10:17:39 screenshot SHOT phrase-results @518.2
+STEP road level 4 practice  @520.3
+10:17:58 screenshot SHOT road-levels @520.6
+INFO play to first question took 1974ms road @523.9
+10:18:01 screenshot SHOT road-play @524.3
+10:18:08 screenshot SHOT road-answered @527.0
+RESULT road answers 20 255 @543.8
+10:18:10 screenshot SHOT road-results @543.8
+STEP hear level 1 practice  @545.9
+10:18:17 screenshot SHOT hear-levels @547.0
+INFO play to first question took 2040ms hear @550.3
+10:18:19 screenshot SHOT hear-play @553.9
+10:18:29 screenshot SHOT hear-answered @568.2
+RESULT hear answers 20 255 @633.7
+10:19:48 screenshot SHOT hear-results @633.7
+STEP read level 4 practice  @635.8
+10:19:55 screenshot SHOT read-levels @636.1
+INFO play to first question took 2025ms read @639.5
+10:19:57 screenshot SHOT read-play @639.9
+10:20:07 screenshot SHOT read-answered @642.6
+RESULT read answers 20 255 @659.5
+10:20:12 screenshot SHOT read-results @659.5
+10:20:14 screenshot SHOT 99-home-end @665.9
+10:20:14 DONE fails 1 errors 0 stalls 1 realTaps 0 jsTaps 502 saved 1360b @667.2
+10:20:35 screenshot zz-settings-in-front
+10:20:44 screenshot zz-resumed
+10:20:46 resume OK: same app process 36261
+10:21:04 screenshot zz-cold-start-again
+10:21:34 finished: done
