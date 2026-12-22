@@ -1,7 +1,7 @@
 BB ROCKSTARS - APPLE APP STORE LISTING PACK
-Version 1.7.0, bundle ID uk.co.adsar.bbrockstars, iPhone only
+Version 1.10.0, bundle ID uk.co.adsar.bbrockstars, iPhone only
 Renamed from BB Rockstars on 20 Dec 2026: new name and logo, and a NEW App Store record (the old BB Rockstars record, bundle ID uk.co.adsar.mbrockstars, was removed at Adam's request; Apple never lets a removed bundle ID be reused).
-Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. All text is within Apple's character limits.
+Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 for 1.6.0 on 20 Dec 2026 for 1.9.0 on 21 Dec 2026 and for 1.10.0 (rock star redesign) on 22 Dec 2026. All text is within Apple's character limits.
 Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > BB Rockstars.
 
 ======================================================================
@@ -35,16 +35,16 @@ AGE RATING (questionnaire): answer None / No to everything
   Made for Kids: leave this off (No). The app suits children, but the Kids category adds extra Apple rules and is hard to leave once chosen. A 4+ rating already lets anyone download it.
 
 ======================================================================
-3. VERSION PAGE  (iOS App > 1.6.0 Prepare for Submission; on an app already live, press + next to "iOS App" to add version 1.6.0)
+3. VERSION PAGE  (iOS App > 1.10.0 Prepare for Submission; on an app already live, press + next to "iOS App" to add version 1.10.0)
 ======================================================================
-PROMOTIONAL TEXT (max 170; this is 160; can be changed at any time without a new review)
-15 quick music theory games for brass band players: notes, valves, pitch, rhythm, the beat, dynamics and reading a real part. No ads, no account, works offline.
+PROMOTIONAL TEXT (max 170; this is 159; can be changed at any time without a new review)
+17 quick music theory games for brass band players: notes, valves, pitch, rhythm, playing a bar, dynamics and reading a real part. No ads, no account, offline.
 
 DESCRIPTION (max 4000; this is about 3,420. App Store Connect refused the ♭ sign here with "invalid characters"; "&" and straight quotes were also taken out to be safe, 20 Dec 2026)
 ----- copy from here -----
 BB Rockstars turns music theory practice into a quick, arcade-style game. It is made for brass band learners: any player who wants to read music faster and more confidently.
 
-15 GAMES IN THREE SECTIONS
+17 GAMES IN THREE SECTIONS
 
 Notes and keys
 • Name That Note: see a note on the stave and pick its name. Treble clef (Bb brass band parts) or bass clef.
@@ -59,6 +59,7 @@ Rhythm and time
 • Time Signatures: count the bar and pick its time signature, simple and compound.
 • Rhythm Ears: listen to a rhythm and pick the one you heard.
 • Find The Beat: tap where each beat of the bar falls in a passage of music, in 2/4, 3/4, 4/4, 5/4, 2/2, 6/8, 9/8 and 12/8, including beats that land in the middle of long notes, on rests and in syncopated rhythms.
+• Tap The Rhythm: read a bar of rhythm, count in with the metronome, then tap it out in time as the clicks carry on. From crotchets and quavers to semiquavers, syncopation and 6/8.
 
 Expression and reading
 • Signs and Symbols: dynamics, hairpins, articulation, tempo words such as Largo and Presto, rall. and accel., and character words such as dolce and maestoso.
@@ -66,6 +67,7 @@ Expression and reading
 • Road Map: repeats, 1st and 2nd time bars, D.C. al Fine and D.S. al Coda. Work out how many bars you really play.
 • Hear It: listen and tell staccato from legato, louder from quieter, faster from slower, and spot the accent.
 • Read The Part: a real two-bar part with questions on the speed, volume, notes, rhythm and markings, just like checking your music before you play.
+• Play The Bar: pick your instrument, count in with the metronome (you hear your first note too), then play a bar of music. The microphone checks every note is in time and the right pitch, and tells you which ones to fix.
 
 PLAY YOUR WAY
 • Four or five levels in every game, from first steps to double sharps and flats.
@@ -78,13 +80,13 @@ SEE WHAT TO WORK ON
 At the end of each round BB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
 
 LEVEL UP
-Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick your avatar and track your personal best on every level.
+Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick one of ten rock star looks and track your personal best on every level.
 
 SIMPLE AND PRIVATE
 • No adverts, no in-app purchases, no account.
 • Works offline.
 • Your progress stays on your iPhone. Nothing is collected or sent anywhere.
-• The microphone is used only by Play The Note, while you play, to hear which note it is. Nothing is recorded.
+• The microphone is used only by Play The Note and Play The Bar, while you play, to hear which note it is. Nothing is recorded.
 
 ----- to here -----
 
@@ -101,25 +103,19 @@ Pick the folder that matches the size box you are uploading into (each box only 
   "iPhone 6.9-inch Display" box: screenshots/iphone-6.9-captioned/ (1320 x 2868). If refused, use iphone-6.7-captioned/ (1290 x 2796).
   "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
   Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.
-The files are numbered in the suggested order (the first three show in search results). All ten fit (Apple allows 10):
- 01 home               15 music games for brass band players
- 02 play-the-note      New: play the note, the mic checks it
- 03 find-the-beat      New: tap where the beats fall
- 04 name-that-note     Name the note against the clock
- 05 valve-rush         Valve Rush: press the right fingering
- 06 signs-symbols      Dynamics, tempo and Italian terms
- 07 road-map           Repeats, D.C. and D.S. al Coda
- 08 read-the-part      Read a real part before you play it
- 09 results            See exactly what to work on next
- 10 trombone-slide     Trombone? Pick the slide position
+1.10.0 (22 Dec 2026): the pictures are in listing-1.10.0/apple/iphone-6.9, -6.5 and -6.3, numbered in order (made by play-listing-tools/shots_1100.cjs + make_1100.cjs). The older folders above show the old design.
 iPad screenshots are not needed: the app is set to iPhone only (it still runs on iPads in iPhone mode).
 App preview video: optional, none.
 
 APP ICON: no upload needed; it comes from the build. A copy is in graphics/app-store-icon-1024.png (1024 x 1024, no transparency).
 
 WHAT'S NEW IN THIS VERSION (max 4000; only for an update, not the first release)
-(first release of BB Rockstars: not needed)
-Was, for 1.6.0: Two new games. Play The Note: pick your instrument and play the note you see, and the microphone checks it. Find The Beat: tap where the beats of the bar fall, in simple and compound time.
+A whole new look, and two new games.
+Meet the rock star: a new icon and a brighter design, with a star who cheers you on and tells you how you did, bigger buttons, clearer game tiles, ten rock star looks to choose from, and stars at the end of each round.
+Tap The Rhythm: read a bar, count in with the metronome and tap it out in time.
+Play The Bar: count in, play a bar of music, and the microphone checks your rhythm and notes.
+Your scores, coins and levels are all kept.
+(1.7.0 was the first release of BB Rockstars. 1.8.0 and 1.9.0 were never released on iPhone.)
 
 BUILD: pick the build that GitHub Actions uploaded (it appears about 10-30 minutes after the upload, once Apple has processed it).
 Export compliance: already answered in the app (ITSAppUsesNonExemptEncryption = NO), so Apple won't ask.
@@ -129,7 +125,7 @@ Sign-in required: No
 Contact: your name, phone number and email (only Apple sees these)
 Notes:
 ----- copy from here -----
-BB Rockstars is a self-contained music theory game for brass band learners (UK). All 15 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for Rhythm Ears, Hear It and Play The Note), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent. Play The Note (Notes & keys tab) asks for the microphone; it listens live while the player plays a note on their instrument and checks the pitch on the device. No audio is recorded, stored or sent. To try it without an instrument, sing or whistle the note, or tap Hear it and let the microphone pick up the speaker; Skip moves on. Find The Beat (Rhythm & time tab) needs no permissions.
+BB Rockstars is a self-contained music theory game for brass band learners (UK). All 17 games are built into the app and run offline; it does not load a website, has no account or sign-in, no ads, no in-app purchases, and sends no data anywhere. Progress is stored only on the device. To try it: the app opens straight on the home screen (the player starts as "Rockstar"; tap the name to change it if you like). The games are in three tabs: Notes & keys, Rhythm & time, Expression & reading. Tap a game (e.g. Valve Rush), choose an instrument or clef where offered, pick any level (all levels are open), choose Practice (20 questions, no clock) or Gig (60-second round, 90 seconds for the listening and playing games), then tap PLAY LEVEL. Results show at the end. The listening games (Rhythm Ears and Hear It) play sound even when the phone is on silent. Play The Note (Notes & keys tab) asks for the microphone; it listens live while the player plays a note on their instrument and checks the pitch on the device. No audio is recorded, stored or sent. To try it without an instrument, sing or whistle the note, or tap Hear it and let the microphone pick up the speaker; Skip moves on. Play The Bar (Expression & reading tab) also uses the microphone: tap Start, a bar of metronome ticks counts in with the first note, then the player plays the written bar and each note is checked for timing and pitch on the device; Hear it plays the bar and Skip moves on. Find The Beat and Tap The Rhythm (Rhythm & time tab) need no permissions; Tap The Rhythm taps a pad in time with a metronome.
 ----- to here -----
 
 VERSION RELEASE: "Manually release this version" lets you choose the day; "Automatically release" puts it live as soon as it's approved.

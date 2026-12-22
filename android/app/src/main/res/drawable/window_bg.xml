@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Shows behind the status bar on phones whose WebView can't draw there (before version 140): green, like the home header (1.10.0). -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><shape><solid android:color="#eef1ef" /></shape></item>
-    <item android:gravity="top" android:height="96dp"><shape><solid android:color="@color/icon_green" /></shape></item>
-</layer-list>

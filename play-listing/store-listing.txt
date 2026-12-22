@@ -1,7 +1,7 @@
 BB ROCKSTARS - GOOGLE PLAY LISTING PACK
-Version 1.7.0 (versionCode 18), package uk.co.adsar.mbrockstars (Play never lets the package name change, so it keeps "mb"; users never see it)
+Version 1.10.0 (versionCode 21), package uk.co.adsar.mbrockstars (Play never lets the package name change, so it keeps "mb"; users never see it)
 Renamed from BB Rockstars on 20 Dec 2026: new name and logo.
-Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
+Redesigned with the rock star icon for 1.10.0 on 22 Dec 2026: pictures are in listing-1.10.0/play/. Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
 
 ======================================================================
 1. MAIN STORE LISTING  (Grow users > Store presence > Main store listing)
@@ -53,7 +53,7 @@ SEE WHAT TO WORK ON
 At the end of each round BB Rockstars shows your score, accuracy and speed, then lists exactly what to practise next: your weakest topics, the answers you mixed up, and the ones you got right but slowly.
 
 LEVEL UP
-Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick your avatar and track your personal best on every level.
+Earn coins and XP every game and climb the ranks from Busker to Brass Immortal. Pick one of ten rock star looks and track your personal best on every level.
 
 SIMPLE AND PRIVATE
 • No adverts, no in-app purchases, no account.
@@ -129,7 +129,7 @@ Target SDK: 37 (meets Google Play's current target API requirement). Min SDK: 26
 
 RELEASE NOTES (max 500 per language; en-GB):
 <en-GB>
-New game: Play The Bar. Count in with the metronome, play a bar of music, and the microphone checks your rhythm and notes. Also new: Tap The Rhythm, and the BB Rockstars title now fits on one line.
+A whole new look! BB Rockstars has a new rock star icon and a brighter design: a star who cheers you on and tells you how you did, bigger buttons, clearer game tiles, ten rock star looks to choose from, and stars at the end of each round. Your scores, coins and levels are all kept.
 </en-GB>
 (If this is the app's first release on Play, use this instead:
 <en-GB>
