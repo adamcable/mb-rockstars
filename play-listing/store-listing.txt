@@ -1,7 +1,7 @@
 BB ROCKSTARS - GOOGLE PLAY LISTING PACK
-Version 1.10.0 (versionCode 21), package uk.co.adsar.mbrockstars (Play never lets the package name change, so it keeps "mb"; users never see it)
+Version 1.10.2 (versionCode 23), package uk.co.adsar.mbrockstars (Play never lets the package name change, so it keeps "mb"; users never see it)
 Renamed from BB Rockstars on 20 Dec 2026: new name and logo.
-Redesigned with the rock star icon for 1.10.0 on 22 Dec 2026: pictures are in listing-1.10.0/play/. Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
+Redesigned with the rock star icon for 1.10.0 on 22 Dec 2026: pictures are in listing-1.10.0/play/ (Read The Part retaken for 1.10.2: listing-1.10.2/play/). Prepared 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 and for 1.6.0 on 20 Dec 2026. Character counts are within Google Play's limits.
 
 ======================================================================
 1. MAIN STORE LISTING  (Grow users > Store presence > Main store listing)

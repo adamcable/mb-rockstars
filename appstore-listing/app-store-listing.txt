@@ -1,5 +1,5 @@
 BB ROCKSTARS - APPLE APP STORE LISTING PACK
-Version 1.10.0, bundle ID uk.co.adsar.bbrockstars, iPhone only
+Version 1.10.2, bundle ID uk.co.adsar.bbrockstars, iPhone only
 Renamed from BB Rockstars on 20 Dec 2026: new name and logo, and a NEW App Store record (the old BB Rockstars record, bundle ID uk.co.adsar.mbrockstars, was removed at Adam's request; Apple never lets a removed bundle ID be reused).
 Prepared by Claude, 12 Dec 2026, updated for 1.5.3 on 18 Dec 2026 for 1.6.0 on 20 Dec 2026 for 1.9.0 on 21 Dec 2026 and for 1.10.0 (rock star redesign) on 22 Dec 2026. All text is within Apple's character limits.
 Everything goes into App Store Connect (appstoreconnect.apple.com) > Apps > BB Rockstars.
@@ -104,6 +104,7 @@ Pick the folder that matches the size box you are uploading into (each box only 
   "iPhone 6.5-inch Display" box: screenshots/iphone-6.5-captioned/ (1284 x 2778). If refused, use iphone-6.5-old-captioned/ (1242 x 2688).
   Each set also comes as -plain (no headlines). One set in the 6.9-inch box is enough; App Store Connect scales it for smaller iPhones.
 1.10.0 (22 Dec 2026): the pictures are in listing-1.10.0/apple/iphone-6.9, -6.5 and -6.3, numbered in order (made by play-listing-tools/shots_1100.cjs + make_1100.cjs). The older folders above show the old design.
+1.10.2 (22 Dec 2026): Read The Part and Road Map retaken, in listing-1.10.2/apple (shots_1102.cjs + make_1102.cjs).
 iPad screenshots are not needed: the app is set to iPhone only (it still runs on iPads in iPhone mode).
 App preview video: optional, none.
 
