@@ -1,0 +1,95 @@
+2026-12-22 10:33:19.845 App[9845:33011] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Data/Application/EA333188-8D50-4FAE-98AC-90F1FE6AD891/Library/Cookies/uk.co.adsar.bbrockstars.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  To Native ->  App addListener 42456795
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+⚡️  WebView loaded
+⚡️  [log] - AUTOTEST SHOT 01-launch @4.0
+⚡️  [log] - AUTOTEST INFO games on home: 5 @5.3
+⚡️  [log] - AUTOTEST TAP 66 180 avatar @5.3
+⚡️  [log] - AUTOTEST MODE javascript clicks (no real touch arrived) @15.4
+⚡️  [log] - AUTOTEST TYPE Reviewer @15.5
+⚡️  [log] - AUTOTEST INFO typing did not arrive, setting the name from JavaScript @21.6
+⚡️  [log] - AUTOTEST SHOT 02-rename @21.6
+⚡️  [log] - AUTOTEST INFO name box focused: true @22.9
+⚡️  [log] - AUTOTEST SHOT 03-home @23.3
+⚡️  [log] - AUTOTEST INFO nowrap uiHTML @24.6
+⚡️  [log] - AUTOTEST INFO nowrap results @24.6
+⚡️  [log] - AUTOTEST INFO nowrap save @24.6
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @24.6
+⚡️  [log] - AUTOTEST SHOT time-levels @24.7
+⚡️  [log] - AUTOTEST SLOWFN audio-resume 132ms @26.3
+⚡️  [log] - AUTOTEST INFO play to first question took 2368ms time @28.4
+⚡️  [log] - AUTOTEST SHOT time-play @28.8
+⚡️  [log] - AUTOTEST SHOT time-answered @31.5
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @48.3
+⚡️  [log] - AUTOTEST SHOT time-results @48.3
+⚡️  [log] - AUTOTEST SLOWFN showHome 150ms @50.1
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @50.1
+⚡️  [log] - AUTOTEST SHOT time-levels @50.1
+⚡️  [log] - AUTOTEST INFO play to first question took 2035ms time @53.5
+⚡️  [log] - AUTOTEST SHOT time-play @53.9
+⚡️  [log] - AUTOTEST SHOT time-answered @56.6
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @73.4
+⚡️  [log] - AUTOTEST SHOT time-results @73.4
+⚡️  [log] - AUTOTEST STEP key level 1 practice  @75.2
+⚡️  [log] - AUTOTEST SLOWFN showHome 248ms @75.4
+⚡️  [log] - AUTOTEST SHOT key-levels @75.5
+⚡️  [log] - AUTOTEST FRAMEGAP 10861ms @89.6
+⚡️  [log] - AUTOTEST STALL 10857ms during key_ @89.6
+⚡️  [log] - AUTOTEST SLOWSTART play to first question took 12813ms key @89.6
+⚡️  [log] - AUTOTEST SHOT key-play @90.0
+⚡️  [log] - AUTOTEST SHOT key-answered @92.7
+⚡️  [log] - AUTOTEST FRAMEGAP 11405ms @101.0
+⚡️  [log] - AUTOTEST FRAMEGAP 10830ms @114.7
+⚡️  [log] - AUTOTEST RESULT key answers 20 250 @114.8
+⚡️  [log] - AUTOTEST SHOT key-results @114.8
+⚡️  [log] - AUTOTEST STALL 10623ms during key_ @114.8
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @116.5
+⚡️  [log] - AUTOTEST SHOT time-levels @116.5
+⚡️  [log] - AUTOTEST FRAMEGAP 3414ms @118.2
+⚡️  [log] - AUTOTEST INFO play to first question took 1971ms time @119.8
+⚡️  [log] - AUTOTEST SHOT time-play @120.2
+⚡️  [log] - AUTOTEST SHOT time-answered @123.0
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @139.9
+⚡️  [log] - AUTOTEST SHOT time-results @139.9
+⚡️  [log] - AUTOTEST STEP sign level 1 practice  @141.7
+⚡️  [log] - AUTOTEST SHOT sign-levels @141.7
+⚡️  [log] - AUTOTEST FRAMEGAP 7764ms @153.0
+⚡️  [log] - AUTOTEST SLOWSTART play to first question took 10067ms sign @153.1
+⚡️  [log] - AUTOTEST STALL 7574ms during sign_ @153.1
+⚡️  [log] - AUTOTEST SHOT sign-play @153.5
+⚡️  [log] - AUTOTEST SHOT sign-answered @156.1
+⚡️  [log] - AUTOTEST FRAMEGAP 19416ms @177.4
+⚡️  [log] - AUTOTEST RESULT sign answers 20 250 @177.4
+⚡️  [log] - AUTOTEST SHOT sign-results @177.4
+⚡️  [log] - AUTOTEST STALL 10099ms during sign_ @177.5
+⚡️  [log] - AUTOTEST STEP time level 3 practice  @179.5
+⚡️  [log] - AUTOTEST SHOT time-levels @179.6
+⚡️  [log] - AUTOTEST FRAMEGAP 3044ms @180.5
+⚡️  [log] - AUTOTEST INFO play to first question took 1963ms time @182.8
+⚡️  [log] - AUTOTEST SHOT time-play @183.2
+⚡️  [log] - AUTOTEST SHOT time-answered @185.9
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @202.8
+⚡️  [log] - AUTOTEST SHOT time-results @202.8
+⚡️  [log] - AUTOTEST STEP rest level 1 practice  @204.5
+⚡️  [log] - AUTOTEST SHOT rest-levels @204.6
+⚡️  [log] - AUTOTEST INFO play to first question took 2025ms rest @207.9
+⚡️  [log] - AUTOTEST SHOT rest-play @208.3
+⚡️  [log] - AUTOTEST SHOT rest-answered @211.0
+⚡️  [log] - AUTOTEST RESULT rest answers 20 255 @227.8
+⚡️  [log] - AUTOTEST SHOT rest-results @227.8
+⚡️  [log] - AUTOTEST STEP time level 4 practice  @229.6
+⚡️  [log] - AUTOTEST SHOT time-levels @229.6
+⚡️  [log] - AUTOTEST INFO play to first question took 2019ms time @232.9
+⚡️  [log] - AUTOTEST SHOT time-play @233.3
+⚡️  [log] - AUTOTEST SHOT time-answered @236.0
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @253.0
+⚡️  [log] - AUTOTEST SHOT time-results @253.1
+⚡️  [log] - AUTOTEST SHOT 99-home-end @258.5
+⚡️  [log] - AUTOTEST DONE fails 0 errors 0 stalls 4 realTaps 0 jsTaps 224 saved 673b @259.8
+⚡️  [log] - AUTOTEST STALL 1510ms during time_ @375.2
+⚡️  [log] - AUTOTEST STALL 4505ms during time_ @379.9
+⚡️  [log] - AUTOTEST STALL 1227ms during time_ @387.0
+⚡️  [log] - AUTOTEST FRAMEGAP 33115ms @390.6
+uk.co.adsar.bbrockstars: 9845

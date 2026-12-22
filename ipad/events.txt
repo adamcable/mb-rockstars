@@ -1,0 +1,79 @@
+10:40:34 device iPad Air 11-inch (M3) (iOS-26-2) 567F2D49-AE28-46C8-ADB7-49DA82D9C634, touches via none
+10:46:06 app pid 25932
+START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+10:47:09 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.3
+TYPE Reviewer @16.1
+INFO typing did not arrive, setting the name from JavaScript @22.2
+10:47:32 screenshot SHOT 02-rename @22.2
+INFO name box focused: true @23.5
+10:47:56 screenshot SHOT 03-home @23.9
+INFO nowrap uiHTML @25.2
+INFO nowrap results @25.2
+INFO nowrap save @25.2
+STEP time level 1 practice  @25.2
+10:48:08 screenshot SHOT time-levels @25.7
+SLOWFN audio-resume 113ms @27.4
+INFO play to first question took 2384ms time @29.4
+10:48:15 screenshot SHOT time-play @29.8
+10:48:24 screenshot SHOT time-answered @32.7
+RESULT time answers 20 255 @49.7
+10:48:26 screenshot SHOT time-results @49.7
+STEP time level 1 practice  @51.8
+10:48:29 screenshot SHOT time-levels @52.9
+INFO play to first question took 1966ms time @56.2
+10:49:28 screenshot SHOT time-play @56.6
+10:49:35 screenshot SHOT time-answered @59.3
+RESULT time answers 20 255 @76.1
+10:49:37 screenshot SHOT time-results @76.1
+STEP key level 1 practice  @78.2
+SLOWFN showHome 313ms @78.9
+10:49:39 screenshot SHOT key-levels @80.0
+INFO play to first question took 2032ms key @83.3
+10:49:41 screenshot SHOT key-play @83.8
+10:49:44 screenshot SHOT key-answered @86.4
+RESULT key answers 20 255 @103.4
+10:49:50 screenshot SHOT key-results @103.4
+STEP time level 1 practice  @105.5
+10:49:55 screenshot SHOT time-levels @106.2
+INFO play to first question took 2051ms time @109.6
+10:49:58 screenshot SHOT time-play @110.0
+10:49:59 screenshot SHOT time-answered @112.7
+RESULT time answers 20 255 @129.6
+10:50:01 screenshot SHOT time-results @129.6
+STEP sign level 1 practice  @131.7
+10:50:03 screenshot SHOT sign-levels @132.1
+INFO play to first question took 2027ms sign @135.5
+FRAMEGAP 8231ms @144.1
+10:50:12 STALL 8212ms during sign_ @144.1
+10:50:12 FAIL no new question in sign @144.1
+10:50:17 screenshot SHOT sign-stuck-q @144.1
+STEP time level 3 practice  @145.4
+10:50:20 screenshot SHOT time-levels @145.8
+INFO play to first question took 2029ms time @149.1
+10:50:22 screenshot SHOT time-play @149.5
+10:50:23 screenshot SHOT time-answered @152.3
+RESULT time answers 20 255 @169.3
+10:50:25 screenshot SHOT time-results @169.3
+STEP rest level 1 practice  @171.4
+10:50:26 screenshot SHOT rest-levels @171.9
+INFO play to first question took 1966ms rest @175.2
+10:50:28 screenshot SHOT rest-play @175.6
+10:50:29 screenshot SHOT rest-answered @178.3
+RESULT rest answers 20 255 @195.1
+10:50:31 screenshot SHOT rest-results @195.1
+STEP time level 4 practice  @197.2
+10:50:33 screenshot SHOT time-levels @197.6
+INFO play to first question took 2027ms time @200.9
+10:50:34 screenshot SHOT time-play @201.3
+10:50:47 screenshot SHOT time-answered @204.0
+RESULT time answers 20 255 @220.9
+10:51:03 screenshot SHOT time-results @220.9
+10:51:07 screenshot SHOT 99-home-end @227.1
+10:51:07 DONE fails 1 errors 0 stalls 1 realTaps 0 jsTaps 203 saved 430b @228.4
+10:51:30 screenshot zz-settings-in-front
+10:51:45 screenshot zz-resumed
+10:51:51 resume OK: same app process 25932
+10:52:16 screenshot zz-cold-start-again
+10:52:39 finished: done

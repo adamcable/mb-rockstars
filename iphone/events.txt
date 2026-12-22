@@ -1,0 +1,91 @@
+10:28:12 device iPhone 17 Pro (iOS-26-2) 84580152-07FE-46A4-9F6A-F9B165C1FE69, touches via axe
+10:33:29 app pid 9845
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+10:33:56 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @15.5
+INFO typing did not arrive, setting the name from JavaScript @21.6
+10:34:40 screenshot SHOT 02-rename @21.6
+INFO name box focused: true @22.9
+10:34:54 screenshot SHOT 03-home @23.3
+INFO nowrap uiHTML @24.6
+INFO nowrap results @24.6
+INFO nowrap save @24.6
+STEP time level 1 practice  @24.6
+10:35:23 screenshot SHOT time-levels @24.7
+SLOWFN audio-resume 132ms @26.3
+INFO play to first question took 2368ms time @28.4
+10:35:25 screenshot SHOT time-play @28.8
+10:35:26 screenshot SHOT time-answered @31.5
+RESULT time answers 20 255 @48.3
+10:35:26 screenshot SHOT time-results @48.3
+SLOWFN showHome 150ms @50.1
+STEP time level 1 practice  @50.1
+10:35:58 screenshot SHOT time-levels @50.1
+INFO play to first question took 2035ms time @53.5
+10:35:59 screenshot SHOT time-play @53.9
+10:36:00 screenshot SHOT time-answered @56.6
+RESULT time answers 20 255 @73.4
+10:36:01 screenshot SHOT time-results @73.4
+STEP key level 1 practice  @75.2
+SLOWFN showHome 248ms @75.4
+10:36:03 screenshot SHOT key-levels @75.5
+FRAMEGAP 10861ms @89.6
+10:36:03 STALL 10857ms during key_ @89.6
+10:36:03 SLOWSTART play to first question took 12813ms key @89.6
+10:36:04 screenshot SHOT key-play @90.0
+10:36:09 screenshot SHOT key-answered @92.7
+FRAMEGAP 11405ms @101.0
+FRAMEGAP 10830ms @114.7
+RESULT key answers 20 250 @114.8
+10:36:11 screenshot SHOT key-results @114.8
+10:36:11 STALL 10623ms during key_ @114.8
+STEP time level 1 practice  @116.5
+10:36:12 screenshot SHOT time-levels @116.5
+FRAMEGAP 3414ms @118.2
+INFO play to first question took 1971ms time @119.8
+10:36:16 screenshot SHOT time-play @120.2
+10:36:19 screenshot SHOT time-answered @123.0
+RESULT time answers 20 255 @139.9
+10:36:24 screenshot SHOT time-results @139.9
+STEP sign level 1 practice  @141.7
+10:36:55 screenshot SHOT sign-levels @141.7
+FRAMEGAP 7764ms @153.0
+10:36:55 SLOWSTART play to first question took 10067ms sign @153.1
+10:36:55 STALL 7574ms during sign_ @153.1
+10:36:57 screenshot SHOT sign-play @153.5
+10:36:58 screenshot SHOT sign-answered @156.1
+FRAMEGAP 19416ms @177.4
+RESULT sign answers 20 250 @177.4
+10:37:00 screenshot SHOT sign-results @177.4
+10:37:01 STALL 10099ms during sign_ @177.5
+STEP time level 3 practice  @179.5
+10:37:02 screenshot SHOT time-levels @179.6
+FRAMEGAP 3044ms @180.5
+INFO play to first question took 1963ms time @182.8
+10:37:05 screenshot SHOT time-play @183.2
+10:37:08 screenshot SHOT time-answered @185.9
+RESULT time answers 20 255 @202.8
+10:38:13 screenshot SHOT time-results @202.8
+STEP rest level 1 practice  @204.5
+10:38:47 screenshot SHOT rest-levels @204.6
+INFO play to first question took 2025ms rest @207.9
+10:38:49 screenshot SHOT rest-play @208.3
+10:38:51 screenshot SHOT rest-answered @211.0
+RESULT rest answers 20 255 @227.8
+10:38:52 screenshot SHOT rest-results @227.8
+STEP time level 4 practice  @229.6
+10:38:53 screenshot SHOT time-levels @229.6
+INFO play to first question took 2019ms time @232.9
+10:38:54 screenshot SHOT time-play @233.3
+10:39:14 screenshot SHOT time-answered @236.0
+RESULT time answers 20 255 @253.0
+10:39:15 screenshot SHOT time-results @253.1
+10:39:17 screenshot SHOT 99-home-end @258.5
+10:39:17 DONE fails 0 errors 0 stalls 4 realTaps 0 jsTaps 224 saved 673b @259.8
+10:39:50 screenshot zz-settings-in-front
+10:40:00 screenshot zz-resumed
+10:40:12 resume OK: same app process 9845
+10:40:27 screenshot zz-cold-start-again
+10:40:34 finished: done

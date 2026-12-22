@@ -1,0 +1,80 @@
+2026-12-22 10:46:03.851 App[25932:79397] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/567F2D49-AE28-46C8-ADB7-49DA82D9C634/data/Containers/Data/Application/3A726D5F-019E-485E-8AFA-C191A575F600/Library/Cookies/uk.co.adsar.bbrockstars.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  To Native ->  App addListener 7569087
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+⚡️  WebView loaded
+⚡️  [log] - AUTOTEST SHOT 01-launch @4.0
+⚡️  [log] - AUTOTEST INFO games on home: 5 @5.3
+⚡️  [log] - AUTOTEST TAP 66 138 avatar @5.3
+⚡️  [log] - AUTOTEST MODE javascript clicks (no real touch arrived) @15.3
+⚡️  [log] - AUTOTEST TYPE Reviewer @16.1
+⚡️  [log] - AUTOTEST INFO typing did not arrive, setting the name from JavaScript @22.2
+⚡️  [log] - AUTOTEST SHOT 02-rename @22.2
+⚡️  [log] - AUTOTEST INFO name box focused: true @23.5
+⚡️  [log] - AUTOTEST SHOT 03-home @23.9
+⚡️  [log] - AUTOTEST INFO nowrap uiHTML @25.2
+⚡️  [log] - AUTOTEST INFO nowrap results @25.2
+⚡️  [log] - AUTOTEST INFO nowrap save @25.2
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @25.2
+⚡️  [log] - AUTOTEST SHOT time-levels @25.7
+⚡️  [log] - AUTOTEST SLOWFN audio-resume 113ms @27.4
+⚡️  [log] - AUTOTEST INFO play to first question took 2384ms time @29.4
+⚡️  [log] - AUTOTEST SHOT time-play @29.8
+⚡️  [log] - AUTOTEST SHOT time-answered @32.7
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @49.7
+⚡️  [log] - AUTOTEST SHOT time-results @49.7
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @51.8
+⚡️  [log] - AUTOTEST SHOT time-levels @52.9
+⚡️  [log] - AUTOTEST INFO play to first question took 1966ms time @56.2
+⚡️  [log] - AUTOTEST SHOT time-play @56.6
+⚡️  [log] - AUTOTEST SHOT time-answered @59.3
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @76.1
+⚡️  [log] - AUTOTEST SHOT time-results @76.1
+⚡️  [log] - AUTOTEST STEP key level 1 practice  @78.2
+⚡️  [log] - AUTOTEST SLOWFN showHome 313ms @78.9
+⚡️  [log] - AUTOTEST SHOT key-levels @80.0
+⚡️  [log] - AUTOTEST INFO play to first question took 2032ms key @83.3
+⚡️  [log] - AUTOTEST SHOT key-play @83.8
+⚡️  [log] - AUTOTEST SHOT key-answered @86.4
+⚡️  [log] - AUTOTEST RESULT key answers 20 255 @103.4
+⚡️  [log] - AUTOTEST SHOT key-results @103.4
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @105.5
+⚡️  [log] - AUTOTEST SHOT time-levels @106.2
+⚡️  [log] - AUTOTEST INFO play to first question took 2051ms time @109.6
+⚡️  [log] - AUTOTEST SHOT time-play @110.0
+⚡️  [log] - AUTOTEST SHOT time-answered @112.7
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @129.6
+⚡️  [log] - AUTOTEST SHOT time-results @129.6
+⚡️  [log] - AUTOTEST STEP sign level 1 practice  @131.7
+⚡️  [log] - AUTOTEST SHOT sign-levels @132.1
+⚡️  [log] - AUTOTEST INFO play to first question took 2027ms sign @135.5
+⚡️  [log] - AUTOTEST FRAMEGAP 8231ms @144.1
+⚡️  [log] - AUTOTEST STALL 8212ms during sign_ @144.1
+⚡️  [log] - AUTOTEST FAIL no new question in sign @144.1
+⚡️  [log] - AUTOTEST SHOT sign-stuck-q @144.1
+⚡️  [log] - AUTOTEST STEP time level 3 practice  @145.4
+⚡️  [log] - AUTOTEST SHOT time-levels @145.8
+⚡️  [log] - AUTOTEST INFO play to first question took 2029ms time @149.1
+⚡️  [log] - AUTOTEST SHOT time-play @149.5
+⚡️  [log] - AUTOTEST SHOT time-answered @152.3
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @169.3
+⚡️  [log] - AUTOTEST SHOT time-results @169.3
+⚡️  [log] - AUTOTEST STEP rest level 1 practice  @171.4
+⚡️  [log] - AUTOTEST SHOT rest-levels @171.9
+⚡️  [log] - AUTOTEST INFO play to first question took 1966ms rest @175.2
+⚡️  [log] - AUTOTEST SHOT rest-play @175.6
+⚡️  [log] - AUTOTEST SHOT rest-answered @178.3
+⚡️  [log] - AUTOTEST RESULT rest answers 20 255 @195.1
+⚡️  [log] - AUTOTEST SHOT rest-results @195.1
+⚡️  [log] - AUTOTEST STEP time level 4 practice  @197.2
+⚡️  [log] - AUTOTEST SHOT time-levels @197.6
+⚡️  [log] - AUTOTEST INFO play to first question took 2027ms time @200.9
+⚡️  [log] - AUTOTEST SHOT time-play @201.3
+⚡️  [log] - AUTOTEST SHOT time-answered @204.0
+⚡️  [log] - AUTOTEST RESULT time answers 20 255 @220.9
+⚡️  [log] - AUTOTEST SHOT time-results @220.9
+⚡️  [log] - AUTOTEST SHOT 99-home-end @227.1
+⚡️  [log] - AUTOTEST DONE fails 1 errors 0 stalls 1 realTaps 0 jsTaps 203 saved 430b @228.4
+⚡️  [log] - AUTOTEST FRAMEGAP 10888ms @315.3
+uk.co.adsar.bbrockstars: 25932
