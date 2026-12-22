@@ -1,0 +1,71 @@
+BB Rockstars simulator test, run 6, commit e277b95
+Xcode: Xcode 26.3
+iPhone: iPhone 17 Pro (iOS-26-2)   iPad: iPad Air 11-inch (M3) (iOS-26-2)
+
+== iphone ==
+09:40:06 device iPhone 17 Pro (iOS-26-2) 84580152-07FE-46A4-9F6A-F9B165C1FE69, touches via axe
+INFO games on home: 5 @5.6
+MODE javascript clicks (no real touch arrived) @15.7
+INFO typing did not arrive, setting the name from JavaScript @21.9
+INFO name box focused: true @23.2
+INFO play to first question took 2905ms note @29.8
+RESULT note answers 20 255 @48.6
+INFO play to first question took 1976ms find @54.3
+RESULT find answers 20 255 @74.3
+INFO play to first question took 2029ms valve @80.2
+RESULT valve answers 20 255 @98.9
+INFO play to first question took 2026ms valve @104.7
+RESULT valve answers 20 255 @123.5
+09:55:37 FAIL missing [data-g="length"] game length @125.8
+09:55:38 STALL 15220ms during key_ @144.4
+09:55:38 SLOWSTART play to first question took 17251ms key @144.4
+09:55:38 STALL 14885ms during key_ @159.5
+09:55:39 FAIL no new question in key @189.8
+09:55:40 STALL 30023ms during key_ @189.8
+09:55:40 STALL 10818ms during key_ @200.9
+09:55:40 FAIL missing [data-g="time"] game time @200.9
+09:55:40 FAIL missing [data-g="rest"] game rest @200.9
+09:55:40 FAIL missing [data-g="rhythm"] game rhythm @200.9
+INFO play to first question took 2033ms note @204.6
+RESULT note answers 116 1455 @270.2
+09:55:58 FAIL missing [data-g="sign"] game sign @272.3
+09:55:58 FAIL missing [data-g="phrase"] game phrase @272.3
+09:55:58 FAIL missing [data-g="road"] game road @272.3
+09:55:58 FAIL missing [data-g="hear"] game hear @272.3
+09:55:58 FAIL missing [data-g="read"] game read @272.3
+09:56:01 DONE fails 10 errors 0 stalls 4 realTaps 0 jsTaps 262 saved 570b @277.3
+09:57:32 screenshot zz-resumed
+09:57:50 resume OK: same app process 15922
+09:58:38 finished: done
+
+== ipad ==
+09:58:39 device iPad Air 11-inch (M3) (iOS-26-2) 567F2D49-AE28-46C8-ADB7-49DA82D9C634, touches via none
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.3
+INFO typing did not arrive, setting the name from JavaScript @22.2
+INFO name box focused: true @23.5
+INFO play to first question took 2336ms note @29.2
+RESULT note answers 20 255 @47.9
+INFO play to first question took 2034ms find @53.8
+RESULT find answers 20 255 @73.7
+INFO play to first question took 2034ms valve @80.2
+RESULT valve answers 20 255 @99.0
+INFO play to first question took 2040ms valve @105.1
+RESULT valve answers 20 255 @123.9
+10:10:55 FAIL missing [data-g="length"] game length @126.0
+INFO play to first question took 2028ms key @130.4
+RESULT key answers 20 255 @150.4
+10:11:09 FAIL missing [data-g="time"] game time @152.5
+10:11:09 FAIL missing [data-g="rest"] game rest @152.5
+10:11:09 FAIL missing [data-g="rhythm"] game rhythm @152.5
+INFO play to first question took 2031ms note @156.2
+RESULT note answers 115 1440 @222.0
+10:11:19 FAIL missing [data-g="sign"] game sign @224.1
+10:11:19 FAIL missing [data-g="phrase"] game phrase @224.1
+10:11:19 FAIL missing [data-g="road"] game road @224.1
+10:11:19 FAIL missing [data-g="hear"] game hear @224.1
+10:11:19 FAIL missing [data-g="read"] game read @224.1
+10:11:24 DONE fails 9 errors 0 stalls 0 realTaps 0 jsTaps 286 saved 619b @229.9
+10:12:40 screenshot zz-resumed
+10:13:00 resume OK: same app process 30773
+10:13:48 finished: done

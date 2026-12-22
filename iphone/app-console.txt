@@ -1,0 +1,81 @@
+2026-12-22 09:50:24.544 App[15922:48902] DiskCookieStorage changing policy from 2 to 0, cookie file: file:///Users/runner/Library/Developer/CoreSimulator/Devices/84580152-07FE-46A4-9F6A-F9B165C1FE69/data/Containers/Data/Application/E1861FB4-24DF-4615-85F8-956D7F5837FA/Library/Cookies/uk.co.adsar.bbrockstars.binarycookies
+⚡️  Loading app at capacitor://localhost...
+SplashScreen.hideSplash: SplashScreen was automatically hidden after default timeout. You should call `SplashScreen.hide()` as soon as your web app is loaded (or increase the timeout). Read more at https://capacitorjs.com/docs/apis/splash-screen#hiding-the-splash-screen
+⚡️  To Native ->  App addListener 518969
+⚡️  [log] - AUTOTEST START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+⚡️  WebView loaded
+⚡️  [log] - AUTOTEST SHOT 01-launch @4.0
+⚡️  [log] - AUTOTEST INFO games on home: 5 @5.6
+⚡️  [log] - AUTOTEST TAP 66 180 avatar @5.6
+⚡️  [log] - AUTOTEST MODE javascript clicks (no real touch arrived) @15.7
+⚡️  [log] - AUTOTEST TYPE Reviewer @15.8
+⚡️  [log] - AUTOTEST INFO typing did not arrive, setting the name from JavaScript @21.9
+⚡️  [log] - AUTOTEST SHOT 02-rename @21.9
+⚡️  [log] - AUTOTEST INFO name box focused: true @23.2
+⚡️  [log] - AUTOTEST SHOT 03-home @23.6
+⚡️  [log] - AUTOTEST STEP note level 1 practice  @25.0
+⚡️  [log] - AUTOTEST SHOT note-levels @25.6
+⚡️  [log] - AUTOTEST INFO play to first question took 2905ms note @29.8
+⚡️  [log] - AUTOTEST SHOT note-play @30.2
+⚡️  [log] - AUTOTEST SHOT note-answered @32.9
+⚡️  [log] - AUTOTEST RESULT note answers 20 255 @48.6
+⚡️  [log] - AUTOTEST SHOT note-results @48.6
+⚡️  [log] - AUTOTEST STEP find level 2 practice  @50.7
+⚡️  [log] - AUTOTEST SHOT find-levels @51.1
+⚡️  [log] - AUTOTEST INFO play to first question took 1976ms find @54.3
+⚡️  [log] - AUTOTEST SHOT find-play @54.8
+⚡️  [log] - AUTOTEST SHOT find-answered @57.4
+⚡️  [log] - AUTOTEST RESULT find answers 20 255 @74.3
+⚡️  [log] - AUTOTEST SHOT find-results @74.3
+⚡️  [log] - AUTOTEST STEP valve level 1 practice v3 @76.4
+⚡️  [log] - AUTOTEST SHOT valve-v3-levels @76.8
+⚡️  [log] - AUTOTEST INFO play to first question took 2029ms valve @80.2
+⚡️  [log] - AUTOTEST SHOT valve-v3-play @80.6
+⚡️  [log] - AUTOTEST SHOT valve-v3-answered @83.2
+⚡️  [log] - AUTOTEST RESULT valve answers 20 255 @98.9
+⚡️  [log] - AUTOTEST SHOT valve-v3-results @98.9
+⚡️  [log] - AUTOTEST STEP valve level 2 practice slide @101.0
+⚡️  [log] - AUTOTEST SHOT valve-slide-levels @101.4
+⚡️  [log] - AUTOTEST INFO play to first question took 2026ms valve @104.7
+⚡️  [log] - AUTOTEST SHOT valve-slide-play @105.1
+⚡️  [log] - AUTOTEST SHOT valve-slide-answered @107.8
+⚡️  [log] - AUTOTEST RESULT valve answers 20 255 @123.5
+⚡️  [log] - AUTOTEST SHOT valve-slide-results @123.6
+⚡️  [log] - AUTOTEST STEP length level 2 practice  @125.8
+⚡️  [log] - AUTOTEST FAIL missing [data-g="length"] game length @125.8
+⚡️  [log] - AUTOTEST STEP key level 1 practice  @125.8
+⚡️  [log] - AUTOTEST SHOT key-levels @125.9
+⚡️  [log] - AUTOTEST STALL 15220ms during key_ @144.4
+⚡️  [log] - AUTOTEST SLOWSTART play to first question took 17251ms key @144.4
+⚡️  [log] - AUTOTEST STALL 14885ms during key_ @159.5
+⚡️  [log] - AUTOTEST FAIL no new question in key @189.8
+⚡️  [log] - AUTOTEST SHOT key-stuck-q @189.8
+⚡️  [log] - AUTOTEST STALL 30023ms during key_ @189.8
+⚡️  [log] - AUTOTEST STALL 10818ms during key_ @200.9
+⚡️  [log] - AUTOTEST STEP time level 1 practice  @200.9
+⚡️  [log] - AUTOTEST FAIL missing [data-g="time"] game time @200.9
+⚡️  [log] - AUTOTEST STEP rest level 1 practice  @200.9
+⚡️  [log] - AUTOTEST FAIL missing [data-g="rest"] game rest @200.9
+⚡️  [log] - AUTOTEST STEP rhythm level 1 practice  @200.9
+⚡️  [log] - AUTOTEST FAIL missing [data-g="rhythm"] game rhythm @200.9
+⚡️  [log] - AUTOTEST STEP note level 3 gig bass @200.9
+⚡️  [log] - AUTOTEST SHOT note-bass-levels @201.3
+⚡️  [log] - AUTOTEST INFO play to first question took 2033ms note @204.6
+⚡️  [log] - AUTOTEST SHOT note-bass-play @205.0
+⚡️  [log] - AUTOTEST SHOT note-bass-answered @207.7
+⚡️  [log] - AUTOTEST RESULT note answers 116 1455 @270.2
+⚡️  [log] - AUTOTEST SHOT note-bass-results @270.2
+⚡️  [log] - AUTOTEST STEP sign level 1 practice  @272.3
+⚡️  [log] - AUTOTEST FAIL missing [data-g="sign"] game sign @272.3
+⚡️  [log] - AUTOTEST STEP phrase level 3 practice  @272.3
+⚡️  [log] - AUTOTEST FAIL missing [data-g="phrase"] game phrase @272.3
+⚡️  [log] - AUTOTEST STEP road level 4 practice  @272.3
+⚡️  [log] - AUTOTEST FAIL missing [data-g="road"] game road @272.3
+⚡️  [log] - AUTOTEST STEP hear level 1 practice  @272.3
+⚡️  [log] - AUTOTEST FAIL missing [data-g="hear"] game hear @272.3
+⚡️  [log] - AUTOTEST STEP read level 4 practice  @272.3
+⚡️  [log] - AUTOTEST FAIL missing [data-g="read"] game read @272.3
+⚡️  [log] - AUTOTEST SHOT 99-home-end @276.0
+⚡️  [log] - AUTOTEST DONE fails 10 errors 0 stalls 4 realTaps 0 jsTaps 262 saved 570b @277.3
+⚡️  [log] - AUTOTEST STALL 2290ms during read_ @367.4
+uk.co.adsar.bbrockstars: 15922

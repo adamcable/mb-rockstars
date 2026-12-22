@@ -1,0 +1,80 @@
+09:40:06 device iPhone 17 Pro (iOS-26-2) 84580152-07FE-46A4-9F6A-F9B165C1FE69, touches via axe
+09:50:21 app pid 15922
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+09:52:37 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.6
+MODE javascript clicks (no real touch arrived) @15.7
+TYPE Reviewer @15.8
+INFO typing did not arrive, setting the name from JavaScript @21.9
+09:53:54 screenshot SHOT 02-rename @21.9
+INFO name box focused: true @23.2
+09:53:56 screenshot SHOT 03-home @23.6
+STEP note level 1 practice  @25.0
+09:53:58 screenshot SHOT note-levels @25.6
+INFO play to first question took 2905ms note @29.8
+09:54:00 screenshot SHOT note-play @30.2
+09:54:04 screenshot SHOT note-answered @32.9
+RESULT note answers 20 255 @48.6
+09:54:21 screenshot SHOT note-results @48.6
+STEP find level 2 practice  @50.7
+09:54:25 screenshot SHOT find-levels @51.1
+INFO play to first question took 1976ms find @54.3
+09:54:43 screenshot SHOT find-play @54.8
+09:55:00 screenshot SHOT find-answered @57.4
+RESULT find answers 20 255 @74.3
+09:55:10 screenshot SHOT find-results @74.3
+STEP valve level 1 practice v3 @76.4
+09:55:15 screenshot SHOT valve-v3-levels @76.8
+INFO play to first question took 2029ms valve @80.2
+09:55:20 screenshot SHOT valve-v3-play @80.6
+09:55:27 screenshot SHOT valve-v3-answered @83.2
+RESULT valve answers 20 255 @98.9
+09:55:29 screenshot SHOT valve-v3-results @98.9
+STEP valve level 2 practice slide @101.0
+09:55:33 screenshot SHOT valve-slide-levels @101.4
+INFO play to first question took 2026ms valve @104.7
+09:55:34 screenshot SHOT valve-slide-play @105.1
+09:55:36 screenshot SHOT valve-slide-answered @107.8
+RESULT valve answers 20 255 @123.5
+09:55:37 screenshot SHOT valve-slide-results @123.6
+STEP length level 2 practice  @125.8
+09:55:37 FAIL missing [data-g="length"] game length @125.8
+STEP key level 1 practice  @125.8
+09:55:38 screenshot SHOT key-levels @125.9
+09:55:38 STALL 15220ms during key_ @144.4
+09:55:38 SLOWSTART play to first question took 17251ms key @144.4
+09:55:38 STALL 14885ms during key_ @159.5
+09:55:39 FAIL no new question in key @189.8
+09:55:40 screenshot SHOT key-stuck-q @189.8
+09:55:40 STALL 30023ms during key_ @189.8
+09:55:40 STALL 10818ms during key_ @200.9
+STEP time level 1 practice  @200.9
+09:55:40 FAIL missing [data-g="time"] game time @200.9
+STEP rest level 1 practice  @200.9
+09:55:40 FAIL missing [data-g="rest"] game rest @200.9
+STEP rhythm level 1 practice  @200.9
+09:55:40 FAIL missing [data-g="rhythm"] game rhythm @200.9
+STEP note level 3 gig bass @200.9
+09:55:41 screenshot SHOT note-bass-levels @201.3
+INFO play to first question took 2033ms note @204.6
+09:55:56 screenshot SHOT note-bass-play @205.0
+09:55:57 screenshot SHOT note-bass-answered @207.7
+RESULT note answers 116 1455 @270.2
+09:55:58 screenshot SHOT note-bass-results @270.2
+STEP sign level 1 practice  @272.3
+09:55:58 FAIL missing [data-g="sign"] game sign @272.3
+STEP phrase level 3 practice  @272.3
+09:55:58 FAIL missing [data-g="phrase"] game phrase @272.3
+STEP road level 4 practice  @272.3
+09:55:58 FAIL missing [data-g="road"] game road @272.3
+STEP hear level 1 practice  @272.3
+09:55:58 FAIL missing [data-g="hear"] game hear @272.3
+STEP read level 4 practice  @272.3
+09:55:58 FAIL missing [data-g="read"] game read @272.3
+09:56:01 screenshot SHOT 99-home-end @276.0
+09:56:01 DONE fails 10 errors 0 stalls 4 realTaps 0 jsTaps 262 saved 570b @277.3
+09:56:36 screenshot zz-settings-in-front
+09:57:32 screenshot zz-resumed
+09:57:50 resume OK: same app process 15922
+09:58:21 screenshot zz-cold-start-again
+09:58:38 finished: done
