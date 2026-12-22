@@ -1,0 +1,94 @@
+BB Rockstars simulator test, run 10, commit 4a5f837
+Xcode: Xcode 26.3
+iPhone: iPhone 17 Pro (iOS-26-2)   iPad: iPad Air 11-inch (M3) (iOS-26-2)
+
+== iphone ==
+10:27:51 device iPhone 17 Pro (iOS-26-2) 84580152-07FE-46A4-9F6A-F9B165C1FE69, touches via axe
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.6
+INFO name box focused: true @22.9
+INFO play to first question took 2216ms note @28.5
+RESULT note answers 20 255 @47.3
+INFO play to first question took 2019ms find @53.1
+RESULT find answers 20 255 @73.0
+10:34:01 STALL 30711ms during valve_v3 @106.0
+INFO play to first question took 3135ms valve @110.8
+10:34:02 STALL 1053ms during valve_v3 @110.8
+RESULT valve answers 20 255 @129.5
+INFO play to first question took 2023ms valve @135.3
+RESULT valve answers 20 255 @154.0
+INFO play to first question took 2029ms length @159.4
+RESULT length answers 20 255 @179.4
+INFO play to first question took 2023ms key @184.6
+RESULT key answers 20 255 @204.6
+INFO play to first question took 2022ms time @209.7
+RESULT time answers 20 255 @229.6
+INFO play to first question took 2020ms rest @234.7
+RESULT rest answers 20 255 @261.1
+10:36:10 STALL 12039ms during rest_ @261.1
+10:36:10 STALL 14795ms during rest_ @276.2
+10:36:15 STALL 9248ms during rest_ @285.7
+INFO play to first question took 2977ms rhythm @290.1
+RESULT rhythm answers 20 255 @417.8
+INFO play to first question took 2022ms note @423.3
+RESULT note answers 117 1470 @489.0
+INFO play to first question took 2372ms sign @494.8
+RESULT sign answers 20 255 @514.7
+INFO play to first question took 2023ms phrase @520.2
+RESULT phrase answers 20 255 @540.2
+INFO play to first question took 2374ms road @545.6
+RESULT road answers 20 255 @565.6
+INFO play to first question took 2389ms hear @571.4
+RESULT hear answers 20 255 @654.6
+INFO play to first question took 2012ms read @660.4
+RESULT read answers 20 255 @680.7
+10:42:59 DONE fails 0 errors 0 stalls 5 realTaps 0 jsTaps 522 saved 1233b @687.4
+10:43:38 screenshot zz-resumed
+10:43:40 resume OK: same app process 7804
+10:44:27 finished: done
+
+== ipad ==
+10:44:29 device iPad Air 11-inch (M3) (iOS-26-2) 567F2D49-AE28-46C8-ADB7-49DA82D9C634, touches via none
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @22.2
+INFO name box focused: true @23.5
+10:53:35 STALL 2149ms during note_ @29.3
+10:53:35 SLOWSTART play to first question took 4268ms note @31.3
+10:53:52 STALL 2214ms during note_ @46.5
+RESULT note answers 20 255 @50.1
+INFO play to first question took 2030ms find @56.0
+10:53:57 STALL 6542ms during find_ @73.6
+RESULT find answers 20 255 @82.6
+10:54:21 STALL 13819ms during valve_v3 @102.5
+10:54:32 FAIL timeout waiting for game to start: valve @112.7
+10:54:36 STALL 9960ms during valve_v3 @112.7
+INFO play to first question took 2029ms valve @118.6
+RESULT valve answers 20 255 @137.3
+INFO play to first question took 2025ms length @142.7
+RESULT length answers 20 255 @162.7
+INFO play to first question took 2027ms key @169.2
+RESULT key answers 20 255 @189.1
+INFO play to first question took 2029ms time @195.3
+RESULT time answers 20 255 @215.2
+INFO play to first question took 2021ms rest @221.3
+RESULT rest answers 20 255 @241.3
+INFO play to first question took 2150ms rhythm @247.6
+RESULT rhythm answers 20 255 @376.3
+INFO play to first question took 2031ms note @382.1
+RESULT note answers 116 1455 @447.9
+INFO play to first question took 2030ms sign @453.7
+RESULT sign answers 20 255 @473.7
+INFO play to first question took 2033ms phrase @479.5
+RESULT phrase answers 20 255 @499.4
+INFO play to first question took 2030ms road @505.6
+RESULT road answers 20 255 @525.6
+INFO play to first question took 2048ms hear @532.1
+RESULT hear answers 20 255 @615.2
+INFO play to first question took 1974ms read @620.6
+RESULT read answers 20 255 @640.6
+11:03:28 DONE fails 1 errors 0 stalls 5 realTaps 0 jsTaps 483 saved 1414b @648.4
+11:04:06 screenshot zz-resumed
+11:04:08 resume OK: same app process 43751
+11:04:57 finished: done
