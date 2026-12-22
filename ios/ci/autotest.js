@@ -149,7 +149,7 @@
     for(const g of ['time','key','sign','rest']) wrap(GAMES[g],'make','make-'+g);
     const AC=window.AudioContext||window.webkitAudioContext; if(AC) for(const k of ['resume','suspend','close','createGain','createOscillator','createBufferSource']) wrap(AC.prototype,k,'audio-'+k);
     let last=performance.now(); const beat=()=>{ const n=performance.now(); if(n-last>1000) LOG('FRAMEGAP',Math.round(n-last)+'ms'); last=n; requestAnimationFrame(beat); }; beat();
-    const plan=[['time',1,'practice'],['time',1,'practice'],['key',1,'practice'],['time',1,'practice'],['sign',1,'practice'],['time',3,'practice'],['rest',1,'practice'],['time',4,'practice']];
+    const plan=[['key',1,'practice'],['sign',1,'practice'],['time',1,'practice'],['key',2,'practice'],['sign',2,'practice'],['time',3,'practice'],['key',4,'practice'],['sign',4,'practice'],['rest',1,'practice'],['key',1,'practice'],['sign',1,'practice']];
     for(const p of plan){ try{ await playGame(...p); }catch(e){ fail('exception in', p[0], e.message); recover(); } }
     // quit in the middle of a game, then the Android-style back path
     try{
