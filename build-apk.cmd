@@ -7,7 +7,7 @@ set "ANDROID_HOME=C:\Users\Adam\Android\sdk"
 copy /y ..\brass-blitz\index.html www\index.html || exit /b 1
 rem Uncomment the next two lines after changing anything in assets\ (logo, splash):
 rem node make_assets.cjs
-rem call npx capacitor-assets generate --android --iconBackgroundColor #1b1b1b --iconBackgroundColorDark #1b1b1b --splashBackgroundColor #1b1b1b --splashBackgroundColorDark #1b1b1b
+rem call npx capacitor-assets generate --android --ios --iconBackgroundColor #38be70 --iconBackgroundColorDark #38be70 --splashBackgroundColor #1b1b1b --splashBackgroundColorDark #1b1b1b
 call npx cap sync android || exit /b 1
 cd android
 call .\gradlew.bat assembleDebug || exit /b 1

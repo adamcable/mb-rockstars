@@ -1,49 +1,22 @@
-// BB Rockstars (renamed from MB Rockstars, 20 Dec 2026).
-// Builds the source images @capacitor/assets turns into Android icons and splash screens.
-const sharp = require('sharp');
-const path = require('path');
-const A = p => path.join(__dirname, 'assets', p);
-const DARK = '#1b1b1b', GREEN = '#38be70', BLUE = '#0099e6';
-
-async function logoDisc(size) {
-  // BB Rockstars logo (20 Dec 2026): green disc with a black cornet, star and "BB", drawn as vector art
-  // in assets/bb-logo/bb-logo.svg. Replaces the Martlesham Brass crest (mb-logo-ink-2048.png) at Adam's request.
-  return sharp(A('bb-logo/bb-logo.svg'), { density: Math.max(72, Math.ceil(72 * size / 1024) + 1) }).resize(size, size).png().toBuffer();
-}
-
-async function splash(file) {
-  const W = 2732, d = 900;
-  const bg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}">
-    <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a2f2c"/><stop offset="1" stop-color="${DARK}"/></radialGradient></defs>
-    <rect width="${W}" height="${W}" fill="url(#g)"/>
-    <circle cx="${W/2}" cy="${W/2 - 150}" r="${d/2 + 40}" fill="none" stroke="${BLUE}" stroke-width="22"/>
-    <text x="${W/2}" y="${W/2 + 640}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="210" fill="#fff">BB <tspan fill="${GREEN}">Rockstars</tspan></text>
-  </svg>`);
-  const disc = await logoDisc(d);
-  await sharp(bg).composite([{ input: disc, left: (W - d) / 2, top: (W - d) / 2 - 150 }]).png().toFile(A(file));
-}
-
-(async () => {
-  const S = 1024;
-  // Full icon (legacy / iOS): dark rounded square, logo disc.
-  const disc = await logoDisc(820);
-  await sharp({ create: { width: S, height: S, channels: 4, background: DARK } })
-    .composite([{ input: disc, left: 102, top: 102 }]).png().toFile(A('icon-only.png'));
-  // Adaptive icon: foreground disc kept inside the 66% safe zone, dark background.
-  const fg = await logoDisc(640);
-  await sharp({ create: { width: S, height: S, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: fg, left: 192, top: 192 }]).png().toFile(A('icon-foreground.png'));
-  await sharp({ create: { width: S, height: S, channels: 4, background: DARK } }).png().toFile(A('icon-background.png'));
-  await splash('splash.png');
-  await splash('splash-dark.png');
-  // Android 12+ launch screen ignores splash.png and shows windowSplashScreenAnimatedIcon at 288dp
-  // (1152px on xxxhdpi). ic_launcher_foreground is only 192px there, so it looked blurry; this is a
-  // full-size icon instead (12 Dec 2026). Content must sit inside the central 192dp circle (2/3 width).
-  // No blue ring here (Adam asked to remove it, 12 Dec 2026): just the logo disc, a little inside the circle.
-  const C = 1152, dd = 750;
-  const nodpi = path.join(__dirname, 'android', 'app', 'src', 'main', 'res', 'drawable-nodpi');
-  require('fs').mkdirSync(nodpi, { recursive: true });
-  await sharp({ create: { width: C, height: C, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).composite([{ input: await logoDisc(dd), left: (C - dd) / 2, top: (C - dd) / 2 }])
-    .png().toFile(path.join(nodpi, 'splash_icon.png'));
-  console.log('assets done');
-})().catch(e => { console.error(e); process.exit(1); });
+// BB Rockstars 1.10 (22 Dec 2026): the rock star icon (assets/bb-logo/bb-rockstar.svg) as the source images for @capacitor/assets,
+// plus the Android 12+ launch icon. Flat colours. Older artwork: bb-logo.svg and make_assets.cjs.bak-20261222.
+const sharp=require('sharp'),fs=require('fs'),path=require('path');
+const GREEN='#38be70',DARK='#1b1b1b';
+const SRC=fs.readFileSync(path.join(__dirname,'assets/bb-logo/bb-rockstar.svg'),'utf8');
+const art=SRC.replace(/^<svg[^>]*>/,'').replace(/<rect width="1024" height="1024"[^>]*>/,'').replace('</svg>','');
+const svg=(bg,a)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">${bg?`<rect width="1024" height="1024" fill="${bg}"/>`:''}${a}</svg>`;
+const O=path.join(__dirname,'assets');fs.mkdirSync(O,{recursive:true});const o=f=>path.join(O,f);
+const star=s=>sharp(Buffer.from(svg(null,art)),{density:Math.ceil(72*s/1024)+1}).resize(s,s).png().toBuffer();
+const on=async(W,bg,s,dy,f,extra)=>{const c=[{input:await star(s),left:Math.round((W-s)/2),top:Math.round((W-s)/2+dy)}];if(extra)c.push({input:Buffer.from(extra)});
+ let i=sharp({create:{width:W,height:W,channels:4,background:bg}}).composite(c);if(f==='icon-only.png')i=sharp(await i.png().toBuffer()).removeAlpha();await i.png().toFile(o(f));};
+(async()=>{
+ const clear={r:0,g:0,b:0,alpha:0};
+ await on(1024,GREEN,1024,0,'icon-only.png');
+ await on(1024,clear,1000,0,'icon-foreground.png'); // ic_launcher.xml insets the picture to the visible 72 of 108dp, so draw it full size
+ await sharp({create:{width:1024,height:1024,channels:4,background:GREEN}}).png().toFile(o('icon-background.png'));
+ const W=2732,t=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${W}"><text x="${W/2}" y="${W/2+540}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="900" font-size="150" fill="#fff">BB <tspan fill="${GREEN}">Rockstars</tspan></text></svg>`;
+ await on(W,DARK,1050,-150,'splash.png',t);fs.copyFileSync(o('splash.png'),o('splash-dark.png'));
+ await on(1152,clear,790,0,'splash_icon.png'); // Android 12+ launch icon, inside the middle 2/3 circle
+ const nodpi=path.join(__dirname,'android/app/src/main/res/drawable-nodpi');fs.mkdirSync(nodpi,{recursive:true});fs.renameSync(o('splash_icon.png'),path.join(nodpi,'splash_icon.png'));
+ console.log('assets done');
+})().catch(e=>{console.error(e);process.exit(1);});
