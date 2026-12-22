@@ -1,0 +1,101 @@
+11:48:52 device iPad Air 11-inch (M4) (iOS-26-5) BB674A5A-607E-47FD-9BFA-9830B6BE4534, touches via none
+11:52:39 app pid 
+START Mozilla/5.0_(iPad;_CPU_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 375x667 dpr 2 @0.0
+11:53:24 noshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @16.2
+INFO typing did not arrive, setting the name from JavaScript @22.2
+11:53:44 noshot SHOT 02-rename @22.2
+INFO name box focused: true @23.5
+11:53:52 noshot SHOT 03-home @23.9
+INFO nowrap uiHTML @25.2
+INFO nowrap results @25.2
+INFO nowrap save @25.2
+STEP key level 1 practice  @25.2
+11:53:52 noshot SHOT key-levels @25.7
+INFO play to first question took 3112ms key @30.1
+11:53:52 noshot SHOT key-play @30.5
+11:54:37 noshot SHOT key-answered @33.2
+RESULT key answers 20 255 @50.3
+11:54:37 noshot SHOT key-results @50.3
+STEP sign level 1 practice  @52.7
+11:54:37 noshot SHOT sign-levels @53.2
+INFO play to first question took 2127ms sign @56.6
+11:54:37 noshot SHOT sign-play @57.1
+11:54:37 noshot SHOT sign-answered @59.8
+RESULT sign answers 20 255 @76.8
+11:54:45 noshot SHOT sign-results @76.8
+STEP time level 1 practice  @79.0
+11:54:45 noshot SHOT time-levels @80.1
+INFO play to first question took 2033ms time @83.4
+11:54:45 noshot SHOT time-play @83.9
+11:54:54 noshot SHOT time-answered @86.6
+RESULT time answers 20 255 @103.6
+11:55:06 noshot SHOT time-results @103.6
+STEP key level 2 practice  @105.7
+SLOWFN showHome 107ms ended_11:55:06 @106.2
+11:55:08 noshot SHOT key-levels @106.5
+INFO play to first question took 2017ms key @109.9
+11:55:13 noshot SHOT key-play @110.3
+11:55:13 noshot SHOT key-answered @113.0
+RESULT key answers 20 255 @130.0
+11:55:31 noshot SHOT key-results @130.0
+STEP sign level 2 practice  @132.2
+11:55:33 noshot SHOT sign-levels @132.2
+INFO play to first question took 2367ms sign @135.9
+11:55:37 noshot SHOT sign-play @136.3
+11:55:40 noshot SHOT sign-answered @139.0
+RESULT sign answers 20 255 @156.0
+11:55:56 noshot SHOT sign-results @156.0
+STEP time level 3 practice  @158.1
+11:55:59 noshot SHOT time-levels @158.5
+FRAMEGAP 11282ms ended_11:56:02 @161.7
+INFO play to first question took 2022ms time @161.8
+11:56:03 noshot SHOT time-play @162.2
+11:56:05 noshot SHOT time-answered @165.0
+RESULT time answers 20 255 @182.0
+11:56:25 noshot SHOT time-results @182.0
+STEP key level 4 practice  @184.1
+11:56:26 noshot SHOT key-levels @184.8
+INFO play to first question took 2016ms key @188.1
+11:56:31 noshot SHOT key-play @188.5
+FRAMEGAP 2665ms ended_11:56:31 @191.2
+11:56:32 noshot SHOT key-answered @191.3
+RESULT key answers 20 255 @208.3
+11:56:48 noshot SHOT key-results @208.3
+STEP sign level 4 practice  @210.4
+11:56:51 noshot SHOT sign-levels @210.4
+INFO play to first question took 2368ms sign @214.1
+11:56:58 noshot SHOT sign-play @214.5
+11:56:58 noshot SHOT sign-answered @217.2
+RESULT sign answers 20 255 @234.3
+11:57:14 noshot SHOT sign-results @234.3
+STEP rest level 1 practice  @236.4
+11:57:18 noshot SHOT rest-levels @237.1
+INFO play to first question took 2016ms rest @240.4
+11:57:21 noshot SHOT rest-play @240.8
+11:57:24 noshot SHOT rest-answered @243.5
+RESULT rest answers 20 255 @260.6
+11:57:41 noshot SHOT rest-results @260.6
+STEP key level 1 practice  @262.7
+11:57:44 noshot SHOT key-levels @263.4
+INFO play to first question took 2029ms key @266.7
+11:57:48 noshot SHOT key-play @267.2
+11:57:52 noshot SHOT key-answered @269.9
+RESULT key answers 20 255 @286.9
+11:58:08 noshot SHOT key-results @286.9
+STEP sign level 1 practice  @289.0
+11:58:10 noshot SHOT sign-levels @289.7
+INFO play to first question took 2016ms sign @293.0
+11:58:14 noshot SHOT sign-play @293.5
+11:58:17 noshot SHOT sign-answered @296.2
+RESULT sign answers 20 255 @313.2
+11:58:34 noshot SHOT sign-results @313.2
+11:58:42 noshot SHOT 99-home-end @319.3
+11:58:42 DONE fails 0 errors 0 stalls 0 realTaps 0 jsTaps 307 saved 1059b @320.6
+11:58:56 screenshot zz-settings-in-front
+11:59:07 screenshot zz-resumed
+11:59:10 INFO after resume the app process is '25290' (was )
+11:59:29 screenshot zz-cold-start-again
+11:59:36 finished: done

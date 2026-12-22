@@ -1,0 +1,76 @@
+BB Rockstars simulator test, run 12, commit a012846
+Xcode: Xcode 26.6
+iPhone: iPhone 17 Pro (iOS-26-5)   iPad: iPad Air 11-inch (M4) (iOS-26-5)
+
+== iphone ==
+11:38:07 device iPhone 17 Pro (iOS-26-5) 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, touches via axe
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @21.5
+INFO name box focused: true @22.8
+INFO nowrap uiHTML @24.6
+INFO nowrap results @24.6
+INFO nowrap save @24.6
+INFO play to first question took 2501ms key @28.5
+RESULT key answers 20 255 @48.7
+INFO play to first question took 2370ms sign @54.2
+RESULT sign answers 20 255 @74.4
+INFO play to first question took 2027ms time @79.9
+RESULT time answers 20 255 @100.0
+INFO play to first question took 2016ms key @105.1
+RESULT key answers 20 255 @125.3
+INFO play to first question took 2369ms sign @130.8
+RESULT sign answers 20 255 @150.9
+INFO play to first question took 2018ms time @156.4
+RESULT time answers 20 255 @176.6
+INFO play to first question took 2016ms key @181.6
+RESULT key answers 20 255 @201.8
+11:45:53 SLOWSTART play to first question took 6009ms sign @210.9
+11:45:53 STALL 3464ms during sign_ @210.9
+RESULT sign answers 20 250 @231.1
+INFO play to first question took 2015ms rest @236.6
+RESULT rest answers 20 255 @256.7
+INFO play to first question took 2015ms key @261.8
+RESULT key answers 20 255 @282.0
+INFO play to first question took 2367ms sign @287.5
+RESULT sign answers 20 255 @307.6
+11:47:50 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 307 saved 1017b @314.7
+11:48:22 screenshot zz-resumed
+11:48:23 INFO after resume the app process is '6556' (was )
+11:48:49 finished: done
+
+== ipad ==
+11:48:52 device iPad Air 11-inch (M4) (iOS-26-5) BB674A5A-607E-47FD-9BFA-9830B6BE4534, touches via none
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+INFO typing did not arrive, setting the name from JavaScript @22.2
+INFO name box focused: true @23.5
+INFO nowrap uiHTML @25.2
+INFO nowrap results @25.2
+INFO nowrap save @25.2
+INFO play to first question took 3112ms key @30.1
+RESULT key answers 20 255 @50.3
+INFO play to first question took 2127ms sign @56.6
+RESULT sign answers 20 255 @76.8
+INFO play to first question took 2033ms time @83.4
+RESULT time answers 20 255 @103.6
+INFO play to first question took 2017ms key @109.9
+RESULT key answers 20 255 @130.0
+INFO play to first question took 2367ms sign @135.9
+RESULT sign answers 20 255 @156.0
+INFO play to first question took 2022ms time @161.8
+RESULT time answers 20 255 @182.0
+INFO play to first question took 2016ms key @188.1
+RESULT key answers 20 255 @208.3
+INFO play to first question took 2368ms sign @214.1
+RESULT sign answers 20 255 @234.3
+INFO play to first question took 2016ms rest @240.4
+RESULT rest answers 20 255 @260.6
+INFO play to first question took 2029ms key @266.7
+RESULT key answers 20 255 @286.9
+INFO play to first question took 2016ms sign @293.0
+RESULT sign answers 20 255 @313.2
+11:58:42 DONE fails 0 errors 0 stalls 0 realTaps 0 jsTaps 307 saved 1059b @320.6
+11:59:07 screenshot zz-resumed
+11:59:10 INFO after resume the app process is '25290' (was )
+11:59:36 finished: done

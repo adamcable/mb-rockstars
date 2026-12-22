@@ -1,0 +1,105 @@
+11:38:07 device iPhone 17 Pro (iOS-26-5) 8060E8D6-ADAF-40E7-B4A5-AB3667C76B6F, touches via axe
+11:42:15 app pid 
+START Mozilla/5.0_(iPhone;_CPU_iPhone_OS_18_7_like_Mac_OS_X)_AppleWebKit/605.1.15_(KHTML,_like_Gecko)_Mobile/15E148 402x874 dpr 3 @0.0
+11:42:29 screenshot SHOT 01-launch @4.0
+INFO games on home: 5 @5.3
+MODE javascript clicks (no real touch arrived) @15.4
+TYPE Reviewer @15.5
+INFO typing did not arrive, setting the name from JavaScript @21.5
+11:43:12 screenshot SHOT 02-rename @21.5
+INFO name box focused: true @22.8
+11:43:25 screenshot SHOT 03-home @23.3
+INFO nowrap uiHTML @24.6
+INFO nowrap results @24.6
+INFO nowrap save @24.6
+STEP key level 1 practice  @24.6
+11:43:36 screenshot SHOT key-levels @24.6
+INFO play to first question took 2501ms key @28.5
+11:43:48 screenshot SHOT key-play @28.9
+11:44:00 screenshot SHOT key-answered @31.6
+RESULT key answers 20 255 @48.7
+11:44:16 screenshot SHOT key-results @48.7
+SLOWFN showHome 158ms ended_11:43:11 @50.5
+STEP sign level 1 practice  @50.5
+11:44:19 screenshot SHOT sign-levels @50.6
+INFO play to first question took 2370ms sign @54.2
+11:44:21 screenshot SHOT sign-play @54.7
+11:44:22 screenshot SHOT sign-answered @57.4
+RESULT sign answers 20 255 @74.4
+11:44:22 screenshot SHOT sign-results @74.4
+STEP time level 1 practice  @76.5
+11:44:23 screenshot SHOT time-levels @76.5
+INFO play to first question took 2027ms time @79.9
+11:44:24 screenshot SHOT time-play @80.3
+11:44:24 screenshot SHOT time-answered @83.0
+RESULT time answers 20 255 @100.0
+11:44:25 screenshot SHOT time-results @100.0
+STEP key level 2 practice  @101.8
+11:44:25 screenshot SHOT key-levels @101.8
+INFO play to first question took 2016ms key @105.1
+11:44:35 screenshot SHOT key-play @105.6
+11:44:36 screenshot SHOT key-answered @108.3
+RESULT key answers 20 255 @125.3
+11:44:36 screenshot SHOT key-results @125.3
+STEP sign level 2 practice  @127.1
+11:44:37 screenshot SHOT sign-levels @127.1
+INFO play to first question took 2369ms sign @130.8
+11:44:38 screenshot SHOT sign-play @131.2
+FRAMEGAP 4939ms ended_11:44:33 @132.0
+11:44:40 screenshot SHOT sign-answered @133.9
+FRAMEGAP 5579ms ended_11:44:52 @150.9
+RESULT sign answers 20 255 @150.9
+11:44:53 screenshot SHOT sign-results @150.9
+STEP time level 3 practice  @153.0
+11:44:54 screenshot SHOT time-levels @153.1
+INFO play to first question took 2018ms time @156.4
+11:44:59 screenshot SHOT time-play @156.8
+11:45:02 screenshot SHOT time-answered @159.5
+RESULT time answers 20 255 @176.6
+11:45:19 screenshot SHOT time-results @176.6
+STEP key level 4 practice  @178.3
+11:45:30 screenshot SHOT key-levels @178.3
+INFO play to first question took 2016ms key @181.6
+11:45:31 screenshot SHOT key-play @182.1
+11:45:34 screenshot SHOT key-answered @184.8
+RESULT key answers 20 255 @201.8
+11:45:51 screenshot SHOT key-results @201.8
+STEP sign level 4 practice  @203.6
+11:45:52 screenshot SHOT sign-levels @203.6
+FRAMEGAP 3695ms ended_11:45:52 @210.9
+11:45:53 SLOWSTART play to first question took 6009ms sign @210.9
+11:45:53 STALL 3464ms during sign_ @210.9
+11:45:54 screenshot SHOT sign-play @211.3
+FRAMEGAP 1903ms ended_11:45:54 @213.2
+11:45:58 screenshot SHOT sign-answered @214.1
+RESULT sign answers 20 250 @231.1
+11:46:13 screenshot SHOT sign-results @231.1
+STEP rest level 1 practice  @233.2
+11:46:16 screenshot SHOT rest-levels @233.2
+FRAMEGAP 2158ms ended_11:46:16 @235.4
+INFO play to first question took 2015ms rest @236.6
+11:46:26 screenshot SHOT rest-play @237.0
+11:46:32 screenshot SHOT rest-answered @239.7
+RESULT rest answers 20 255 @256.7
+11:46:39 screenshot SHOT rest-results @256.7
+STEP key level 1 practice  @258.5
+11:46:42 screenshot SHOT key-levels @258.5
+INFO play to first question took 2015ms key @261.8
+11:46:45 screenshot SHOT key-play @262.3
+11:46:50 screenshot SHOT key-answered @265.0
+RESULT key answers 20 255 @282.0
+11:47:05 screenshot SHOT key-results @282.0
+STEP sign level 1 practice  @283.8
+11:47:08 screenshot SHOT sign-levels @283.8
+INFO play to first question took 2367ms sign @287.5
+11:47:13 screenshot SHOT sign-play @287.9
+11:47:17 screenshot SHOT sign-answered @290.6
+RESULT sign answers 20 255 @307.6
+11:47:49 screenshot SHOT sign-results @307.6
+11:47:50 screenshot SHOT 99-home-end @313.4
+11:47:50 DONE fails 0 errors 0 stalls 1 realTaps 0 jsTaps 307 saved 1017b @314.7
+11:48:14 screenshot zz-settings-in-front
+11:48:22 screenshot zz-resumed
+11:48:23 INFO after resume the app process is '6556' (was )
+11:48:40 screenshot zz-cold-start-again
+11:48:49 finished: done
