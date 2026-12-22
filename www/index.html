@@ -137,10 +137,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .staff .tempo{font:bold 19px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
 .staff .dyn{font:italic bold 24px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
 .staff .dirx,.staff .dirs{font:italic bold 14px "Times New Roman","Noto Serif","Droid Serif",serif;fill:#1b1b1b}
-.staff .dirs{font-size:11.5px}
+.staff .dirs{font-size:12.5px}
 .staff .hair{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linejoin:round}
 .staff .hair.big{stroke-width:3.4}
-.staff .slur{fill:#1b1b1b}
+.staff .slur{fill:#1b1b1b;stroke:#1b1b1b;stroke-width:1.1;stroke-linejoin:round}
 .staff .ferm{fill:none;stroke:#1b1b1b;stroke-width:2.4}
 .staff .breath{fill:#1b1b1b}
 .staff .artl{fill:none;stroke:#1b1b1b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -148,8 +148,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .staff .numc,.staff .bpc{fill:var(--blue2)}
 .staff .numt{font:900 12px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .staff .volta{fill:none;stroke:#1b1b1b;stroke-width:1.4}
-.staff .vtxt{font:bold 10px system-ui,sans-serif;fill:#1b1b1b}
-.staff .barno{font:700 9px system-ui,sans-serif;fill:#6a706c}
+.staff .vtxt{font:bold 12px system-ui,sans-serif;fill:#1b1b1b}
+.staff .barno{font:700 12.5px system-ui,sans-serif;fill:#5d635f;text-anchor:middle}
 .staff .sgn{fill:none;stroke:#1b1b1b;stroke-width:1.8;stroke-linecap:round}
 .term{font-family:"Times New Roman","Noto Serif","Droid Serif",serif!important;font-style:italic;font-weight:bold}
 .ask b.mid{font-size:24px;line-height:1.3}
@@ -926,7 +926,7 @@ function partSVG(n, o){ o=o||{};
   const y=s=>140-(s-2)*8, xs=[]; let x=o.ts?100:72;
   n.forEach((m,i)=>{ if(o.bars && o.bars.includes(i)) x+=14; xs.push(x); x+= m.d>=8?54:36; });
   const W=Math.max(o.minW||0, x+12), top=(o.tempo||o.breaths&&o.breaths.some(b=>b.label))?6:24;
-  let g=`<svg class="staff part" viewBox="0 ${top} ${W} ${222-top}" aria-label="a short written part">`;
+  let g=`<svg class="staff part" viewBox="0 ${top} ${W} ${(o.endText?244:226)-top}" aria-label="a short written part">`;
   for(let s=2;s<=10;s+=2) g+=`<line class="sl" x1="4" x2="${W-4}" y1="${y(s)}" y2="${y(s)}"/>`;
   g+=`<g transform="translate(-8 0)">${CLEF}</g>`;
   if(o.ts){ const [a,b]=o.ts.split('/'); g+=tsText(a,b,68); }
@@ -940,31 +940,37 @@ function partSVG(n, o){ o=o||{};
                 : `<line class="stem" x1="${cx-8.4}" x2="${cx-8.4}" y1="${ny+2}" y2="${ny+52}"/>`;
     g+=`<ellipse class="${m.d>=8?'nho':'nh'}" cx="${cx}" cy="${ny}" rx="${m.d>=8?8.6:9.2}" ry="${m.d>=8?5.9:6.4}" transform="rotate(-22 ${cx} ${ny})"/>`;
     if(m.art) g+=artGlyph(m.art, cx, ny, up(m.s));
-    if(m.num) g+=`<circle class="numc" cx="${cx}" cy="210" r="9"/><text class="numt" x="${cx}" y="210">${m.num}</text>`;
+    if(m.num) g+=`<circle class="numc" cx="${cx}" cy="${o.endText?231:214}" r="9"/><text class="numt" x="${cx}" y="${o.endText?231:214}">${m.num}</text>`;
   });
-  const curve=(x1,y1,x2,y2,dir,h,cls)=>{ const mx=(x1+x2)/2, my=(y1+y2)/2+dir*h, my2=my-dir*2.6;
+  const curve=(x1,y1,x2,y2,dir,h,cls)=>{ const mx=(x1+x2)/2, my=(y1+y2)/2+dir*h, my2=my-dir*4;
     return `<path class="${cls||'slur'}" d="M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}Q${mx} ${my2} ${x1} ${y1}Z"/>`; };
-  (o.slurs||[]).forEach(([a,b])=>{ const st=up(n[a].s), dir=st?1:-1, off=st?10:-10;
-    g+=curve(xs[a],y(n[a].s)+off,xs[b],y(n[b].s)+off,dir,10+(xs[b]-xs[a])*0.05); });
+  // slurs go on the notehead side, or above when the stems are mixed, and bow out until they clear every note under them
+  (o.slurs||[]).forEach(([a,b])=>{ const ks=[]; for(let k=a;k<=b;k++) ks.push(k);
+    const dir=ks.every(k=>up(n[k].s))?1:-1, edge=(k,gap)=> dir>0 ? y(n[k].s)+gap : y(n[k].s)-(up(n[k].s)?50+gap*.6:gap);
+    const px=k=>xs[k]+(dir<0&&up(n[k].s)?8.4:0), x1=px(a), x2=px(b), y1=edge(a,11), y2=edge(b,11);
+    let h=12+(x2-x1)*0.06; const at=k=>{ const t=(px(k)-x1)/(x2-x1); return (1-t)*(1-t)*y1+2*t*(1-t)*((y1+y2)/2+dir*(h-4))+t*t*y2; };
+    while(h<90 && ks.slice(1,-1).some(k=>(at(k)-edge(k,11))*dir<0)) h+=2;
+    g+=curve(x1,y1,x2,y2,dir,h); });
   (o.ties||[]).forEach(([a,b])=>{ const st=up(n[a].s), dir=st?1:-1, off=st?8:-8;
     g+=curve(xs[a]+5,y(n[a].s)+off,xs[b]-5,y(n[b].s)+off,dir,7); });
   (o.phrases||[]).forEach(([a,b])=>{ g+=curve(xs[a]-4,58,xs[b]+4,58,-1,12); });
   (o.breaths||[]).forEach(br=>{ const bx=(xs[br.after]+xs[br.after+1])/2;
     g+= br.label ? `<circle class="bpc" cx="${bx}" cy="28" r="10"/><text class="numt bpt" x="${bx}" y="28">${br.label}</text>`
                  : `<path class="breath" d="M${bx} 52c3 0 4 3 2 7l-3 4c2-3 2-4 0-5c-2-1-2-6 1-6Z"/>`; });
-  (o.dyn||[]).forEach(d=>{ g+=`<text class="dyn" x="${xs[d.at]-10}" y="184">${d.txt}</text>`; });
-  (o.hair||[]).forEach(h=>{ const x1=xs[h.from]-2, x2=xs[h.to]+10, yy=178;
+  (o.dyn||[]).forEach(d=>{ g+=`<text class="dyn" x="${xs[d.at]-10}" y="188">${d.txt}</text>`; });
+  (o.hair||[]).forEach(h=>{ const x1=xs[h.from]+((o.dyn||[]).some(d=>d.at===h.from)?14:-2), x2=xs[h.to]+10, yy=182;
     g+= h.cresc ? `<path class="hair" d="M${x2} ${yy-7}L${x1} ${yy}L${x2} ${yy+7}"/>` : `<path class="hair" d="M${x1} ${yy-7}L${x2} ${yy}L${x1} ${yy+7}"/>`; });
-  if(o.fermataLast){ const fx=xs[n.length-1]; g+=`<path class="ferm" d="M${fx-12} 66a12 11 0 0 1 24 0"/><circle class="nh" cx="${fx}" cy="63" r="2.6"/>`; }
+  if(o.fermataLast){ const l=n.length-1, fx=xs[l], fy=Math.min(66, y(n[l].s)-(up(n[l].s)?59:15)); g+=`<path class="ferm" d="M${fx-12} ${fy}a12 11 0 0 1 24 0"/><circle class="nh" cx="${fx}" cy="${fy-3}" r="2.6"/>`; }
   const ex=W-6;
   if(o.end==='repeat') g+=`<circle class="nh" cx="${ex-14}" cy="100" r="2.8"/><circle class="nh" cx="${ex-14}" cy="116" r="2.8"/>`;
   if(o.end==='repeat'||o.end==='final') g+=`<line class="sl" x1="${ex-7}" x2="${ex-7}" y1="76" y2="140"/><line class="thickbar" x1="${ex-1.5}" x2="${ex-1.5}" y1="76" y2="140"/>`;
   else g+=`<line class="sl" x1="${ex}" x2="${ex}" y1="76" y2="140"/>`;
-  if(o.endText) g+=`<text class="dirx" x="${ex}" y="198" text-anchor="end">${o.endText}</text>`;
-  if(o.fineAt!==undefined){ const fx=xs[o.fineAt]+24; g+=`<text class="dirx" x="${fx}" y="198" text-anchor="end">Fine</text>`; }
+  if(o.endText) g+=`<text class="dirx" x="${ex}" y="209" text-anchor="end">${o.endText}</text>`;
+  if(o.fineAt!==undefined){ const fx=xs[o.fineAt+1]-24; g+=`<line class="sl" x1="${fx-6}" x2="${fx-6}" y1="76" y2="140"/><line class="thickbar" x1="${fx-1}" x2="${fx-1}" y1="76" y2="140"/><text class="dirx" x="${fx}" y="209" text-anchor="end">Fine</text>`; }
   return g+'</svg>'; }
 function artGlyph(a, cx, ny, stemUp){
-  const d = stemUp?1:-1, ay = ny + d*16;            // opposite the stem
+  const d = stemUp?1:-1; let ay = ny + d*16;        // opposite the stem
+  if((140-ny)%16===0 && ay>=76 && ay<=140) ay += d*8;   // never on top of a stave line, where a dash or dot can't be seen
   if(a==='stacc') return `<circle class="nh" cx="${cx}" cy="${ay}" r="2.8"/>`;
   if(a==='staccmo') return `<path class="nh" d="M${cx-3} ${ay-d*5}L${cx+3} ${ay-d*5}L${cx} ${ay+d*5}Z"/>`;
   if(a==='ten') return `<line class="artl" x1="${cx-8}" x2="${cx+8}" y1="${ay}" y2="${ay}"/>`;
@@ -1100,30 +1106,30 @@ function roadModel(level){
   if(kind==='dsf'){ const n=rnd(6,8), segno=rnd(2,3), fine=rnd(segno+1,n-2); m={n,segno,fine,jumpAt:n,jumpText:'D.S. al Fine',topic:'D.S. al Fine'}; }
   if(kind==='ds'){ const n=8, segno=rnd(2,3), toCoda=rnd(segno+1,5), codaStart=7; m={n,segno,toCoda,jumpAt:6,codaStart,jumpText:'D.S. al Coda',topic:'D.S. al Coda'}; }
   m.order=roadPlay(m); return m; }
-function roadSVG(m){ const per=3, bw=108, rowH=84, rows=Math.ceil(m.n/per), W=8+per*bw+6;
-  let g=`<svg class="staff road" viewBox="0 0 ${W} ${rows*rowH+8}" aria-label="a map of the bars">`;
+// Bar numbers sit under the stave, so nothing above it can touch them. Signs are centred on their bar line; words end on theirs.
+function roadSVG(m){ const per=3, bw=106, rowH=90, L=14, rows=Math.ceil(m.n/per), W=L+per*bw+14;
+  let g=`<svg class="staff road" viewBox="0 0 ${W} ${rows*rowH-4}" aria-label="a map of the bars">`;
   const seg=(x1,y1,x2,y2,c)=>`<line class="${c||'sl'}" x1="${x1}" x2="${x2}" y1="${y1}" y2="${y2}"/>`;
-  for(let b=1;b<=m.n;b++){ const row=Math.floor((b-1)/per), col=(b-1)%per, x=8+col*bw, top=row*rowH+34, mid=top+12;
-    for(let l=0;l<5;l++) g+=seg(x,top+l*6,x+bw,top+l*6);
-    if(col===0) g+=seg(x,top,x,top+24);
-    const gap = m.codaStart===b;   // the coda starts with its own sign
-    g+=`<text class="barno" x="${x+4}" y="${top-6}">${b}</text>`;
+  const dots=(x,t)=>`<circle class="nh" cx="${x}" cy="${t+9}" r="2"/><circle class="nh" cx="${x}" cy="${t+15}" r="2"/>`;
+  for(let b=1;b<=m.n;b++){ const row=Math.floor((b-1)/per), col=(b-1)%per, x=L+col*bw, ex=x+bw, top=row*rowH+38, low=top+24, sign=top-17;
+    for(let l=0;l<5;l++) g+=seg(x,top+l*6,ex,top+l*6);
+    if(col===0) g+=seg(x,top,x,low);
+    g+=`<text class="barno" x="${x+15}" y="${low+13}">${b}</text>`;
     // a few note heads so it looks like music
-    [0,1,2].forEach(k=>{ const st=((b*7+k*3)%5); g+=`<ellipse class="nh" cx="${x+24+k*20}" cy="${top+24-st*3-3}" rx="4.4" ry="3.1" transform="rotate(-22 ${x+24+k*20} ${top+24-st*3-3})"/>`; });
-    const ex=x+bw;
-    if(m.repStart===b && b>1){ g+=seg(x+1.5,top,x+1.5,top+24,'thickbar')+seg(x+6,top,x+6,top+24)+`<circle class="nh" cx="${x+11}" cy="${top+9}" r="2"/><circle class="nh" cx="${x+11}" cy="${top+15}" r="2"/>`; }
-    if(m.repStart===1 && b===1 && m.repEnd){ g+=seg(x+1.5,top,x+1.5,top+24,'thickbar')+seg(x+6,top,x+6,top+24)+`<circle class="nh" cx="${x+11}" cy="${top+9}" r="2"/><circle class="nh" cx="${x+11}" cy="${top+15}" r="2"/>`; }
-    if(m.repEnd===b) g+=`<circle class="nh" cx="${ex-11}" cy="${top+9}" r="2"/><circle class="nh" cx="${ex-11}" cy="${top+15}" r="2"/>`+seg(ex-6,top,ex-6,top+24)+seg(ex-1.5,top,ex-1.5,top+24,'thickbar');
-    else if(b===m.n || m.fine===b) g+=seg(ex-5,top,ex-5,top+24)+seg(ex-1.5,top,ex-1.5,top+24,'thickbar');
-    else if(m.codaStart && b===m.codaStart-1) g+=seg(ex-5,top,ex-5,top+24)+seg(ex-1,top,ex-1,top+24);
-    else g+=seg(ex,top,ex,top+24);
-    if(m.volta1===b) g+=`<path class="volta" d="M${x+3} ${top-4}V${top-16}H${ex-4}V${top-4}"/><text class="vtxt" x="${x+8}" y="${top-6}">1.</text>`;
-    if(m.volta2===b) g+=`<path class="volta" d="M${x+3} ${top-4}V${top-16}H${ex-4}"/><text class="vtxt" x="${x+8}" y="${top-6}">2.</text>`;
-    if(m.segno===b) g+=segnoSVG(x+30,top-15);
-    if(m.fine===b) g+=`<text class="dirs" x="${ex-3}" y="${top+38}" text-anchor="end">Fine</text>`;
-    if(m.jumpAt===b) g+=`<text class="dirs" x="${ex-3}" y="${top+38}" text-anchor="end">${m.jumpText}</text>`;
-    if(m.toCoda===b) g+=`<text class="dirs" x="${ex-22}" y="${top-8}" text-anchor="end">To Coda</text>`+codaSVG(ex-11,top-13,6);
-    if(gap) g+=codaSVG(x+28,top-13,7)+`<text class="dirs" x="${x+40}" y="${top-8}">Coda</text>`;
+    [0,1,2].forEach(k=>{ const st=((b*7+k*3)%5), nx=x+28+k*22, ny=low-st*3-3; g+=`<ellipse class="nh" cx="${nx}" cy="${ny}" rx="4.4" ry="3.1" transform="rotate(-22 ${nx} ${ny})"/>`; });
+    if(m.repStart===b && m.repEnd) g+=seg(x+1.5,top,x+1.5,low,'thickbar')+seg(x+6,top,x+6,low)+dots(x+11,top);
+    if(m.repEnd===b) g+=dots(ex-11,top)+seg(ex-6,top,ex-6,low)+seg(ex-1.5,top,ex-1.5,low,'thickbar');
+    else if(b===m.n || m.fine===b) g+=seg(ex-6,top,ex-6,low)+seg(ex-1.5,top,ex-1.5,low,'thickbar');
+    else if(m.codaStart && b===m.codaStart-1) g+=seg(ex-4,top,ex-4,low)+seg(ex,top,ex,low);
+    else g+=seg(ex,top,ex,low);
+    // time bars: from bar line to bar line, with a small gap where the 2nd follows the 1st on the same row
+    if(m.volta1===b) g+=`<path class="volta" d="M${x} ${top-5}V${top-22}H${ex-2}V${top-5}"/><text class="vtxt" x="${x+6}" y="${top-9}">1.</text>`;
+    if(m.volta2===b){ const vx=x+(col?3:0); g+=`<path class="volta" d="M${vx} ${top-5}V${top-22}H${ex}"/><text class="vtxt" x="${vx+6}" y="${top-9}">2.</text>`; }
+    if(m.segno===b) g+=segnoSVG(x,sign-2);
+    if(m.fine===b) g+=`<text class="dirs" x="${ex}" y="${low+14}" text-anchor="end">Fine</text>`;
+    if(m.jumpAt===b) g+=`<text class="dirs" x="${ex}" y="${low+14}" text-anchor="end">${m.jumpText}</text>`;
+    if(m.toCoda===b) g+=codaSVG(ex,sign,6.5)+`<text class="dirs" x="${ex-15}" y="${sign+4}" text-anchor="end">To Coda</text>`;
+    if(m.codaStart===b) g+=codaSVG(x,sign,6.5)+`<text class="dirs" x="${x+15}" y="${sign+4}">Coda</text>`;
   }
   return g+'</svg>'; }
 function segnoSVG(x,y){ return `<g class="sgn"><path d="M${x+5} ${y-6}C${x+1} ${y-11} ${x-7} ${y-8} ${x-4} ${y-2}C${x-1} ${y+3} ${x+7} ${y+2} ${x+4} ${y+8}C${x+1} ${y+13} ${x-6} ${y+10} ${x-6} ${y+6}"/><line x1="${x-8}" y1="${y+9}" x2="${x+8}" y2="${y-9}"/></g><circle class="nh" cx="${x-8}" cy="${y+1}" r="1.8"/><circle class="nh" cx="${x+8}" cy="${y-1}" r="1.8"/>`; }
@@ -1203,11 +1209,11 @@ function readPart(){
   const nb=bars[0].length; let slur=null;
   if(nb>=3 && Math.random()<.7){ const a=rnd(0,nb-2), b=Math.min(nb-1,a+rnd(1,2)); let ok=true; for(let i=a;i<b;i++) if(n[i].s===n[i+1].s) ok=false; if(ok){ slur=[a,b]; o.slurs=[slur]; } }
   // articulation on a couple of notes outside the slur
-  const free=n.map((_,i)=>i).filter(i=>!slur||i<slur[0]||i>slur[1]);
+  const endK=pick(['final','repeat','dc','ferm']);
+  const free=n.map((_,i)=>i).filter(i=>(!slur||i<slur[0]||i>slur[1]) && !(endK==='ferm'&&i===n.length-1));   // a dot under a pause sign looks like part of it
   const artIdx=pickN(free,Math.min(2,free.length)); artIdx.forEach(i=>{ n[i].art=pick(['stacc','acc','ten']); });
   // hairpin in bar 2
   const h0=nb, h1=n.length-1; let hair=null; if(Math.random()<.6){ hair={from:h0,to:h1,cresc:Math.random()<.5}; o.hair=[hair]; }
-  const endK=pick(['final','repeat','dc','ferm']);
   if(endK==='repeat') o.end='repeat'; else o.end='final';
   if(endK==='dc'){ o.endText='D.C. al Fine'; o.fineAt=nb-1; }
   if(endK==='ferm') o.fermataLast=true;
