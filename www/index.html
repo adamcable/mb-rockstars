@@ -117,7 +117,6 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tpad.live{background:var(--green2);box-shadow:0 8px 0 var(--greensh)}
 .tpad.hit{animation:tphit .12s}
 @keyframes tphit{from{transform:translateY(5px);filter:brightness(1.25)}to{transform:none;filter:none}}
-.bhint .cnt{font-size:28px;font-weight:900;color:var(--blue2)}
 .bhint small{display:block;font-weight:600;color:var(--dim);font-size:13px}
 /* v1.6: Play The Note tuner, Find The Beat marks */
 .tuner{padding:0 12px 12px}
@@ -131,6 +130,16 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .btn3{background:#fff;color:#1b1b1b;border-radius:16px;padding:13px 22px;font-weight:800;font-size:17px;box-shadow:0 5px 0 #00000026}
 .bstage{padding:4px 0 0}
 .staff .hit{fill:transparent;cursor:pointer}
+/* v1.10.3: Find The Beat sound bars, count-in row */
+.staff .hold{fill:#cfe9da;stroke:var(--green2);stroke-width:1.6}
+.staff .hold.hrest{fill:#fff;stroke:#5b625e;stroke-dasharray:4 3}
+.staff .bdrop{stroke:var(--green2);stroke-width:2;stroke-dasharray:3 4}.staff .bdrop.miss{stroke:var(--blue)}
+#bhint{min-height:58px}#thint,#phint{min-height:66px}
+.bhint .cin{display:inline-flex;gap:8px;align-items:center}
+.bhint .cin i{font-style:normal;font-weight:900;font-size:20px;width:34px;height:34px;line-height:34px;border-radius:50%;background:#e3e8e5;color:#5b625e}
+.bhint .cin i.done{background:#cfe9da;color:var(--greensh)}.bhint .cin i.on{background:var(--blue2);color:#fff}
+.bhint .cin i.bar{margin-left:12px}
+.tpad.tpad.wait{color:#fff;background:#5b625e;box-shadow:0 8px 0 #3d4440}
 .staff .bm rect{fill:var(--green2)}.staff .bm.bad rect{fill:var(--red)}.staff .bm.miss rect{fill:var(--blue)}
 .staff .bm text{font:900 15px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
 .bhint{text-align:center;font-weight:800;font-size:16px;padding:2px 8px 10px;min-height:24px}
@@ -766,7 +775,13 @@ function barSVG(ev,o){ const W=o.W||440; let s=STAVE(6,W-8)+`<line class="sl" x1
       const pills=['ok','bad','miss'].map(c=>({c,t:by[k].filter(m=>m.c===c).map(m=>m.t).join(' ')})).filter(p=>p.t).map(p=>({...p,w:14+p.t.length*8}));
       let x=cx-(pills.reduce((a,p)=>a+p.w,0)+(pills.length-1)*4)/2;
       const my=o.markY==null?20:o.markY; pills.forEach(p=>{ s+=`<g class="bm ${p.c}"><rect x="${x}" y="${my}" width="${p.w}" height="24" rx="12"/><text x="${x+p.w/2}" y="${my+12.5}">${p.t}</text></g>`; x+=p.w+4; }); } }
-  if(o.hit) items.forEach((e,i)=>{ s+=`<rect class="hit" data-i="${i}" x="${e.x-12}" y="14" width="${e.w}" height="140"/>`; });
+  // v1.10.3: Find The Beat. A bar under each note shows how long it sounds; each beat is drawn where it falls along it, not on the notehead.
+  if(o.beats){
+    items.forEach(e=>{ s+=`<rect class="hold${e.rest?' hrest':''}" x="${e.x-10.5}" y="166" width="${e.w-3}" height="30" rx="9"/>`; });
+    o.beats.forEach(m=>{ const e=items[m.i], x=e.x+(m.at-e.at)/e.d*e.w, w=Math.max(20,12+m.t.length*8);
+      if(m.at>e.at) s+=`<line class="bdrop ${m.c}" x1="${x}" x2="${x}" y1="70" y2="169"/>`;
+      s+=`<g class="bm ${m.c}"><rect x="${x-w/2}" y="169" width="${w}" height="24" rx="${Math.min(12,w/2)}"/><text x="${x}" y="181.5">${m.t}</text></g>`; }); }
+  if(o.hit) items.forEach((e,i)=>{ s+=`<rect class="hit" data-i="${i}" x="${e.x-12}" y="14" width="${e.w}" height="${o.beats?190:140}"/>`; });
   const vt=Math.min(14,(o.markY==null?20:o.markY)-6), vb = o.vbTop ? `0 ${vt} ${W} ${(o.vbH||146)+14-vt}` : o.crop==='opt' ? `0 52 ${W} 90` : `0 40 ${W} 130`;
   return `<svg class="staff" viewBox="${vb}" aria-label="one bar of rhythm">${s}</svg>`; }
 function restStage(d){ return `<svg class="staff" viewBox="0 34 300 158" aria-label="a rest on the stave">${STAVE(6,294)}${CLEF}${restGlyph(d,175)}</svg>`; }
@@ -1378,7 +1393,7 @@ function beatQ(level,prev){ const cfg=BT_LV[level]; let q=null;
     const mid=owners.some((o,b)=>ev[o].at!==b*B.len), onRest=owners.some(o=>ev[o].rest);
     const topic = TS[ts].m==='c' ? 'Beats in compound time' : ts==='2/2' ? 'Minim beats (2/2)' : bar.segs.some(s=>s.k==='SYN') ? 'Syncopation and the beat'
       : onRest ? 'Beats on rests' : mid ? 'Beats inside long notes' : 'Beats in simple time';
-    q={kind:'beat',custom:true,noSlow:true,ts,ev,owners,n:B.n,sig,step:2,marks:[{i:owners[0],t:'1',c:'ok'}],topic,
+    q={kind:'beat',custom:true,noSlow:true,ts,ev,owners,n:B.n,sig,step:2,marks:[],beats:[{i:owners[0],at:0,t:'1',c:'ok'}],blen:B.len,said:'',waits:[900,3400],topic,
       short:`${ts}: beat 2`, trouble:`Finding the beats in ${ts}`, label:'',
       stage:`<div class="bstage" id="bst"></div><div class="bhint" id="bhint"></div>`,
       body:()=>'',
@@ -1386,18 +1401,30 @@ function beatQ(level,prev){ const cfg=BT_LV[level]; let q=null;
       good:chime};
     break; }
   return q; }
-function beatDraw(q){ const st=$('#bst'); if(st) st.innerHTML=barSVG(q.ev,{ts:q.ts,marks:q.marks,hit:true,vbTop:true,W:Math.max(330,Math.min(440,170+q.ev.length*24))});
-  const h=$('#bhint'); if(h) h.innerHTML = q.step<=q.n ? `Beat 1 is marked. Tap where <b>beat ${q.step}</b> falls` : `All ${q.n} beats found ✓`; }
+// Does this beat arrive while its note (or rest) is already under way?
+const beatMid=(q,b)=>q.ev[q.owners[b-1]].at<(b-1)*q.blen;
+// "3rd note", "2nd rest", or just "rest" when there is only one: notes and rests are counted separately
+const evName=(q,i)=>{ const like=q.ev.map((e,k)=>k).filter(k=>!q.ev[k].rest===!q.ev[i].rest), w=q.ev[i].rest?'rest':'note'; return like.length>1?`${ORD(like.indexOf(i)+1)} ${w}`:w; };
+function beatDraw(q){ const st=$('#bst'); if(st) st.innerHTML=barSVG(q.ev,{ts:q.ts,marks:q.marks,beats:q.beats,hit:true,vbTop:true,vbH:188,W:Math.max(330,Math.min(440,170+q.ev.length*24))});
+  const h=$('#bhint'); if(h) h.innerHTML = (q.step<=q.n ? `Tap where <b>beat ${q.step}</b> falls` : `All ${q.n} beats found ✓`)
+    +`<small>${q.said||'The green bars show how long each note lasts. Tap anywhere along one.'}</small>`; }
 function beatTap(q,i){ if(!G||G.lock||G.q!==q||q.step>q.n) return;
-  const b=q.step, want=q.owners[b-1], e=q.ev[i];
+  const b=q.step, want=q.owners[b-1], mark=(k,c)=>q.beats.push({i:q.owners[k-1],at:(k-1)*q.blen,t:String(k),c});
   q.short=`${q.ts}: beat ${b}`;
-  if(i===want){ q.marks.push({i,t:String(b),c:'ok'}); q.step++; beatDraw(q);
+  const why=beatMid(q,b) ? `Beat ${b} comes part-way through the ${evName(q,want)}` : `Beat ${b} is at the start of the ${evName(q,want)}`;
+  if(i===want){ mark(b,'ok'); q.step++; q.said='✓ '+why; beatDraw(q);
     if(q.step>q.n) resolve(true, q.trouble);
     else { const a=ac(); if(a) try{ click(a,a.destination,a.currentTime+0.01,false,0.08); }catch(x){} }
     return; }
-  q.marks.push({i,t:'✗',c:'bad'}); for(let k=b;k<=q.n;k++) q.marks.push({i:q.owners[k-1],t:String(k),c:'miss'}); q.step=q.n+1; beatDraw(q);
-  const h=$('#bhint'); if(h) h.innerHTML=`The blue numbers show where the beats fall`;
-  resolve(false, q.trouble, `the ${ORD(i+1)} ${e.rest?'rest':'note'}`, `Beat ${b}: the ${ORD(want+1)} ${q.ev[want].rest?'rest':'note'}`); }
+  q.marks.push({i,t:'✗',c:'bad'}); for(let k=b;k<=q.n;k++) mark(k,'miss'); q.step=q.n+1; beatDraw(q);
+  const h=$('#bhint'); if(h) h.innerHTML=`${why}<small>The blue numbers show where the beats fall</small>`;
+  resolve(false, q.trouble, `the ${evName(q,i)}`); }
+
+// ---------- Count-in (v1.10.3): say how many beats there are, then show them all with the current one lit ----------
+const cinN = ts => { const n=TS[ts].beats; return n<=2 ? n*2 : n; };          // two bars when the bar has only 2 beats
+const cinNums = ts => Array.from({length:cinN(ts)},(_,b)=>b%TS[ts].beats+1);
+const cinRow = (ts,now) => `<span class="cin">${cinNums(ts).map((x,b)=>`<i class="${b<now?'done':b===now?'on':''}${b&&x===1?' bar':''}">${x}</i>`).join('')}</span>`;
+const cinSay = (ts,go) => `Count-in: <b>${cinN(ts)} beats</b><small>Count ${cinNums(ts).join(' ').replace(/ 1/g,', 1')}, then ${go}</small>`;
 
 // ---------- Tap The Rhythm (v1.8, 20 Dec 2026): read a bar, tap it out over a metronome ----------
 const TP_LV={
@@ -1422,8 +1449,8 @@ function tapQ(level,prev){ const cfg=TP_LV[level]; let q=null;
     const sx = T.m==='c' ? 60/56/6 : 60/cfg.bpm/4;      // seconds per semiquaver (6/8: dotted crotchet = 56)
     q={kind:'tap',custom:true,noSlow:true,ts,ev,notes,sig,sx,topic,marks:[],state:0,taps:[],waits:[700,2400],
       short:topic, trouble:topic, label:'',
-      stage:`<div class="bstage" id="bst"></div><div class="bhint" id="thint">Tap the pad to start the count-in</div>`,
-      body:()=>`<button class="tpad" id="tpad">👏 TAP</button><div class="prow"><button class="btn3" id="thear">🔊 Hear it first</button></div>`,
+      stage:`<div class="bstage" id="bst"></div><div class="bhint" id="thint">${cinSay(ts,'tap the rhythm')}</div>`,
+      body:()=>`<button class="tpad" id="tpad">▶ START</button><div class="prow"><button class="btn3" id="thear">🔊 Hear it first</button></div>`,
       bind:()=>{ tapDraw(q); $('#tpad').addEventListener('pointerdown',e=>{ e.preventDefault(); tapHit(q,e.timeStamp); });
         $('#thear').onclick=()=>tapPlay(q,true); },
       good:chime};
@@ -1439,17 +1466,18 @@ function tapPlay(q,demo){ if(!G||G.q!==q||G.lock||q.state===1||q.state===2) retu
   const a=ac(true), h=$('#thint');   // plays even when the app is muted: it needs the metronome
   if(!a){ if(h) h.textContent='Sound isn\'t available on this device'; return; }
   try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination);
-    const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=n<=2?n*2:n, t0=a.currentTime+0.3, t1=t0+ci*bl;
+    const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=cinN(q.ts), t0=a.currentTime+0.3, t1=t0+ci*bl;
     for(let b=0;b<ci+n;b++) click(a,q.bus,t0+b*bl,b%n===0,0.16);
     if(demo) q.ev.forEach(e=>{ if(!e.rest) blip(a,q.bus,67,t1+e.at*q.sx,Math.max(0.07,Math.min(0.9,e.d*q.sx*0.8)),0.2); });
     q.state=demo?2:1; q.on=q.notes.map(i=>t1+q.ev[i].at*q.sx); q.end=t1+T.len*q.sx; q.taps=[]; q.marks=[]; tapDraw(q);
     const hb=$('#thear'), pd=$('#tpad'); if(hb) hb.disabled=true;
     const at=(t,f)=>setTimeout(()=>{ if(G && G.q===q) f(); }, Math.max(0,(t-a.currentTime)*1000));
     const say=x=>{ const e=$('#thint'); if(e) e.innerHTML=x; };
-    say(demo?'Listen: count in, then the rhythm':'Count in…');
-    for(let b=0;b<ci;b++) at(t0+b*bl,()=>say(`<span class="cnt">${b%n+1}</span>`));
-    at(t1-0.05,()=>{ say(demo?'🔊 Listen…':'👏 Tap the rhythm now!'); if(!demo&&pd) pd.classList.add('live'); });
-    if(demo) at(q.end+0.3,()=>{ q.state=0; if(hb) hb.disabled=false; say('Your turn: tap the pad to start the count-in'); });
+    const cin=b=>say(cinRow(q.ts,b)+`<small>${demo?'Count-in, then listen':'Count-in: wait for all '+ci+' beats'}</small>`), pad=(t,c)=>{ if(pd){ pd.textContent=t; pd.className='tpad '+c; } };
+    pad(demo?'🔊 LISTEN':'WAIT…','wait'); cin(-1);
+    for(let b=0;b<ci;b++) at(t0+b*bl,()=>cin(b));
+    at(t1-0.05,()=>{ say(demo?'🔊 Listen…':'👏 Tap the rhythm now!'); if(!demo) pad('👏 TAP','live'); });
+    if(demo) at(q.end+0.3,()=>{ q.state=0; if(hb) hb.disabled=false; pad('▶ START',''); say(cinSay(q.ts,'tap the rhythm')); });
     else at(q.end+0.45,()=>tapJudge(q));
   }catch(e){} }
 function tapHit(q,stamp){ if(!G||G.q!==q||G.lock) return;
@@ -1514,7 +1542,7 @@ function barQ(level,prev){ const cfg=BP_LV[level], P=pInst(), clef=P[4], [lo,hi]
       stage:`<div class="bstage" id="bst"></div><div class="bhint" id="phint">🎤 Getting the microphone ready…</div>`,
       body:()=>`<div class="prow"><button class="playbtn" id="pgo">▶ Start</button><button class="btn3" id="phear2">🔊 Hear it</button><button class="btn3" id="pskip2">Skip ⏭</button></div>`,
       bind:()=>{ barDraw(q); $('#pgo').onclick=()=>barPlay(q,false); $('#phear2').onclick=()=>barPlay(q,true); $('#pskip2').onclick=()=>barSkip(q);
-        micStart().then(ok=>{ if(!G||G.q!==q||q.state) return; const h=$('#phint'); if(h) h.innerHTML = ok ? 'Tap ▶ Start: one bar of clicks (with your first note), then play the bar' : micMsg(); }); },
+        micStart().then(ok=>{ if(!G||G.q!==q||q.state) return; const h=$('#phint'); if(h) h.innerHTML = ok ? cinSay(ts,'play the bar') : micMsg(); }); },
       good:chime};
     break; }
   return q; }
@@ -1530,7 +1558,7 @@ function barPlay(q,demo){ if(!G||G.q!==q||G.lock||q.state===1||q.state===2) retu
   if(!a){ if(h) h.textContent='Sound isn\'t available on this device'; return; }
   if(!demo && !MIC.an){ if(h) h.innerHTML=MIC.failed?micMsg():'🎤 Waiting for the microphone…'; return; }
   try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination);
-    const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=n<=2?n*2:n, t0=a.currentTime+0.35, t1=t0+ci*bl, first=q.ev[q.notes[0]];
+    const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=cinN(q.ts), t0=a.currentTime+0.35, t1=t0+ci*bl, first=q.ev[q.notes[0]];
     for(let b=0;b<ci+n;b++) tick2(a,q.bus,t0+b*bl,b%n===0,0.9);
     blip(a,q.bus,first.snd+2,t0,Math.min(1.2,bl*0.9),0.13);                       // your first note, on beat 1 of the count-in
     if(demo) q.ev.forEach(e=>{ if(!e.rest) blip(a,q.bus,e.snd+2,t1+e.at*q.sx,Math.max(0.08,e.d*q.sx*0.85),0.2); });
@@ -1538,10 +1566,10 @@ function barPlay(q,demo){ if(!G||G.q!==q||G.lock||q.state===1||q.state===2) retu
     ['#pgo','#phear2','#pskip2'].forEach(s=>{ const b=$(s); if(b) b.disabled=true; });
     const at=(t,f)=>setTimeout(()=>{ if(G && G.q===q) f(); }, Math.max(0,(t-a.currentTime)*1000));
     const say=x=>{ const e=$('#phint'); if(e) e.innerHTML=x; };
-    say(demo?'Listen: count in, then the bar':'Count in… (that\'s your first note)');
-    for(let b=0;b<ci;b++) at(t0+b*bl,()=>say(`<span class="cnt">${b%n+1}</span>`));
+    const cin=b=>say(cinRow(q.ts,b)+`<small>${demo?'Count-in, then listen':'You hear your first note on beat 1'}</small>`); cin(-1);
+    for(let b=0;b<ci;b++) at(t0+b*bl,()=>cin(b));
     at(t1-0.05,()=>say(demo?'🔊 Listen…':'🎺 Play!'));
-    if(demo) at(q.end+0.4,()=>{ q.state=0; ['#pgo','#phear2','#pskip2'].forEach(s=>{ const b=$(s); if(b) b.disabled=false; }); say('Your turn: tap ▶ Start'); });
+    if(demo) at(q.end+0.4,()=>{ q.state=0; ['#pgo','#phear2','#pskip2'].forEach(s=>{ const b=$(s); if(b) b.disabled=false; }); say(cinSay(q.ts,'play the bar')); });
     else { at(t1-0.5,()=>{ q.timer=setInterval(()=>barSample(q),10); }); at(q.end+0.6,()=>barJudge(q)); }
   }catch(e){} }
 function barSample(q){ if(!G||G.q!==q||q.state!==1||!MIC.an){ clearInterval(q.timer); return; }
@@ -1657,7 +1685,7 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Beats in simple time':'Each crotchet is one beat, two quavers make one beat and a minim covers two beats. Count them from the start of the bar.',
     'Beats in compound time':'In 6/8, 9/8 and 12/8 the beat is a dotted crotchet: every group of 3 quavers is one beat.',
     'Minim beats (2/2)':'2/2 has 2 minim beats: beat 1 at the start of the bar and beat 2 exactly halfway through.',
-    'Beats inside long notes':'A long note can hold more than one beat: a minim starting on beat 1 also covers beat 2, so tap that minim for beat 2.',
+    'Beats inside long notes':'A long note can hold more than one beat: a minim starting on beat 1 is still sounding on beat 2, so tap anywhere along that minim\'s bar.',
     'Beats on rests':'Rests count too: if the beat falls during a rest, tap the rest.',
     'Syncopation and the beat':'In syncopation a note starts between beats and the next beat falls in the middle of it. Count "1 & 2 &" and tap the note that is still sounding.',
     'Notes or rests':'Notes have a head and a stem; rests sit in the stave with no head. Match the length first, then check note or rest.',
@@ -1729,15 +1757,15 @@ const GAMES={
     tip:'Hear the note in your head first, then play it. Tap 🔊 Hear it if you are not sure. It doesn\'t have to be perfectly in tune, just the right note.'},
   beat:{title:'Find The Beat',desc:'Tap where each beat of the bar falls.',ico:'🥁',cls:'g15',make:beatQ,
     levels:[{n:1,name:'Simple',desc:'Crotchets, quavers and minims'},{n:2,name:'Dotted & rests',desc:'Dotted notes, semiquavers, rests'},{n:3,name:'Syncopation',desc:'Beats in the middle of notes'},{n:4,name:'Compound',desc:'6/8, 9/8 and 12/8'},{n:5,name:'Mixed',desc:'Any time, 2/2 and 5/4 too'}],
-    tip:'Simple time: a crotchet is one beat. 6/8, 9/8, 12/8: a dotted crotchet (3 quavers) is one beat. If a beat falls during a long note or a rest, tap that note or rest.'},
+    tip:'Simple time: a crotchet is one beat. 6/8, 9/8, 12/8: a dotted crotchet (3 quavers) is one beat. The bar under each note shows how long it lasts. If a beat comes part-way through a long note or a rest, tap anywhere along that bar.'},
   // v1.8 (20 Dec 2026)
   tap:{title:'Tap The Rhythm',desc:'Tap the rhythm in time with the clicks.',ico:'👏',cls:'g16',make:tapQ,
     levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers and minims'},{n:2,name:'Rests',desc:'Long notes, and don\'t tap the rests'},{n:3,name:'Dotted',desc:'Dotted crotchets and minims'},{n:4,name:'Semiquavers',desc:'Four notes to a beat'},{n:5,name:'Syncopation & 6/8',desc:'Off the beat, and compound time'}],
-    tip:'Tap the pad to start. Count along with the first bar of clicks, then tap once for every note as the clicks carry on. Don\'t tap the rests.'},
+    tip:'Tap START. The screen shows how many beats you get to count you in. Count along, then tap once for every note as the clicks carry on. Don\'t tap the rests.'},
   // v1.9 (20 Dec 2026)
   bar:{title:'Play The Bar',desc:'Play a bar: the mic checks rhythm and notes.',ico:'🎶',cls:'g17',make:barQ,
     levels:[{n:1,name:'Crotchets',desc:'Crotchets and minims, step by step'},{n:2,name:'Quavers',desc:'Adds quavers and small leaps'},{n:3,name:'Dotted & rests',desc:'Dotted notes and rests'},{n:4,name:'Mixed',desc:'Wider range, 2/4, 3/4 and 6/8'}],
-    tip:'Tap ▶ Start. You hear one bar of clicks and your first note, then play the bar as the clicks carry on. Tap 🔊 Hear it to listen first.'}};
+    tip:'Tap ▶ Start. The screen shows how many beats you get to count you in, and you hear your first note. Then play the bar as the clicks carry on. Tap 🔊 Hear it to listen first.'}};
 // Home screen sections (v1.5)
 const SECTIONS=[['Notes & keys',['note','find','valve','key','pitch']],['Rhythm & time',['length','rest','time','rhythm','beat','tap']],['Expression & reading',['sign','phrase','road','hear','read','bar']]];
 const LISTEN=g=>g==='rhythm'||g==='hear'||g==='tap'||g==='bar';
