@@ -127,6 +127,13 @@ GOVERNMENT APP: No.  FINANCIAL FEATURES: None.  HEALTH: None.  NEWS APP: No.
 Bundle: BB-Rockstars-release.aab (versionCode 18, versionName 1.7.0), already signed with the upload key in Documents\mb-rockstars-signing. Choose "Let Google manage and protect your app signing key" (Play App Signing) when asked.
 Target SDK: 37 (meets Google Play's current target API requirement). Min SDK: 26 (Android 8.0).
 
+RELEASE NOTES used for 1.10.3 (23 Dec 2026):
+<en-GB>
+Find The Beat is clearer: a bar under each note shows how long it lasts, you can tap anywhere along it, and each beat is marked where it really falls.
+Tap The Rhythm and Play The Bar now tell you how many beats you get to count you in, and light up each one as it goes.
+</en-GB>
+Pictures for 1.10.3: listing-1.10.3/play/ (only Play The Bar and Tap The Rhythm changed).
+
 RELEASE NOTES (max 500 per language; en-GB):
 <en-GB>
 A whole new look! BB Rockstars has a new rock star icon and a brighter design: a star who cheers you on and tells you how you did, bigger buttons, clearer game tiles, ten rock star looks to choose from, and stars at the end of each round. Your scores, coins and levels are all kept.

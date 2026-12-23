@@ -110,6 +110,10 @@ App preview video: optional, none.
 
 APP ICON: no upload needed; it comes from the build. A copy is in graphics/app-store-icon-1024.png (1024 x 1024, no transparency).
 
+WHAT'S NEW used for 1.10.3 (23 Dec 2026); pictures in listing-1.10.3/apple/iphone-6.3/:
+Find The Beat is clearer: a bar under each note shows how long it lasts, you can tap anywhere along it, and each beat is marked where it really falls.
+Tap The Rhythm and Play The Bar now tell you how many beats you get to count you in, and light up each one as it goes.
+
 WHAT'S NEW IN THIS VERSION (max 4000; only for an update, not the first release)
 A whole new look, and two new games.
 Meet the rock star: a new icon and a brighter design, with a star who cheers you on and tells you how you did, bigger buttons, clearer game tiles, ten rock star looks to choose from, and stars at the end of each round.
