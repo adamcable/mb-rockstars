@@ -139,6 +139,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .bhint .cin i{font-style:normal;font-weight:900;font-size:20px;width:34px;height:34px;line-height:34px;border-radius:50%;background:#e3e8e5;color:#5b625e}
 .bhint .cin i.done{background:#cfe9da;color:var(--greensh)}.bhint .cin i.on{background:var(--blue2);color:#fff}
 .bhint .cin i.bar{margin-left:12px}
+/* v1.10.4: 5/8 and 7/8 count in quavers, spaced in their groups */
+.bhint .cin.qv{gap:4px}.bhint .cin.qv i{font-size:16px;width:28px;height:28px;line-height:28px}.bhint .cin.qv i.grp{margin-left:10px}
 .tpad.tpad.wait{color:#fff;background:#5b625e;box-shadow:0 8px 0 #3d4440}
 .staff .bm rect{fill:var(--green2)}.staff .bm.bad rect{fill:var(--red)}.staff .bm.miss rect{fill:var(--blue)}
 .staff .bm text{font:900 15px system-ui,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central}
@@ -696,7 +698,10 @@ const TS={
   '4/4':{m:'s',beats:4,len:16,mean:'4 crotchet beats'}, '5/4':{m:'s',beats:5,len:20,mean:'5 crotchet beats'},
   '2/2':{m:'s',beats:4,len:16,mean:'2 minim beats'},   '3/8':{m:'c',beats:1,len:6, mean:'3 quaver beats'},
   '6/8':{m:'c',beats:2,len:12,mean:'2 dotted crotchet beats'}, '9/8':{m:'c',beats:3,len:18,mean:'3 dotted crotchet beats'},
-  '12/8':{m:'c',beats:4,len:24,mean:'4 dotted crotchet beats'}};
+  '12/8':{m:'c',beats:4,len:24,mean:'4 dotted crotchet beats'},
+  '5/8':{m:'x',beats:5,len:10,mean:'5 quaver beats'},  '7/8':{m:'x',beats:7,len:14,mean:'7 quaver beats'}};   // v1.10.4: uneven groups, counted in quavers
+// How the uneven bars split up: 5/4 in crotchets, 5/8 and 7/8 in quavers
+const TS_GRP={'5/4':[[3,2],[2,3]], '5/8':[[3,2],[2,3]], '7/8':[[2,2,3],[2,2,3],[3,2,2],[2,3,2]]};
 function patOK(k,start,total){ const p=PAT[k];
   if(p.m!=='s') return true;
   if(k==='W') return total===4 && start===0;
@@ -713,6 +718,11 @@ function mkBar(ts,segs){ const ev=[]; segs.forEach((s,i)=>PAT[s.k].ev.forEach(d=
 function genBar(ts,w,needGrp){ const T=TS[ts];
   for(let i=0;i<80;i++){ const segs=fillSpan(T.m,0,T.beats,T.beats,w); if(needGrp && !segs.some(s=>PAT[s.k].grp)) continue; return mkBar(ts,segs); }
   return mkBar(ts,fillSpan(T.m,0,T.beats,T.beats,{[T.m==='s'?'E2':'E3']:1})); }
+// 5/4, 5/8 and 7/8: fill each group on its own, so the notes and beams show the grouping
+function genGrpBar(ts,w){ const grp=pick(TS_GRP[ts]), segs=[]; let b=0;
+  grp.forEach(n=>{ const part = ts==='5/4' ? fillSpan('s',0,n,n,w) : fillSpan(n===3?'c':'s',0,1,1,w);
+    part.forEach(p=>segs.push({k:p.k,start:b+p.start})); b+=n; });
+  const bar=mkBar(ts,segs); bar.grp=grp; return bar; }
 function mutate(bar,w){ const T=TS[bar.ts], i=rnd(0,bar.segs.length-1), s=bar.segs[i]; let n=PAT[s.k].b, cut=1;
   if(Math.random()<.4 && i+1<bar.segs.length){ n+=PAT[bar.segs[i+1].k].b; cut=2; }
   return mkBar(bar.ts, bar.segs.slice(0,i).concat(fillSpan(T.m,s.start,n,T.beats,w), bar.segs.slice(i+cut))); }
@@ -1421,9 +1431,14 @@ function beatTap(q,i){ if(!G||G.lock||G.q!==q||q.step>q.n) return;
   resolve(false, q.trouble, `the ${evName(q,i)}`); }
 
 // ---------- Count-in (v1.10.3): say how many beats there are, then show them all with the current one lit ----------
-const cinN = ts => { const n=TS[ts].beats; return n<=2 ? n*2 : n; };          // two bars when the bar has only 2 beats
+const cinN = ts => { const n=TS[ts].beats; return n<=2 || ts==='5/8' ? n*2 : n; };          // two bars when the bar is very short
 const cinNums = ts => Array.from({length:cinN(ts)},(_,b)=>b%TS[ts].beats+1);
 const cinRow = (ts,now) => `<span class="cin">${cinNums(ts).map((x,b)=>`<i class="${b<now?'done':b===now?'on':''}${b&&x===1?' bar':''}">${x}</i>`).join('')}</span>`;
+// 5/8 and 7/8 (v1.10.4): count quavers, with the first of each group standing out. 5/8 has two bars; the row shows the bar being counted.
+const grpOn = grp => { const on=new Set(); let b=0; grp.forEach(n=>{ on.add(b); b+=n; }); return on; };
+const cinRowG = (ts,grp,now) => { const n=TS[ts].beats, on=grpOn(grp), k=now<0?-1:now%n; return `<span class="cin qv">${Array.from({length:n},(_,b)=>`<i class="${b<k?'done':b===k?'on':''}${b&&on.has(b)?' grp':''}">${b+1}</i>`).join('')}</span>`; };
+const cinSayG = (ts,grp,go) => { const n=TS[ts].beats, on=grpOn(grp), two=cinN(ts)>n;
+  return `Count-in: <b>${two?`2 bars of ${n}`:n} quavers</b><small>Count in ${grp.join(' + ')}: ${Array.from({length:n},(_,b)=>on.has(b)?`<b>${b+1}</b>`:b+1).join(' ')}${two?' twice':''}, then ${go}</small>`; };
 const cinSay = (ts,go) => `Count-in: <b>${cinN(ts)} beats</b><small>Count ${cinNums(ts).join(' ').replace(/ 1/g,', 1')}, then ${go}</small>`;
 
 // ---------- Tap The Rhythm (v1.8, 20 Dec 2026): read a bar, tap it out over a metronome ----------
@@ -1432,10 +1447,11 @@ const TP_LV={
   2:{ts:['4/4','4/4','3/4'], w:{Q:2,E2:2,H:1.5,DH:.6}, rests:.35, bpm:80},
   3:{ts:['4/4','3/4'], w:{Q:1.5,E2:1.5,H:1,DQE:2.5,DH:.5}, rests:.2, bpm:76},
   4:{ts:['4/4','4/4','2/4'], w:{Q:1.2,E2:1.5,S4:1.5,ESS:1.5,SSE:1.5,DS:1.2}, rests:.15, bpm:66},
-  5:{ts:['4/4','4/4','6/8','6/8'], w:{Q:1,E2:1.5,SYN:3,DQE:1,DQ:1.5,E3:2,QE:2,EQ:2}, rests:.15, bpm:80}};
+  5:{ts:['4/4','4/4','6/8','5/4','5/4','7/8','7/8','5/8'], w:{Q:1,E2:1.5,SYN:3,DQE:1,DQ:1.5,E3:2,QE:2,EQ:2}, rests:.15, bpm:80,
+    gw:{Q:2,E2:2.5,H:1,DQE:1,SYN:.6,DQ:1.2,E3:2.5,QE:2,EQ:1.2}}};      // gw: notes for the uneven bars (5/4, 5/8, 7/8)
 function tapQ(level,prev){ const cfg=TP_LV[level]; let q=null;
   for(let t=0;t<80;t++){
-    const ts=pick(cfg.ts), bar=genBar(ts,cfg.w,false), T=TS[ts], ev=bar.ev.map(e=>({...e}));
+    const ts=pick(cfg.ts), odd=cfg.gw&&TS_GRP[ts], bar=odd?genGrpBar(ts,cfg.gw):genBar(ts,cfg.w,false), T=TS[ts], qv=T.m==='x', ev=bar.ev.map(e=>({...e}));
     if(cfg.rests) ev.forEach((e,i)=>{ if(i>0 && e.g==null && Math.random()<cfg.rests && !ev[i-1].rest) e.rest=true; });
     let pos=0; ev.forEach(e=>{ e.at=pos; pos+=e.d; });
     const notes=ev.map((e,i)=>i).filter(i=>!ev[i].rest);
@@ -1443,13 +1459,16 @@ function tapQ(level,prev){ const cfg=TP_LV[level]; let q=null;
     const sig=ts+':'+ev.map(e=>(e.rest?'r':'')+e.d).join('.');
     if(prev && prev.sig===sig) continue;
     const ks=bar.segs.map(s=>s.k);
-    const topic = T.m==='c' ? 'Tapping in 6/8' : ks.includes('SYN') ? 'Tapping syncopation'
+    const topic = qv ? 'Tapping in 5/8 and 7/8' : ts==='5/4' ? 'Tapping in 5/4' : T.m==='c' ? 'Tapping in 6/8' : ks.includes('SYN') ? 'Tapping syncopation'
       : ks.some(k=>['S4','ESS','SSE','DS'].includes(k)) ? 'Tapping semiquavers' : ks.some(k=>['DQE','DH'].includes(k)) ? 'Tapping dotted rhythms'
       : ev.some(e=>e.rest)||ks.includes('H') ? 'Tapping long notes and rests' : 'Tapping crotchets and quavers';
-    const sx = T.m==='c' ? 60/56/6 : 60/cfg.bpm/4;      // seconds per semiquaver (6/8: dotted crotchet = 56)
-    q={kind:'tap',custom:true,noSlow:true,ts,ev,notes,sig,sx,topic,marks:[],state:0,taps:[],waits:[700,2400],
+    const sx = qv ? 60/150/2 : T.m==='c' ? 60/56/6 : 60/cfg.bpm/4;      // seconds per semiquaver (6/8: dotted crotchet = 56; 5/8 and 7/8: quaver = 150)
+    const say=()=> qv ? cinSayG(ts,bar.grp,'tap') : cinSay(ts,'tap the rhythm');
+    q={kind:'tap',custom:true,noSlow:true,ts,grp:odd?bar.grp:null,
+      say, row:b=> qv ? cinRowG(ts,bar.grp,b) : cinRow(ts,b), acc:grpOn(qv?bar.grp:[T.beats]),
+      ev,notes,sig,sx,topic,marks:[],state:0,taps:[],waits:[700,2400],
       short:topic, trouble:topic, label:'',
-      stage:`<div class="bstage" id="bst"></div><div class="bhint" id="thint">${cinSay(ts,'tap the rhythm')}</div>`,
+      stage:`<div class="bstage" id="bst"></div><div class="bhint" id="thint">${say()}</div>`,
       body:()=>`<button class="tpad" id="tpad">▶ START</button><div class="prow"><button class="btn3" id="thear">🔊 Hear it first</button></div>`,
       bind:()=>{ tapDraw(q); $('#tpad').addEventListener('pointerdown',e=>{ e.preventDefault(); tapHit(q,e.timeStamp); });
         $('#thear').onclick=()=>tapPlay(q,true); },
@@ -1467,17 +1486,17 @@ function tapPlay(q,demo){ if(!G||G.q!==q||G.lock||q.state===1||q.state===2) retu
   if(!a){ if(h) h.textContent='Sound isn\'t available on this device'; return; }
   try{ stopBus(q); q.bus=a.createGain(); q.bus.connect(a.destination);
     const T=TS[q.ts], n=T.beats, bl=T.len/n*q.sx, ci=cinN(q.ts), t0=a.currentTime+0.3, t1=t0+ci*bl;
-    for(let b=0;b<ci+n;b++) click(a,q.bus,t0+b*bl,b%n===0,0.16);
+    for(let b=0;b<ci+n;b++) click(a,q.bus,t0+b*bl,q.acc.has(b%n),0.16);      // 5/8 and 7/8: a click on every quaver, stronger at the start of each group
     if(demo) q.ev.forEach(e=>{ if(!e.rest) blip(a,q.bus,67,t1+e.at*q.sx,Math.max(0.07,Math.min(0.9,e.d*q.sx*0.8)),0.2); });
     q.state=demo?2:1; q.on=q.notes.map(i=>t1+q.ev[i].at*q.sx); q.end=t1+T.len*q.sx; q.taps=[]; q.marks=[]; tapDraw(q);
     const hb=$('#thear'), pd=$('#tpad'); if(hb) hb.disabled=true;
     const at=(t,f)=>setTimeout(()=>{ if(G && G.q===q) f(); }, Math.max(0,(t-a.currentTime)*1000));
     const say=x=>{ const e=$('#thint'); if(e) e.innerHTML=x; };
-    const cin=b=>say(cinRow(q.ts,b)+`<small>${demo?'Count-in, then listen':'Count-in: wait for all '+ci+' beats'}</small>`), pad=(t,c)=>{ if(pd){ pd.textContent=t; pd.className='tpad '+c; } };
+    const cin=b=>say(q.row(b)+`<small>${demo?'Count-in, then listen':T.m!=='x'?'Count-in: wait for all '+ci+' beats':ci>n?`Count-in: bar ${b<n?1:2} of 2`:'Count-in: wait for all '+ci+' quavers'}</small>`), pad=(t,c)=>{ if(pd){ pd.textContent=t; pd.className='tpad '+c; } };
     pad(demo?'🔊 LISTEN':'WAIT…','wait'); cin(-1);
     for(let b=0;b<ci;b++) at(t0+b*bl,()=>cin(b));
     at(t1-0.05,()=>{ say(demo?'🔊 Listen…':'👏 Tap the rhythm now!'); if(!demo) pad('👏 TAP','live'); });
-    if(demo) at(q.end+0.3,()=>{ q.state=0; if(hb) hb.disabled=false; pad('▶ START',''); say(cinSay(q.ts,'tap the rhythm')); });
+    if(demo) at(q.end+0.3,()=>{ q.state=0; if(hb) hb.disabled=false; pad('▶ START',''); say(q.say()); });
     else at(q.end+0.45,()=>tapJudge(q));
   }catch(e){} }
 function tapHit(q,stamp){ if(!G||G.q!==q||G.lock) return;
@@ -1694,6 +1713,8 @@ function topicTip(t,v){ const bass=v&&v.clef==='bass';
     'Tapping dotted rhythms':'A dotted crotchet lasts 1½ beats, so the quaver after it lands on the "&" of the next beat.',
     'Tapping semiquavers':'Count "1 e & a": four even semiquavers fill each beat. Keep your taps small and steady.',
     'Tapping syncopation':'A syncopated note starts on an "&" and carries over the next click. Keep counting the clicks in your head.',
+    'Tapping in 5/4':'Count all five beats evenly: "1 2 3 4 5". The strong click is beat 1, so don\'t rush back to it after beat 4.',
+    'Tapping in 5/8 and 7/8':'Every quaver gets a click, and the stronger clicks start each group of 2 or 3. The beams show the groups: keep the quavers even.',
     'Tapping in 6/8':'Count six quavers, "1 2 3 4 5 6": the clicks fall on 1 and 4.',
     'Playing crotchets and minims':'Read the bar during the count-in, then start each note exactly on its click. Hold minims for two full clicks.',
     'Playing quavers':'Two quavers share one click: think "1 &" and tongue both cleanly.',
@@ -1760,7 +1781,7 @@ const GAMES={
     tip:'Simple time: a crotchet is one beat. 6/8, 9/8, 12/8: a dotted crotchet (3 quavers) is one beat. The bar under each note shows how long it lasts. If a beat comes part-way through a long note or a rest, tap anywhere along that bar.'},
   // v1.8 (20 Dec 2026)
   tap:{title:'Tap The Rhythm',desc:'Tap the rhythm in time with the clicks.',ico:'👏',cls:'g16',make:tapQ,
-    levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers and minims'},{n:2,name:'Rests',desc:'Long notes, and don\'t tap the rests'},{n:3,name:'Dotted',desc:'Dotted crotchets and minims'},{n:4,name:'Semiquavers',desc:'Four notes to a beat'},{n:5,name:'Syncopation & 6/8',desc:'Off the beat, and compound time'}],
+    levels:[{n:1,name:'Crotchets',desc:'Crotchets, quavers and minims'},{n:2,name:'Rests',desc:'Long notes, and don\'t tap the rests'},{n:3,name:'Dotted',desc:'Dotted crotchets and minims'},{n:4,name:'Semiquavers',desc:'Four notes to a beat'},{n:5,name:'Tricky times',desc:'5/4, 5/8, 7/8, 6/8 and syncopation'}],
     tip:'Tap START. The screen shows how many beats you get to count you in. Count along, then tap once for every note as the clicks carry on. Don\'t tap the rests.'},
   // v1.9 (20 Dec 2026)
   bar:{title:'Play The Bar',desc:'Play a bar: the mic checks rhythm and notes.',ico:'🎶',cls:'g17',make:barQ,
