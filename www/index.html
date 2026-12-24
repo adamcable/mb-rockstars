@@ -786,12 +786,13 @@ function barSVG(ev,o){ const W=o.W||440; let s=STAVE(6,W-8)+`<line class="sl" x1
       let x=cx-(pills.reduce((a,p)=>a+p.w,0)+(pills.length-1)*4)/2;
       const my=o.markY==null?20:o.markY; pills.forEach(p=>{ s+=`<g class="bm ${p.c}"><rect x="${x}" y="${my}" width="${p.w}" height="24" rx="12"/><text x="${x+p.w/2}" y="${my+12.5}">${p.t}</text></g>`; x+=p.w+4; }); } }
   // v1.10.3: Find The Beat. A bar under each note shows how long it sounds; each beat is drawn where it falls along it, not on the notehead.
+  // v1.10.5: every number sits about 3 units inside its bar, clear of the outline; it slims down for narrow semiquaver bars.
   if(o.beats){
-    items.forEach(e=>{ s+=`<rect class="hold${e.rest?' hrest':''}" x="${e.x-10.5}" y="166" width="${e.w-3}" height="30" rx="9"/>`; });
-    o.beats.forEach(m=>{ const e=items[m.i], x=e.x+(m.at-e.at)/e.d*e.w, w=Math.max(20,12+m.t.length*8);
+    items.forEach(e=>{ s+=`<rect class="hold${e.rest?' hrest':''}" x="${e.x-13}" y="166" width="${e.w-3}" height="30" rx="9"/>`; });
+    o.beats.forEach(m=>{ const e=items[m.i], x=e.x+(m.at-e.at)/e.d*e.w, w=Math.min(20,e.w-8), g=Math.min(3,(e.w-3-w)/2), px=Math.max(e.x-13+g+w/2,Math.min(x,e.x+e.w-16-g-w/2));
       if(m.at>e.at) s+=`<line class="bdrop ${m.c}" x1="${x}" x2="${x}" y1="70" y2="169"/>`;
-      s+=`<g class="bm ${m.c}"><rect x="${x-w/2}" y="169" width="${w}" height="24" rx="${Math.min(12,w/2)}"/><text x="${x}" y="181.5">${m.t}</text></g>`; }); }
-  if(o.hit) items.forEach((e,i)=>{ s+=`<rect class="hit" data-i="${i}" x="${e.x-12}" y="14" width="${e.w}" height="${o.beats?190:140}"/>`; });
+      s+=`<g class="bm ${m.c}"><rect x="${px-w/2}" y="169" width="${w}" height="24" rx="${Math.min(12,w/2)}"/><text x="${px}" y="181.5"${w<14?' style="font-size:12px"':''}>${m.t}</text></g>`; }); }
+  if(o.hit) items.forEach((e,i)=>{ s+=`<rect class="hit" data-i="${i}" x="${e.x-(o.beats?14.5:12)}" y="14" width="${e.w}" height="${o.beats?190:140}"/>`; });
   const vt=Math.min(14,(o.markY==null?20:o.markY)-6), vb = o.vbTop ? `0 ${vt} ${W} ${(o.vbH||146)+14-vt}` : o.crop==='opt' ? `0 52 ${W} 90` : `0 40 ${W} 130`;
   return `<svg class="staff" viewBox="${vb}" aria-label="one bar of rhythm">${s}</svg>`; }
 function restStage(d){ return `<svg class="staff" viewBox="0 34 300 158" aria-label="a rest on the stave">${STAVE(6,294)}${CLEF}${restGlyph(d,175)}</svg>`; }
